@@ -54,7 +54,7 @@ const SegNav = ({ links, activePage, setPage }: { links: { name: string; id: str
   );
 };
 
-export const Navbar = memo(({ activePage, setPage, onEarlyAccess }: NavbarProps) => {
+export const Navbar = memo(({ activePage, setPage, onEarlyAccess, earlyAccessLabel }: NavbarProps) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -191,7 +191,7 @@ export const Navbar = memo(({ activePage, setPage, onEarlyAccess }: NavbarProps)
             onClick={() => onEarlyAccess?.()}
             className="btn btn-accent h-8 px-3.5 text-[12.5px] hidden md:inline-flex"
           >
-            Early access
+            {earlyAccessLabel ?? "Early access"}
           </button>
           <button
             ref={toggleRef}
@@ -248,7 +248,7 @@ export const Navbar = memo(({ activePage, setPage, onEarlyAccess }: NavbarProps)
           </a>
           <div className="flex pt-3 pb-2">
             <button type="button" tabIndex={mobileOpen ? undefined : -1} onClick={() => { onEarlyAccess?.(); closeMobile(false); }} className="btn btn-accent w-full h-11 text-[15px]">
-              Request early access
+              {earlyAccessLabel ?? "Request early access"}
             </button>
           </div>
         </div>
