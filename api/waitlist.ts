@@ -6,7 +6,7 @@ import { waitUntil } from "@vercel/functions";
 // will not catch its absence - only invoking the built function will.
 import { EMAIL_RE } from "../shared/waitlist.js";
 
-type WaitlistPurpose = "early-access" | "supporter-notify" | "founder-waitlist";
+type WaitlistPurpose = "early-access" | "supporter-notify" | "founder-waitlist" | "launch-notify";
 
 type WaitlistPayload = {
   name?: unknown;
@@ -20,11 +20,13 @@ const PURPOSES = new Set<WaitlistPurpose>([
   "early-access",
   "supporter-notify",
   "founder-waitlist",
+  "launch-notify",
 ]);
 const SEGMENT_ENV: Record<WaitlistPurpose, string> = {
   "early-access": "RESEND_SEGMENT_EARLY_ACCESS",
   "supporter-notify": "RESEND_SEGMENT_SUPPORTER",
   "founder-waitlist": "RESEND_SEGMENT_FOUNDER",
+  "launch-notify": "RESEND_SEGMENT_LAUNCH", // the countdown page: one email at the 25 Dec launch
 };
 
 function text(value: unknown, maxLength: number, singleLine = false): string {
@@ -182,7 +184,7 @@ export default {
     if (!EMAIL_RE.test(email) || !isWaitlistPurpose(source)) {
       return json({ error: "Invalid waitlist submission" }, 400);
     }
-    if (source !== "founder-waitlist" && !name) {
+    if (source !== "founder-waitlist" && source !== "launch-notify" && !name) {
       return json({ error: "Name is required" }, 400);
     }
 
@@ -199,7 +201,9 @@ export default {
       ? "Supporter notification"
       : source === "founder-waitlist"
         ? "Founder waitlist"
-        : "Early access";
+        : source === "launch-notify"
+          ? "Launch note"
+          : "Early access";
 
     try {
       // Contact + Segment membership is the durable source of truth.

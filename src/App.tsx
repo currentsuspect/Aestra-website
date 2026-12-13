@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useCallback, useRef, lazy, Suspense } from "react";
 import { Navbar } from "./components/Navbar";
 import { EarlyAccessModal } from "./components/EarlyAccessModal";
+import { LaunchPage } from "./launch/LaunchPage";
+import { usePhase } from "./launch/clock";
 import { ToastProvider } from "./components/Toast";
 import { Footer } from "./components/Footer";
 import { LoadingFallback } from "./components/ui";
@@ -196,10 +198,19 @@ export const App = () => {
 
   const [earlyAccessOpen, setEarlyAccessOpen] = useState(false);
   const [earlyAccessPurpose, setEarlyAccessPurpose] = useState<EarlyAccessPurpose>("early-access");
+  // From 20 Dec early access is closed: the home page is the countdown, and every "early access" button leads to its
+  // launch-note form instead of the old dialog (shared/launch.ts).
+  const phase = usePhase();
   const handleEarlyAccess = useCallback((purpose?: EarlyAccessPurpose) => {
+    if (phase !== "site" && (purpose ?? "early-access") === "early-access") {
+      if (window.location.pathname !== "/") { window.history.pushState(null, "", "/"); setPage("home"); }
+      if (phase === "countdown") window.setTimeout(() => document.getElementById("launch-notify")?.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
+      else window.scrollTo({ top: 0, behavior: "smooth" }); // launched: the downloads are at the top of the home page
+      return;
+    }
     setEarlyAccessPurpose(purpose ?? "early-access");
     setEarlyAccessOpen(true);
-  }, []);
+  }, [phase]);
 
   // A shared link can open the request form directly: aestra.studio/?alpha (or #early-access).
   useEffect(() => {
@@ -209,7 +220,7 @@ export const App = () => {
 
   const withShell = (content: React.ReactNode, navPage: string) => (
     <>
-      <Navbar activePage={navPage} setPage={handleSetPage} onEarlyAccess={handleEarlyAccess} />
+      <Navbar activePage={navPage} setPage={handleSetPage} onEarlyAccess={handleEarlyAccess} earlyAccessLabel={phase === "site" ? undefined : phase === "out" ? "Download" : "Notify me"} />
       {content}
       <Footer setPage={handleSetPage} />
     </>
@@ -218,6 +229,7 @@ export const App = () => {
   const renderPage = () => {
     switch (page) {
       case "home":
+        if (phase !== "site") return withShell(<LaunchPage phase={phase} />, "home");
         return (
           <>
             <Navbar activePage="home" setPage={handleSetPage} onEarlyAccess={handleEarlyAccess} />

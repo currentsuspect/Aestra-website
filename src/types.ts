@@ -7,6 +7,8 @@ export interface PageProps {
 }
 
 export interface NavbarProps extends PageProps {
+  /** The early-access button's words; from 20 Dec it leads to the launch note instead. */
+  earlyAccessLabel?: string;
   activePage: string;
   topOffset?: number;
 }
