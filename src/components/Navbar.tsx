@@ -186,7 +186,7 @@ export const Navbar = memo(({ activePage, setPage, onEarlyAccess, earlyAccessLab
             <GitHubIcon className="w-4 h-4" aria-hidden="true" />
           </a>
           <a
-            href="https://discord.gg/48DUWgvPZ"
+            href="https://discord.gg/EmuhAq6Vt"
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-quiet h-8 w-8 hidden sm:inline-flex"
