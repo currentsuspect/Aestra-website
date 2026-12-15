@@ -8,7 +8,7 @@ import type { PageProps } from "../types";
    (Supporter), a numbered first pressing (Founding Supporters) and the
    credits (what each side includes). FD-57: Aestra and its plugins are
    free; Supporter pays only for what costs money to run. FD-58: Founding
-   Supporters, KES 300 by M-Pesa, hosted Muse priced separately. The tiers
+   Supporters, KES 300 by M-Pesa. Dec 2026: Supporter includes an AI + storage quota; heavier use is bought on the side. The tiers
    and comparison data below are the single source; the layout is only
    dressing. */
 
@@ -36,19 +36,18 @@ const tiers = [
     price: "$5",
     sub: "/ month",
     annual: "or $50 / year · KES 300 / month by M-Pesa",
-    tagline: "Pays for what costs us money to run, and the work that keeps Aestra going.",
+    tagline: "For services that cost money every month while you use them. Not expensive: about what you'd expect, maybe cheaper.",
     cta: "Notify me when Supporter launches",
     features: [
       "Everything in Core",
-      "Development updates and a feedback channel",
-      "Your name in the app credits, if you want it",
+      "Priority when voting on features",
     ],
     planned: [
-      "Host shared projects: everyone you invite joins free",
-      "A copy of your projects and versions kept online",
-      "Listen links for a version, with timed comments",
-      "Your library and settings on every computer you use",
+      "Hosting and storage for your online backups",
+      "AI features, once I start offering them",
+      "Hosted collaboration: hosting a session costs money, so that part is paid",
     ],
+    note: "This might include, but isn't limited to, the above. Supporters also get priority when voting on features, because they're directly helping fund Aestra. That doesn't mean you skip the line. If someone on the free tier asks for something genuinely new, it can still win. It means I'll look at yours first. What gets built is still decided by how much the feature is worth, and I think that's a fair trade.",
   },
 ];
 
@@ -85,25 +84,24 @@ const compareGroups: { label: string; rows: [string, boolean, boolean][] }[] = [
     rows: [
       ["Muse, help on your computer",       true, true],
       ["Join an invited shared project",    true, true],
-      ["Host a shared project",             false, true],
-      ["Projects and versions kept online", false, true],
-      ["Listen links with timed comments",  false, true],
-      ["Sync across computers",             false, true],
+      ["Online backups (hosting and storage)", false, true],
+      ["AI features on the servers, with a quota", false, true],
+      ["Hosted collaboration",              false, true],
     ],
   },
   {
     label: "Support",
     rows: [
-      ["Development updates and feedback channel", false, true],
-      ["Name in app credits (opt-in)",     false, true],
+      ["Priority when voting on features",  false, true],
     ],
   },
 ];
 
 const FOUNDING_POINTS = [
   "A numbered Founding Supporter badge, yours permanently",
+  "Your name on the release page or in the hall of fame, if you want it",
+  "First go at testing new features, while they're still early",
   "Your first year at the annual price",
-  "Your name in the app credits, if you want it",
 ];
 
 const Mark = ({ on }: { on: boolean }) =>
@@ -144,9 +142,14 @@ export const Pricing = ({ setPage, onEarlyAccess }: PageProps) => (
           <p className="readout m-0">Pricing</p>
           <h1 className="display text-[clamp(3rem,1.6rem+5vw,7rem)] m-0">The whole DAW is free.</h1>
           <p className="m-0 text-muted text-[17px] leading-relaxed max-w-[46ch]">
-            No export limit, no time limit, no watermark, and every plugin Aestra makes comes
-            with it. Side A is the app. Side B pays for the things that cost us money each time
-            they're used, like hosting a project you share.
+            No limits at all. What you download is what you get, and every future update is free too.
+          </p>
+          <p className="m-0 text-muted text-[17px] leading-relaxed max-w-[46ch]">
+            The only things I charge for are things that cost me money to run. Development costs money
+            too, but that's not what I mean. I mean services that cost money every month while you use
+            them, which I'd be covering for your convenience. Those aren't free, so they're paid, at a
+            fair price. It won't be expensive: about what you'd expect, maybe cheaper. Who knows? It
+            depends on the economics.
           </p>
         </FadeIn>
       </div>
@@ -197,14 +200,18 @@ export const Pricing = ({ setPage, onEarlyAccess }: PageProps) => (
                   </li>
                 ))}
               </ol>
+              {"note" in t && t.note && (
+                <p className="lg:col-span-7 lg:col-start-6 m-0 text-muted text-[15px] leading-relaxed">{t.note}</p>
+              )}
             </FadeIn>
           </section>
         );
       })}
       <p className="mt-2 mb-0 text-muted text-[13.5px] leading-relaxed max-w-2xl">
-        Core needs no card. Supporter isn't on sale yet, and its online features aren't built, so there's no
-        storage amount to promise yet. Nothing online will ever touch the projects on your own computer. Muse
-        running on our servers will be priced on its own, because what it costs us depends on how much it's used.
+        Core needs no card. Supporter isn't on sale yet, and its online features aren't built yet. When
+        it opens, it will include a set amount of AI use and storage, within what the $5 covers. If you
+        need more, you can buy as much extra as you want on the side: AI priced per token, storage by
+        how much you use. Nothing online will ever touch the projects on your own computer.
       </p>
 
       {/* First pressing */}
@@ -213,7 +220,7 @@ export const Pricing = ({ setPage, onEarlyAccess }: PageProps) => (
           <span className="readout lg:col-span-2 !text-accent">First pressing</span>
           <h2 id="pressing" className="display-2 lg:col-span-4 text-[clamp(1.8rem,1.2rem+1.8vw,2.6rem)] m-0">Founding Supporters.</h2>
           <p className="lg:col-span-6 m-0 text-muted text-[15px] leading-relaxed">
-            The first 500 Supporters get a numbered badge and their first year at the annual price. Nothing is shipped.
+            You get a numbered badge. If you want, your name goes on the release page or a hall of fame, so it's on record that you were there when Aestra was starting out and trying to get on its feet. You'll also get to test new features first, while they're still early, before they go out to everyone.
           </p>
         </div>
         <FadeIn className="grid lg:grid-cols-12 gap-x-6 gap-y-8 py-8">

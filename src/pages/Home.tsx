@@ -117,13 +117,18 @@ const Hero = ({ setPage, onEarlyAccess }: PageProps) => {
       <Wrap>
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-6 items-end pb-10 sm:pb-12">
           <FadeIn className="lg:col-span-8">
-            <h1 className="display hero-title">Less distance between an idea and its sound.</h1>
+            <h1 className="display hero-title">Make music, not excuses.</h1>
+            <p className="mt-5 text-[clamp(1.125rem,1rem+0.6vw,1.5rem)] leading-snug max-w-[38rem]">
+              A lightweight DAW that respects your time, hardware, and the way you want to create.
+            </p>
           </FadeIn>
           <FadeIn delay={0.1} className="lg:col-span-4 xl:col-span-3 xl:col-start-10 grid gap-5">
             <p className="text-[16px] leading-relaxed text-muted max-w-[34rem]">
-              Aestra is a free app for making music, built to run well on old laptops and
-              machines that were never meant for music production. Record, sequence and mix
-              beats and songs. It's in alpha, on Windows and Linux: request a build and I'll send you one.
+              Aestra is a digital audio workstation that aims to make sure the people who use it
+              feel heard and respected. It tries as hard as it can to avoid feature bloat and focuses
+              on workflow and user experience instead. Where it's missing a feature, it makes up for
+              it with customizability, and the plan is to let you add or remove almost anything inside
+              the DAW. It's free. It's in alpha right now, and I hope you enjoy what I cooked up.
             </p>
             <Button size="lg" onClick={() => onEarlyAccess?.()} className="justify-between">
               Request early access <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -292,8 +297,8 @@ type State = "ready" | "partial" | "absent";
 const STATUS: { area: string; state: State; note: React.ReactNode }[] = [
   { area: "Linux", state: "ready", note: "Built and tested here. Use this one." },
   { area: "Windows", state: "partial", note: "The app builds and runs. Alpha builds are newer here and have been on fewer machines." },
-  { area: "macOS", state: "absent", note: "Not supported. Deferred to 2027." },
-  { area: "VST3 · CLAP", state: "partial", note: "Since v0.8.2, your plugins run in a separate safe process with their own windows, on Linux and Windows. Plugin windows on Windows haven't been tried on a real machine yet." },
+  { area: "macOS", state: "absent", note: "Not supported yet. I'm aiming for the first quarter of 2027, but we'll see how it goes: the ecosystem is bigger than I thought. If a lot of people need it, I'll put more focus there. For now, I'm focused on making what's already here work as well as it can." },
+  { area: "VST3 · CLAP", state: "partial", note: "Since v0.8.2, your plugins run in a separate safe process with their own windows, on Linux and Windows. On Windows, plugin windows have been tested on one real machine so far, a friend's, and they worked." },
   { area: "Built-in effects", state: "ready", note: "Eleven effects, including reverb, EQ, compressor and delay. Free." },
   { area: "Installers", state: "partial", note: "No public download yet. Alpha builds for Windows and Linux go out by email on request." },
   { area: "Collaboration", state: "absent", note: "Doesn't exist yet. No server, no accounts." },
@@ -339,27 +344,26 @@ const Status = memo(({ setPage }: PageProps) => (
   </Section>
 ));
 
-/* ── 4 · Principles — quoted from philosophy.md, not invented ── */
+/* ── 4 · Principles — the owner's own words (Dec 2026 rewrite) ── */
 const PRINCIPLES = [
-  { title: "Your work is yours.", body: "We don't claim it, sell it or mine it, and we never use it to train AI. Your projects stay on your computer unless you share them." },
-  { title: "Protected, never trapped.", body: "Saving, recovery and version history on your computer are free, always. You can always take your music elsewhere." },
-  { title: "It runs on what you have.", body: "If Aestra is slow or unstable on a modest computer, that's our failure, not yours. Simple by default, deep when you want it." },
+  { title: "Your music is yours.", body: "I don't claim it, sell it, or train AI on it. Your projects stay on your computer unless you share them." },
+  { title: "You're never stuck.", body: "Saving, recovery and version history are free, forever. If you want to leave, feel free to, and you can take your music with you." },
+  { title: "It runs on what you've got.", body: "If it struggles on your laptop, let me know and send me feedback. I'd love to optimize it for your machine." },
 ];
 
 const Principles = memo(() => (
   <Section n="4" title="Principles">
     <blockquote className="m-0 pt-6">
       <p className="text-fg text-[clamp(1.35rem,1rem+1.4vw,2.25rem)] leading-[1.22] text-balance max-w-[46rem]">
-        Free DAWs aren't rare anymore, and that's good for everyone who makes music.{" "}
-        <span className="text-muted">Aestra exists to care for and protect the people who make music, and the music they make.</span>
+        There are plenty of free DAWs now, and that's a good thing.{" "}
+        <span className="text-muted">I'm building this one to look after the people who use it, and the music they make.</span>
       </p>
-      <footer className="mt-5 readout">
-        From{" "}
-        <a href="https://github.com/currentsuspect/Aestra/blob/main/philosophy.md" target="_blank" rel="noopener noreferrer" className="quiet-link normal-case tracking-normal">
-          philosophy.md
-        </a>
-        , in the Aestra repository
-      </footer>
+      <p className="mt-6 text-muted text-[16px] leading-relaxed max-w-[40rem]">
+        I also want to learn how these systems work and how people actually make music, and build
+        something around that. To me, Aestra isn't just a DAW or a tool. It's a collection of systems
+        I've come to understand deeply. Now there are people who want more of it, and I'll keep it
+        going for as long as I possibly can.
+      </p>
     </blockquote>
     <div className="mt-12 grid md:grid-cols-3 border-t border-border">
       {PRINCIPLES.map((p, i) => (
@@ -379,17 +383,17 @@ const Cost = memo(({ setPage }: PageProps) => (
     title="Cost"
     aside={
       <p className="mt-6 text-muted text-[15px] leading-relaxed max-w-sm">
-        The whole DAW is free: no export limits, no watermark, no time limit, and every plugin
-        Aestra makes. What you make is yours, with no royalties. Paying is only for things that
-        cost us money each time they're used, like hosting a project you share.
+        The whole DAW is free, with no limits at all. What you download is what you get, and every
+        future update is free too. The only things I charge for are services that cost money every
+        month while you use them, at a fair price.
       </p>
     }
   >
     <div className="grid sm:grid-cols-3">
       {[
-        ["Core", "$0", "The whole DAW."],
-        ["Supporter", "$5/mo", "Hosting shared projects, your work kept online, and the work behind Aestra. KES 300 by M-Pesa."],
-        ["Founding", "500", "The first 500 Supporters get a numbered badge and their first year at the annual price."],
+        ["Core", "$0", "The whole DAW, and every future update."],
+        ["Supporter", "$5/mo", "Online backups, AI features and hosted collaboration as they arrive, plus priority when voting on features. KES 300 by M-Pesa."],
+        ["Founding", "500", "The first 500 Supporters get a numbered badge, a place in the hall of fame if they want it, and first go at testing new features."],
       ].map(([tier, price, desc], i) => (
         <div key={tier} className={`py-5 sm:pr-5 grid gap-2 content-start border-b sm:border-b-0 border-border ${i > 0 ? "sm:pl-5 sm:border-l" : ""}`}>
           <span className="readout">{tier}</span>
@@ -411,9 +415,9 @@ const FAQ = memo(({ setPage }: PageProps) => {
       q: "Is Aestra really free?",
       a: (
         <>
-          Yes. The whole DAW is free, with no limit on exports or session length, and so is
-          every plugin Aestra makes. You can pay for things that cost us money to run, like
-          hosting a shared project. That's{" "}
+          Yes. The whole DAW is free, with no limits at all, and every future update is free too.
+          The only things I charge for are services that cost money every month while you use
+          them. That's{" "}
           <PageLink to="pricing" setPage={setPage} className="text-fg">Supporter</PageLink>.
         </>
       ),
@@ -423,29 +427,28 @@ const FAQ = memo(({ setPage }: PageProps) => {
       a: (
         <div className="space-y-3">
           <p>
-            The DAW comes with eleven effects: reverb, EQ, compressor, delay, limiter,
-            filter, saturation and more. They're free.
+            Free: the DAW, its eleven built-in effects (reverb, EQ, compressor, delay and more),
+            every plugin Aestra makes, and anything that runs on your own computer.
           </p>
           <p>
-            Every plugin Aestra makes is free, now and later, and so is Muse when it runs on your
-            computer. Supporter ($5/month, or KES 300 by M-Pesa) pays for what costs us money each
-            time it's used: hosting shared projects, keeping your work online, and the work on
-            Aestra. Muse running on our servers will be priced on its own.
+            Paid: Supporter, $5/month or KES 300 by M-Pesa, for online backups, AI features on the
+            servers and hosted collaboration. It comes with a set amount of AI use and storage, and
+            you can buy more on the side if you need it.
           </p>
         </div>
       ),
     },
     {
       q: "Can I work on a project with other people?",
-      a: "Not yet. There's no server, no accounts and no sync. The plan: free users can join projects they're invited to, and a Supporter hosts the shared workspace. If a Supporter stops paying, only the online copy becomes read-only. Projects on your own computer are always yours.",
+      a: "Not yet. There's no server and no accounts. When it comes, hosting a session will be part of Supporter, because hosting costs money. People you invite join for free: as long as they're on your hosted session, they can use the collab features too. Projects on your own computer are always yours.",
     },
     {
       q: "What platforms does Aestra support?",
-      a: "Windows and Linux. Alpha builds for both go out by email in small batches: request one and I'll send it. You can also build Aestra from the source. Linux is where it's built and tested most; Windows builds are newer and have been on fewer machines. macOS isn't supported and is planned for 2027.",
+      a: "Windows and Linux. Alpha builds for both go out by email in small batches: request one and I'll send it. You can also build Aestra from the source. Linux is where it's built and tested most; Windows builds are newer and have been on fewer machines. macOS isn't supported yet. I'm aiming for early 2027, but it depends on how many people need it.",
     },
     {
       q: "Can I use my own VST3 and CLAP plugins?",
-      a: "Yes, since v0.8.2. VST3 and CLAP plugins load in a separate safe process on Linux and Windows, with their own windows, parameters and automation. It's still alpha: plugin windows on Windows have only been tested in CI, not yet on a real machine. The built-in effects remain the safe choice.",
+      a: "Yes, since v0.8.2. VST3 and CLAP plugins load in a separate safe process on Linux and Windows, with their own windows, parameters and automation. It's still alpha: on Windows, plugin windows have been tested on one real machine so far, a friend's, and they worked. The built-in effects remain the safe choice.",
     },
     {
       q: "Can I use Aestra commercially?",
@@ -456,13 +459,19 @@ const FAQ = memo(({ setPage }: PageProps) => {
       a: (
         <div className="space-y-3">
           <p>
-            You can read all of Aestra's code, so you can see exactly what it does on your
-            computer, and you can suggest changes. What the license doesn't allow is
-            repackaging it and selling it as your own.
+            I believe in the work I've put into Aestra. If I made it fully open source, anyone could
+            take everything I've built and do whatever they want with it, including offering cheaper
+            hosting and cheaper AI to put me out of business, using my own tool against me. Keeping
+            it source available is a way of protecting myself.
           </p>
           <p>
-            Fully open source would make it hard to pay for the work. This way the code stays
-            visible and the project can keep going.
+            It costs you almost nothing. The code is public, so anyone can read it, and if you want
+            to contribute, you can. I'll also be adding mods, so you can make the DAW into whatever
+            you want it to be.
+          </p>
+          <p>
+            And if Aestra ever stops being supported, the repo is public. You can keep your own copy
+            and modify it. The license permits that.
           </p>
         </div>
       ),

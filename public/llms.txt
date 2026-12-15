@@ -18,9 +18,9 @@ Aestra is not a clone of FL Studio, Ableton, Logic, or any other DAW. It is a ne
 - **Public beta:** 25 December 2026, on Windows and Linux
 - **Engine:** Native C++17
 - **Plugin formats:** VST3, CLAP (built-in suite is VST3/CLAP native)
-- **Platforms:** Linux (built and tested most) and Windows (the app builds and runs; alpha builds there are newer). macOS is not supported and is deferred to 2027
+- **Platforms:** Linux (built and tested most) and Windows (the app builds and runs; alpha builds there are newer). macOS is not supported yet; the aim is the first quarter of 2027, depending on demand
 - **Availability:** Alpha. Source-available; alpha builds for Windows and Linux go out by email on request, and there is no public download yet
-- **License:** ASSAL v1.1 (Aestra Studios Source-Available License) — source available, not OSI open source
+- **License:** ASSAL v1.2 (Aestra Studios Source-Available License) — source available, not OSI open source
 - **Pricing:** Core free (the whole DAW and every Aestra plugin); Supporter $5/month or $50/year; the first 500 Supporters are Founding Supporters
 - **Account required:** No — the core DAW runs without an account
 
@@ -34,7 +34,7 @@ Aestra is not a clone of FL Studio, Ableton, Logic, or any other DAW. It is a ne
 - [Changelog](https://www.aestra.studio/changelog) — Release history and development progress.
 - [About](https://www.aestra.studio/about) — About Aestra Studios, founder, brand, and key terminology.
 - [Privacy Policy](https://www.aestra.studio/privacy) — How we handle data (we don't collect any by default).
-- [Terms of Service](https://www.aestra.studio/terms) — License (ASSAL v1.1), your music is yours, tier details.
+- [Terms of Service](https://www.aestra.studio/terms) — License (ASSAL v1.2), your music is yours, tier details.
 - [Recovery Center](https://www.aestra.studio/recovery) — Report a bug, investigate it with a coding agent, contribute a fix upstream, or recover a damaged project.
 
 ## Agent Protocol
@@ -86,10 +86,10 @@ Aestra is positioned as a native DAW for producers who value:
 - **Visual signal routing** — see the audio path on a real-time graph
 - **Audition mode** — hear your mix on phone, earbuds and car profiles
 - **Versions** — your project's history as named versions you can branch and go back to
-- **VST3 + CLAP hosting** — since v0.8.2, third-party plugins run in a separate process with their own windows, parameters and automation, on Linux and Windows (plugin windows on Windows are tested in CI, not yet on a real machine)
+- **VST3 + CLAP hosting** — since v0.8.2, third-party plugins run in a separate process with their own windows, parameters and automation, on Linux and Windows (plugin windows on Windows have been tested on one real machine so far, a friend's, and worked)
 - **Eleven built-in effects** — EQ, compressor, reverb, delay, limiter, filter, saturation and more, free with the DAW
 - **Offline export** — WAV (16, 24 and 32-bit), FLAC and MP3, with no cloud round-trip
-- **Windows and Linux** — macOS is not supported and is deferred to 2027
+- **Windows and Linux** — macOS is not supported yet; the aim is the first quarter of 2027, depending on demand
 - **Four themes** — Ember, Obsidian Moss, Solace and Monolith, each dark, light and high contrast, in the development build (the website wears them too)
 - **No telemetry, no accounts required** — the core runs locally, fully offline
 
@@ -111,13 +111,13 @@ Aestra is positioned as a native DAW for producers who value:
 - **Signal Flow Graph** — visual representation of routing.
 - **Command Palette** — keyboard-driven action launcher (Ctrl/Cmd + K).
 - **Founding Supporter badge** — a numbered digital badge for the first 500 Supporters.
-- **ASSAL** — Aestra Studios Source-Available License v1.1.
+- **ASSAL** — Aestra Studios Source-Available License v1.2.
 
 ## Pricing Tiers
 
 - **Core ($0)** — the whole DAW, with no export or time limits. You do not need to pay to make music.
-- **Supporter ($5/month, $50/year, or KES 300/month by M-Pesa)** — pays for what costs money each time it is used (hosting shared projects, keeping work online) and the work on Aestra, plus development updates and a feedback channel. Every Aestra plugin is free in Core, and so is Muse when it runs on your computer. No collaboration service exists yet — there is no backend, no accounts and no sync — and no storage allowance is offered or implied until one does. Invited Core users will be able to participate without subscribing. If Supporter lapses, only the cloud workspace becomes read-only. Downloaded projects remain editable and exportable in free Core.
-- **Founding Supporters** — the first 500 Supporters get a numbered digital badge, their first year at the annual price, and their name in the app credits if they want it. Supporter is not on sale yet.
+- **Supporter ($5/month, $50/year, or KES 300/month by M-Pesa)** — pays for services that cost money every month while you use them: online backups, AI features and hosted collaboration (not built yet). Includes a quota of AI use and storage; extra is bought on the side (AI per token, storage by use). Supporters get priority when voting on features, but it doesn't skip the line.
+- **Founding Supporters** — the first 500 Supporters get a numbered badge, their name on the release page or in a hall of fame if they want it, first go at testing new features, and their first year at the annual price.
 
 ## Technical Details
 
@@ -153,7 +153,7 @@ Aestra speaks plainly, in short concrete sentences. It says "a free app for maki
 
 ## Marketing tagline
 
-- Primary: **Less distance between an idea and its sound.**
+- Primary: **Make music, not excuses.** A lightweight DAW that respects your time, hardware, and the way you want to create.
 - Plain description: **A free app for making music. It is in alpha, on Windows and Linux.**
 
 ## Contact
