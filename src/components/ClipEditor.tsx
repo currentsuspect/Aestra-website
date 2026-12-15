@@ -58,7 +58,6 @@ export const ClipEditor = memo(({
     <section
       ref={root}
       className="cle scroll-mt-24"
-      aria-live="polite"
       aria-label={`${release.version} release notes`}
     >
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 bg-surface border-b border-border">

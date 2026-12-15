@@ -52,7 +52,7 @@ export const HistoryDemo = () => {
                   <g key={v.id}>
                     {v.branch !== "main" && <path d={`M ${px} ${py} C ${px + 22} ${py} ${x - 22} ${y} ${x} ${y}`} fill="none" stroke={c} strokeWidth="2.5" />}
                     {v.branch !== "main" && <line x1={x} x2={W - 24} y1={y} y2={y} stroke={c} strokeWidth="2.5" opacity="0.5" />}
-                    <g tabIndex={0} role="button" aria-label={`Go back to ${v.name}`} style={{ cursor: "pointer", outline: "none" }} onClick={() => restoreVersion(v.id)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); restoreVersion(v.id); } }}>
+                    <g tabIndex={0} role="button" className="hist-node" aria-label={`Go back to ${v.name}`} style={{ cursor: "pointer" }} onClick={() => restoreVersion(v.id)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); restoreVersion(v.id); } }}>
                       <circle cx={x} cy={y} r="14" fill="transparent" />
                       <circle cx={x} cy={y} r="7" fill="var(--daw-panel)" stroke={c} strokeWidth="3" />
                       <text x={x} y={y - 14} textAnchor="middle" fill="var(--daw-t1)" fontSize="11" fontWeight="600">{v.name.length > 11 ? v.name.slice(0, 10) + "…" : v.name}</text>
@@ -94,6 +94,7 @@ export const HistoryDemo = () => {
                   type="button"
                   onClick={() => goToStep(i)}
                   aria-current={i === cursor}
+                  className="demo-btn"
                   style={{ all: "unset", boxSizing: "border-box", width: "100%", display: "flex", alignItems: "center", gap: 10, height: 34, padding: "0 12px", cursor: "pointer", borderBottom: "1px solid var(--daw-control)", background: i === cursor ? "var(--daw-selected)" : "transparent", color: i > cursor ? "var(--daw-t4)" : "var(--daw-t1)", fontSize: 13 }}
                 >
                   <span style={{ width: 8, height: 8, borderRadius: "50%", flexShrink: 0, background: i === cursor ? "var(--daw-accent)" : "var(--daw-border)" }} />

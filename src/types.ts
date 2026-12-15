@@ -91,21 +91,21 @@ export const PAGE_PATHS = asSEO({
 });
 
 export const PAGE_TITLES = asSEO({
-  home: "Aestra — A free, native DAW",
-  features: "Features — Aestra",
-  pricing: "Pricing — Aestra",
-  changelog: "Changelog — Aestra",
-  docs: "Documentation — Aestra",
-  download: "Download — Aestra",
-  plugins: "Plugins — Aestra",
-  login: "Accounts — Aestra",
-  account: "Accounts — Aestra",
-  privacy: "Privacy Policy — Aestra",
-  terms: "Terms of Service — Aestra",
-  about: "About — Aestra",
-  roadmap: "Roadmap — Aestra",
-  recovery: "Recovery Center — Aestra",
-  "404": "Not Found — Aestra",
+  home: "Aestra",
+  features: "Features · Aestra",
+  pricing: "Pricing · Aestra",
+  changelog: "Changelog · Aestra",
+  docs: "Documentation · Aestra",
+  download: "Download · Aestra",
+  plugins: "Plugins · Aestra",
+  login: "Accounts · Aestra",
+  account: "Accounts · Aestra",
+  privacy: "Privacy Policy · Aestra",
+  terms: "Terms of Service · Aestra",
+  about: "About · Aestra",
+  roadmap: "Roadmap · Aestra",
+  recovery: "Recovery Center · Aestra",
+  "404": "Not Found · Aestra",
 });
 
 export const PAGE_DESCRIPTIONS = asSEO({

@@ -39,123 +39,6 @@ const PROTOCOL = "aestra-agent-protocol/v1";
    sources, one boundary, two destinations, one bus. Decorative —
    the same routing is stated in prose beneath it for anyone who
    can't see it. ───────────────────────────────────────────────── */
-const SignalPath = memo(() => (
-  <svg
-    viewBox="0 0 840 372"
-    className="w-full h-auto"
-    role="img"
-    aria-label="Routing diagram: Report, Investigate and Recover all feed a public–private boundary, which routes to either a GitHub issue or the maintainer, and both resolve."
-  >
-    <defs>
-      {/* userSpaceOnUse: a horizontal <line> has a zero-height bounding
-          box, which makes the default objectBoundingBox units degenerate
-          and the stroke render as nothing. */}
-      <linearGradient id="rc-bus" gradientUnits="userSpaceOnUse" x1="240" y1="0" x2="600" y2="0">
-        <stop offset="0%" stopColor="var(--color-border-2)" />
-        <stop offset="50%" stopColor="var(--color-accent)" stopOpacity="0.6" />
-        <stop offset="100%" stopColor="var(--color-border-2)" />
-      </linearGradient>
-    </defs>
-
-    {/* sources */}
-    {[
-      { x: 140, label: "REPORT", sub: "Say what broke" },
-      { x: 420, label: "INVESTIGATE", sub: "Find the cause" },
-      { x: 700, label: "RECOVER", sub: "Rescue a project" },
-    ].map((s) => (
-      <g key={s.label}>
-        <rect
-          x={s.x - 96}
-          y={18}
-          width={192}
-          height={54}
-          rx={2}
-          fill="var(--color-bg-elev)"
-          stroke="var(--color-border-2)"
-        />
-        <circle cx={s.x - 78} cy={38} r={3} fill="var(--color-accent)" />
-        <text
-          x={s.x - 66}
-          y={42}
-          fill="var(--color-fg)"
-          fontSize="12"
-          fontFamily="var(--font-mono)"
-          letterSpacing="1.6"
-        >
-          {s.label}
-        </text>
-        <text x={s.x - 66} y={60} fill="var(--color-dim)" fontSize="11">
-          {s.sub}
-        </text>
-      </g>
-    ))}
-
-    {/* patch cables into the bus */}
-    <path d="M140 72 C140 110 420 108 420 140" fill="none" stroke="var(--color-border-3)" strokeWidth="1.5" />
-    <path d="M420 72 L420 140" fill="none" stroke="var(--color-border-3)" strokeWidth="1.5" />
-    <path d="M700 72 C700 110 420 108 420 140" fill="none" stroke="var(--color-border-3)" strokeWidth="1.5" />
-
-    {/* the boundary */}
-    <rect x={252} y={140} width={336} height={48} rx={2} fill="var(--color-surface)" stroke="var(--color-accent)" strokeOpacity="0.45" />
-    <line x1={252} y1={188} x2={588} y2={188} stroke="url(#rc-bus)" strokeWidth="2" />
-    <text
-      x={420}
-      y={170}
-      fill="var(--color-fg-muted)"
-      fontSize="12"
-      fontFamily="var(--font-mono)"
-      letterSpacing="1.4"
-      textAnchor="middle"
-    >
-      PUBLIC / PRIVATE BOUNDARY
-    </text>
-
-    {/* split to destinations */}
-    <path d="M420 188 C420 222 240 218 240 250" fill="none" stroke="var(--color-border-3)" strokeWidth="1.5" />
-    <path d="M420 188 C420 222 600 218 600 250" fill="none" stroke="var(--color-border-3)" strokeWidth="1.5" />
-
-    {[
-      { x: 240, label: "GITHUB", sub: "Issue → PR → review" },
-      { x: 600, label: "MAINTAINER", sub: "Private investigation" },
-    ].map((d) => (
-      <g key={d.label}>
-        <rect x={d.x - 96} y={250} width={192} height={52} rx={2} fill="var(--color-bg-elev)" stroke="var(--color-border-2)" />
-        <text
-          x={d.x - 78}
-          y={274}
-          fill="var(--color-fg)"
-          fontSize="12"
-          fontFamily="var(--font-mono)"
-          letterSpacing="1.6"
-        >
-          {d.label}
-        </text>
-        <text x={d.x - 78} y={291} fill="var(--color-dim)" fontSize="11">
-          {d.sub}
-        </text>
-      </g>
-    ))}
-
-    {/* both resolve — dropped onto a shared bus rather than crossed back */}
-    <path d="M240 302 L240 318" fill="none" stroke="var(--color-border-2)" strokeWidth="1.5" />
-    <path d="M600 302 L600 318" fill="none" stroke="var(--color-border-2)" strokeWidth="1.5" />
-    <line x1={240} y1={318} x2={600} y2={318} stroke="url(#rc-bus)" strokeWidth="1.5" />
-    <path d="M420 318 L420 332" fill="none" stroke="var(--color-border-2)" strokeWidth="1.5" />
-    <circle cx={420} cy={338} r={4} fill="var(--color-success)" />
-    <text
-      x={420}
-      y={360}
-      fill="var(--color-muted)"
-      fontSize="11"
-      fontFamily="var(--font-mono)"
-      letterSpacing="1.2"
-      textAnchor="middle"
-    >
-      RESOLVED
-    </text>
-  </svg>
-));
-
 /* ── Copyable block ───────────────────────────────────────────── */
 const CopyBlock = memo(({ label, text }: { label: string; text: string }) => {
   const { success, error } = useToast();
@@ -183,22 +66,22 @@ const CopyBlock = memo(({ label, text }: { label: string; text: string }) => {
   );
 });
 
-/* ── Flat panel, the site's own: a hairline border, no rounding ── */
+/* ── Flat block: no box, the content carries itself ── */
 const Panel = ({ className, children }: { className?: string; children: React.ReactNode }) => (
-  <div className={cn("border border-border bg-surface/30", className)}>{children}</div>
+  <div className={className}>{children}</div>
 );
 
-/* ── Section head: a heavy rule, then number and label, title, and intro in a row ── */
+/* ── Section head: label, title and intro stacked flush left ── */
 const SectionHead = ({
-  n, label, title, badge, children,
-}: { n: string; label: string; title: string; badge?: React.ReactNode; children: React.ReactNode }) => (
-  <div className="border-t border-border-2 pt-5 mb-10 grid lg:grid-cols-12 gap-x-6 gap-y-4 items-baseline">
-    <div className="lg:col-span-2 grid gap-2 justify-items-start">
-      <p className="readout m-0 !text-accent">{n} · {label}</p>
+  label, title, badge, children,
+}: { label: string; title: string; badge?: React.ReactNode; children: React.ReactNode }) => (
+  <div className="border-t border-border-2 pt-6 mb-10">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-4">
+      <p className="readout m-0 !text-accent">{label}</p>
       {badge}
     </div>
-    <h2 className="display-2 m-0 lg:col-span-6 text-[clamp(1.9rem,1.2rem+2.2vw,3rem)]">{title}</h2>
-    <p className="m-0 lg:col-span-4 text-[15px] text-muted leading-relaxed">{children}</p>
+    <h2 className="display-2 m-0 text-[clamp(1.9rem,1.2rem+2.2vw,3rem)] max-w-[24ch]">{title}</h2>
+    <p className="mt-4 mb-0 text-[15px] text-muted leading-relaxed max-w-2xl">{children}</p>
   </div>
 );
 
@@ -399,7 +282,7 @@ const ReportBuilder = memo(() => {
 
   return (
     <div className="grid lg:grid-cols-[minmax(0,1fr)_320px] gap-8 items-start">
-      <Panel className="p-5 sm:p-7">
+      <Panel>
         {/* routing selector */}
         <fieldset className="mb-7">
           <legend className="readout text-dim mb-3">Which part of Aestra?</legend>
@@ -442,7 +325,7 @@ const ReportBuilder = memo(() => {
 
         <div className="grid sm:grid-cols-2 gap-5 mb-6">
           <Field label="Aestra version">
-            <input className={inputCls} value={f.version} onChange={set("version")} placeholder="e.g. 0.7.1-alpha" />
+            <input className={inputCls} value={f.version} onChange={set("version")} placeholder="e.g. 0.8.3-alpha" />
           </Field>
           <Field label="Operating system">
             <input className={inputCls} value={f.os} onChange={set("os")} placeholder="e.g. Arch Linux" />
@@ -455,7 +338,7 @@ const ReportBuilder = memo(() => {
           </Field>
         </div>
 
-        <div className="rounded-[2px] border border-border/80 bg-surface/50 p-4 mb-6">
+        <div className="border-t border-border/60 pt-5 mb-6">
           <p className="readout text-dim mb-1.5">Audio configuration</p>
           <p className="text-[12.5px] text-muted leading-relaxed mb-4 max-w-prose">
             Copy these from Aestra's audio settings. Your browser can report its own sample
@@ -530,7 +413,7 @@ const ReportBuilder = memo(() => {
       </Panel>
 
       <div className="space-y-5 lg:sticky lg:top-24">
-        <Panel className="p-5">
+        <Panel className="border-l border-border-2 pl-5">
           <p className="readout mb-3">What a good report looks like</p>
           <div className="space-y-4 text-[13px] leading-relaxed">
             <div>
@@ -552,7 +435,7 @@ const ReportBuilder = memo(() => {
           </div>
         </Panel>
 
-        <Panel className="p-5">
+        <Panel className="border-l border-border-2 pl-5">
           <div className="flex items-start gap-3">
             <ShieldAlert className="w-4 h-4 text-warn shrink-0 mt-0.5" aria-hidden="true" />
             <div className="text-[13px] leading-relaxed">
@@ -768,7 +651,7 @@ My situation: `;
             a: "The instructions tell it to copy your file first and work on the copy. Your original is never touched.",
           },
         ].map(({ q, a }) => (
-          <div key={q} className="rounded-none bg-surface/50 border border-border/80 p-5">
+          <div key={q} className="border-t border-border-2 pt-4">
             <p className="text-[13.5px] font-medium text-fg mb-1.5">{q}</p>
             <p className="text-[13px] text-muted leading-relaxed">{a}</p>
           </div>
@@ -776,20 +659,15 @@ My situation: `;
       </div>
 
       {/* Path picker */}
-      <div className="rounded-none bg-bg border border-border/80 overflow-hidden mb-10">
-        <div className="px-5 sm:px-6 pt-5 sm:pt-6">
+      <div className="border-t border-border-2 pt-6 mb-10">
+        <div>
           <p className={STEP_LABEL}>Step 1 — which of these is you?</p>
-          <div
-            className="flex flex-wrap gap-1.5 mb-6"
-            role="tablist"
-            aria-label="Choose your situation"
-          >
+          <div className="flex flex-wrap gap-1.5 mb-6">
             {PATHS.map((p) => (
               <button
                 key={p.id}
                 type="button"
-                role="tab"
-                aria-selected={p.id === pathId}
+                aria-pressed={p.id === pathId}
                 onClick={() => setPathId(p.id)}
                 className={cn(
                   "px-4 h-9 text-[13.5px] rounded-[2px] border transition-colors",
@@ -804,13 +682,13 @@ My situation: `;
           </div>
         </div>
 
-        <div className="px-5 sm:px-6 pb-6 sm:pb-7">
+        <div>
           <h3 className="text-[16px] font-semibold text-fg tracking-tight mb-4">
             {path.headline}
           </h3>
 
           <div className="grid sm:grid-cols-2 gap-5 mb-6">
-            <div className="rounded-[2px] bg-surface/60 border border-border/80 p-4">
+            <div className="border-l border-border-2 pl-4">
               <p className={STEP_LABEL}>What you need</p>
               <p className="text-[13px] text-muted leading-relaxed mb-2">{path.need}</p>
               <span
@@ -823,7 +701,7 @@ My situation: `;
                 {path.needsCode ? "Some setup" : "No setup"}
               </span>
             </div>
-            <div className="rounded-[2px] bg-surface/60 border border-border/80 p-4">
+            <div className="border-l border-border-2 pl-4">
               <p className={STEP_LABEL}>Step 2 — where to point it</p>
               <p className="text-[13px] text-muted leading-relaxed">{path.where}</p>
             </div>
@@ -853,7 +731,7 @@ My situation: `;
       </div>
 
       {/* Why this is safe — the halt condition, in plain language first. */}
-      <div className="bg-accent-soft p-5 sm:p-6 mb-10">
+      <div className="border-l-2 border-accent pl-5 sm:pl-6 py-1 mb-10">
         <div className="flex items-start gap-3">
           <Lock className="w-4 h-4 text-accent shrink-0 mt-0.5" aria-hidden="true" />
           <div className="min-w-0">
@@ -881,12 +759,12 @@ My situation: `;
       </div>
 
       {/* Reference material — folded away by default. */}
-      <div className="rounded-none border border-border/80 bg-surface/40 overflow-hidden">
+      <div className="border-t border-border-2">
         <button
           type="button"
           onClick={() => setShowRef((s) => !s)}
           aria-expanded={showRef}
-          className="w-full px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-surface/60 transition-colors"
+          className="w-full px-0 py-4 flex items-center justify-between gap-4 text-left transition-colors"
         >
           <span>
             <span className="block text-[14px] font-medium text-fg">
@@ -901,12 +779,12 @@ My situation: `;
         </button>
 
         {showRef && (
-          <div className="px-5 sm:px-6 pb-6 pt-1 border-t border-border/80">
+          <div className="pb-6 pt-1 border-t border-border/80">
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 my-6">
               {TOOLKIT.map(({ name, title, icon: Icon, blurb }) => (
                 <div
                   key={name}
-                  className="rounded-none bg-bg border border-border/80 p-5 flex flex-col hover:border-border-2 transition-colors"
+                  className="border-t border-border-2 pt-4 flex flex-col"
                 >
                   <div className="flex items-start gap-2.5 mb-2">
                     <Icon className="w-4 h-4 text-accent shrink-0 mt-0.5" aria-hidden="true" />
@@ -931,7 +809,7 @@ My situation: `;
                 </div>
               ))}
 
-              <div className="rounded-none bg-surface border border-border/80 p-5 flex flex-col">
+              <div className="border-t border-border-2 pt-4 flex flex-col">
                 <p className="readout mb-3">Base protocol</p>
                 <p className="text-[13px] text-muted leading-relaxed flex-1 mb-4">
                   The rules every set above assumes: what the audio engine can't tolerate, how
@@ -1013,7 +891,7 @@ const sevStyle: Record<IssueRow["sev"], { mark: string; cls: string }> = {
 const RecoverPanel = memo(() => (
   <div className="grid lg:grid-cols-2 gap-8 items-start">
     <div>
-      <div className="bg-[color-mix(in_srgb,var(--color-error)_8%,transparent)] p-5 mb-6">
+      <div className="border-l-2 border-error pl-5 py-1 mb-6">
         <div className="flex items-start gap-3">
           <AlertTriangle className="w-4 h-4 text-error shrink-0 mt-0.5" aria-hidden="true" />
           <div>
@@ -1030,9 +908,9 @@ const RecoverPanel = memo(() => (
 
       <CopyBlock
         label="preservation layout"
-        text={`MySong.aestra
-  ├── MySong-recovery-original.aestra   ← never modified
-  └── MySong-recovery-working.aestra    ← all work happens here`}
+        text={`MySong.aes
+  ├── MySong-recovery-original.aes   ← never modified
+  └── MySong-recovery-working.aes    ← all work happens here`}
       />
 
       <div className="mt-8 space-y-5">
@@ -1086,6 +964,7 @@ const RecoverPanel = memo(() => (
           </span>
           <span className="readout text-warn">4 warnings</span>
           <span className="readout text-error">1 unrecoverable</span>
+          <span className="readout text-warn">1 modified</span>
         </div>
         <ul className="divide-y divide-border/60">
           {SAMPLE_REPORT.map((row) => {
@@ -1137,7 +1016,7 @@ export const Recovery = memo((_: PageProps) => (
       <div className="max-w-6xl mx-auto">
         <FadeIn>
           <p className="readout mb-5">Recovery Center</p>
-          <h1 className="display text-[clamp(3rem,1.6rem+5vw,7rem)] mb-6 max-w-[16ch]">
+          <h1 className="display text-[clamp(2.75rem,6vw,4.75rem)] leading-[0.92] mb-6 max-w-[18ch]">
             Something broke? Start here.
           </h1>
           <p className="text-base sm:text-lg text-muted leading-relaxed max-w-2xl mb-4">
@@ -1150,9 +1029,23 @@ export const Recovery = memo((_: PageProps) => (
         </FadeIn>
 
         <FadeIn delay={0.1}>
-          <div className="mt-12 rounded-none bg-bg border border-border/80 p-5 sm:p-8">
-            <SignalPath />
+          <div className="mt-12 grid sm:grid-cols-3 gap-6 sm:gap-8 max-w-4xl">
+            {[
+              { title: "Report", body: "Say what broke, in your own words. That's enough for most problems." },
+              { title: "Investigate", body: "Hand it to an AI assistant, following Aestra's own instructions." },
+              { title: "Recover", body: "Get your song back, with a plain list of what survived." },
+            ].map(({ title, body }) => (
+              <div key={title} className="border-t border-border-2 pt-4">
+                <p className="text-[15px] font-medium text-fg mb-1.5">{title}</p>
+                <p className="text-[13px] text-muted leading-relaxed mb-0">{body}</p>
+              </div>
+            ))}
           </div>
+          <p className="mt-8 mb-0 text-[13.5px] text-dim leading-relaxed max-w-2xl">
+            Public problems go on GitHub, where everyone can see the fix. If the trail runs
+            into a part that isn't public, it stops there and comes to me — your project
+            never gets posted by accident.
+          </p>
         </FadeIn>
       </div>
     </section>
@@ -1161,7 +1054,7 @@ export const Recovery = memo((_: PageProps) => (
     <section className="sec" id="report">
       <div className="max-w-6xl mx-auto">
         <FadeIn>
-          <SectionHead n="01" label="Report" title="I found a bug. I just want it fixed." badge={<Badge variant="outline">No account needed</Badge>}>
+          <SectionHead label="Report" title="I found a bug. I just want it fixed." badge={<Badge variant="outline">No account needed</Badge>}>
             Fill this in and it builds the report in the shape the maintainer uses. For most
             people, this is all you need.
           </SectionHead>
@@ -1176,7 +1069,7 @@ export const Recovery = memo((_: PageProps) => (
     <section className="sec" id="investigate">
       <div className="max-w-6xl mx-auto">
         <FadeIn>
-          <SectionHead n="02" label="Investigate" title="Let an AI assistant dig into it for you.">
+          <SectionHead label="Investigate" title="Let an AI assistant dig into it for you.">
             You don't need to know how Aestra is built or write any code. Pick your situation,
             copy the prompt and paste it. It gives the assistant Aestra's own instructions: how
             to reproduce a problem before changing anything, what it must never break, where to
@@ -1193,7 +1086,7 @@ export const Recovery = memo((_: PageProps) => (
     <section className="sec" id="recover">
       <div className="max-w-6xl mx-auto">
         <FadeIn>
-          <SectionHead n="03" label="Recover" title="My project is damaged, crashes or won't open.">
+          <SectionHead label="Recover" title="My project is damaged, crashes or won't open.">
             Rescuing a song is different from fixing Aestra. The aim is to keep as much of your
             music as possible, find the damaged part instead of rebuilding around it, and tell
             you exactly what survived.
@@ -1209,7 +1102,7 @@ export const Recovery = memo((_: PageProps) => (
     <section className="sec-aside" id="routing">
       <div className="max-w-6xl mx-auto">
         <FadeIn>
-          <SectionHead n="04" label="Where it goes" title="Bring me what you found. Fixing it is my job, not yours.">
+          <SectionHead label="Where it goes" title="Bring me what you found. Fixing it is my job, not yours.">
             Some parts of Aestra aren't public, so there's a point past which nobody else
             can follow the trail. Don't try to rebuild those parts to get around it, and
             don't let an assistant try either.
@@ -1224,7 +1117,7 @@ export const Recovery = memo((_: PageProps) => (
             </div>
 
             <Panel className="overflow-hidden lg:col-span-7">
-              <div className="px-4 py-3 border-b border-border/80">
+              <div className="py-3 border-b border-border/80">
                 <span className="readout text-dim">Routing</span>
               </div>
               <ul className="divide-y divide-border/60 text-[13.5px]">
@@ -1234,7 +1127,7 @@ export const Recovery = memo((_: PageProps) => (
                   { icon: ShieldAlert, when: "Security vulnerability", to: SECURITY, href: `mailto:${SECURITY}` },
                   { icon: FileJson, when: "Damaged project file", to: "recover-project first", href: `${SKILLS}/recover-project/SKILL.md` },
                 ].map(({ icon: Icon, when, to, href }) => (
-                  <li key={when} className="px-4 py-3.5 flex items-start gap-3">
+                  <li key={when} className="py-3.5 flex items-start gap-3">
                     <Icon className="w-4 h-4 text-muted shrink-0 mt-0.5" aria-hidden="true" />
                     <div className="min-w-0 flex-1">
                       <p className="text-fg-muted mb-0.5">{when}</p>
@@ -1255,7 +1148,7 @@ export const Recovery = memo((_: PageProps) => (
         </FadeIn>
 
         <FadeIn delay={0.05}>
-          <div className="mt-10 rounded-none bg-surface/50 border border-border/80 p-5 sm:p-6">
+          <div className="mt-10 border-t border-border-2 pt-6">
             <div className="flex items-start gap-3">
               <CheckCircle2 className="w-4 h-4 text-success shrink-0 mt-0.5" aria-hidden="true" />
               <div>

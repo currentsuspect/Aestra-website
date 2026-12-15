@@ -40,6 +40,7 @@ export const PlayDot = ({ playing, onClick, label = "Play" }: { playing: boolean
     onClick={onClick}
     aria-label={playing ? "Stop" : label}
     aria-pressed={playing}
+    className="demo-btn"
     style={{ all: "unset", cursor: "pointer", width: 34, height: 34, borderRadius: "50%", background: "var(--daw-t1)", color: "var(--daw-chrome)", display: "grid", placeItems: "center", boxSizing: "border-box" }}
   >
     <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">

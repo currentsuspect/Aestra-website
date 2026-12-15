@@ -66,7 +66,7 @@ const GROUPS: Group[] = [
     title: "Reference",
     lede: "What's decided, what's shipped and what the license says.",
     entries: [
-      { title: "Changelog", note: "Every release, with a preview of each change.", href: "/changelog", page: "changelog" },
+      { title: "Changelog", note: "Every release, with animated previews for many changes.", href: "/changelog", page: "changelog" },
       { title: "Roadmap", note: "What works, what's being built, what's next.", href: "/roadmap", page: "roadmap" },
       { title: "Philosophy", note: "What Aestra is for, in its own words.", href: `${REPO}/philosophy.md` },
       { title: "License", note: "ASSAL v1.2: what you can do with the software. Your music is always yours.", href: `${REPO}/LICENSING.md` },

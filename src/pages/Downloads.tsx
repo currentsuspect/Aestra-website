@@ -22,9 +22,9 @@ const LinuxIcon = (props: SVGProps<SVGSVGElement>) => (
 );
 
 const REPO = "https://github.com/currentsuspect/Aestra";
-const BUILD_DOCS = `${REPO}#build`;
+const BUILD_DOCS = `${REPO}/blob/main/docs/getting-started/building.md`;
 
-export const Downloads = ({ setPage }: PageProps) => {
+export const Downloads = ({ setPage, onEarlyAccess }: PageProps) => {
   const currentOS = useMemo(() => detectOS(), []);
 
   const builds = [
@@ -80,6 +80,11 @@ export const Downloads = ({ setPage }: PageProps) => {
             the Early access button and I&rsquo;ll send it. You can also build it
             yourself from the source.
           </p>
+          {onEarlyAccess && (
+            <button type="button" onClick={() => onEarlyAccess()} className="btn btn-accent h-10 px-5 text-sm mt-6">
+              Request early access
+            </button>
+          )}
           {currentOS === "macOS" && (
             <p className="mt-4 text-[13px] text-muted leading-relaxed max-w-xl">
               You&rsquo;re on macOS. Aestra doesn&rsquo;t run on macOS: the app can&rsquo;t

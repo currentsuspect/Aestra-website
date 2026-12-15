@@ -180,7 +180,7 @@ export const EarlyAccessModal = ({
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full h-11 rounded-lg bg-fg text-on-accent font-medium text-sm hover:bg-fg-muted transition-colors disabled:opacity-50"
+                className="w-full h-11 rounded-lg bg-fg text-bg font-medium text-sm hover:bg-fg-muted transition-colors disabled:opacity-50"
               >
                 {submitting ? "Sending…" : copy.cta}
               </button>
