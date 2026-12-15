@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useRef, useState } from "react";
+import React, { memo, useEffect, useId, useRef, useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { D } from "../mock/emberSession";
 import type { Scene } from "./kit";
@@ -46,6 +46,7 @@ const PlayScene = memo(({ scene, id }: { scene?: Scene; id: string }) => {
   }, [scene, still]);
 
   const replay = () => { origin.current = performance.now(); setT(0); };
+  const maskId = useId().replace(/[^a-zA-Z0-9]/g, "");
 
   return (
     <div ref={box} className="pvs" id={id} aria-busy={scene ? undefined : true}>
@@ -62,7 +63,17 @@ const PlayScene = memo(({ scene, id }: { scene?: Scene; id: string }) => {
       <div className="pvs-view">
       <svg viewBox={`0 0 ${W} ${H}`} className="pvs-svg" role={scene ? "img" : undefined} aria-hidden={scene ? undefined : true}
         aria-label={scene ? `Animated illustration: ${scene.title}` : undefined} style={{ background: D.bed }}>
-        {scene?.draw(t)}
+        {/* Feathered edges: the scene dissolves into the surface instead of ending at a hard inner border,
+            so tracks and clips bleed off instead of looking implanted (owner, 15 Dec 2026). */}
+        <defs>
+          <filter id={`${maskId}-blur`} x="-5%" y="-5%" width="110%" height="110%">
+            <feGaussianBlur stdDeviation="7" />
+          </filter>
+          <mask id={`${maskId}-fade`} maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
+            <rect x={10} y={10} width={W - 20} height={H - 20} fill="#fff" filter={`url(#${maskId}-blur)`} />
+          </mask>
+        </defs>
+        <g mask={`url(#${maskId}-fade)`}>{scene?.draw(t)}</g>
       </svg>
       </div>
       <div className="pvs-progress" aria-hidden="true">

@@ -4,6 +4,6 @@ date: Dec 2026 – present
 status: active
 order: 0
 ---
-Next is the public beta.
+Working toward the public beta on 25 December 2026.
 
-- **docs**: In progress.
+- **new**: The public beta — free, on Windows and Linux, like the rest of Aestra.

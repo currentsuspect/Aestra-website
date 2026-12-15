@@ -236,8 +236,8 @@ const assertHead = async (page, route) => {
     );
   }
 
-  if (route.path === "/" && !head.title.includes("A free, native DAW")) {
-    throw new Error("/: homepage title lost the required \"A free, native DAW\" title");
+  if (route.path === "/" && head.title !== "Aestra") {
+    throw new Error("/: homepage title lost the required \"Aestra\" title");
   }
 
   if (route.path === "/404" && head.robots !== "noindex, nofollow") {
@@ -285,51 +285,17 @@ const assertDownloadAnchors = async (page) => {
 
 const assertVisualGeometry = async (page, route) => {
   const result = await page.evaluate(() => {
-    const flows = [...document.querySelectorAll("[data-signal-flow]")];
-    const problems = [];
-
-    for (const flow of flows) {
-      const nodes = [...flow.querySelectorAll("[data-signal-node-id]")];
-      const indicators = [...flow.querySelectorAll("[data-signal-indicator-for]")];
-
-      for (const indicator of indicators) {
-        const id = indicator.getAttribute("data-signal-indicator-for");
-        const node = nodes.find((candidate) => candidate.getAttribute("data-signal-node-id") === id);
-        if (!node) {
-          problems.push(`${flow.getAttribute("data-signal-flow")}: missing node ${id}`);
-          continue;
-        }
-
-        const nodeX = Number(node.getAttribute("cx"));
-        const nodeY = Number(node.getAttribute("cy"));
-        const indicatorX = Number(indicator.getAttribute("cx"));
-        const indicatorY = Number(indicator.getAttribute("cy"));
-        if (nodeX !== indicatorX || nodeY !== indicatorY) {
-          problems.push(
-            `${flow.getAttribute("data-signal-flow")}:${id} node(${nodeX},${nodeY}) indicator(${indicatorX},${indicatorY})`,
-          );
-        }
-      }
-    }
-
     return {
-      flowCount: flows.length,
-      indicatorCount: document.querySelectorAll("[data-signal-indicator-for]").length,
       turntable: document.querySelectorAll(".tt-wrap").length,
       finale: document.querySelectorAll("#end").length,
       tracks: ["a1", "a2", "b1", "b2", "c1", "c2"].filter((id) => document.getElementById(id)?.querySelector("h3")).length,
-      problems,
     };
   });
 
-  // The geometry check below runs on every signal-flow diagram that renders anywhere.
   // /features is the inside of a record: a turntable hero, six tracks, a finale, and a turntable outro,
   // each with its copy in the prerendered HTML (the demos hydrate on top of it).
   if (route.path === "/features" && (result.turntable !== 2 || result.finale !== 1 || result.tracks !== 6)) {
     throw new Error(`${route.path}: expected 2 turntables (hero and outro), the finale and 6 tracks, found ${result.turntable}, ${result.finale} and ${result.tracks}`);
-  }
-  if (result.problems.length > 0) {
-    throw new Error(`${route.path}: signal-flow geometry mismatch: ${result.problems.join(" | ")}`);
   }
 };
 

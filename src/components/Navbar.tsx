@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useLayoutEffect, useMemo, useRef, useCallback, memo } from "react";
 import { Menu, X } from "lucide-react";
-import { GitHubIcon } from "./Icons";
+import { DiscordIcon, GitHubIcon } from "./Icons";
 import { cn } from "../lib";
 import { ThemePicker } from "./ThemePicker";
 import { Mark } from "./Mark";
@@ -168,7 +168,7 @@ export const Navbar = memo(({ activePage, setPage, onEarlyAccess, earlyAccessLab
           aria-label="Aestra — home"
         >
           <Mark className="w-6 h-6 text-accent-fill" />
-          <span className="text-[16px] font-extrabold text-fg lowercase tracking-[-0.01em] [font-stretch:125%]">aestra</span>
+          <span className="text-[16px] font-extrabold text-fg tracking-[-0.01em] [font-stretch:125%]">Aestra</span>
         </a>
 
         <nav aria-label="Main navigation" className="hidden md:block">
@@ -185,7 +185,16 @@ export const Navbar = memo(({ activePage, setPage, onEarlyAccess, earlyAccessLab
           >
             <GitHubIcon className="w-4 h-4" aria-hidden="true" />
           </a>
-          <ThemePicker />
+          <a
+            href="https://discord.gg/48DUWgvPZ"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-quiet h-8 w-8 hidden sm:inline-flex"
+            aria-label="Discord (opens in new tab)"
+          >
+            <DiscordIcon className="w-4 h-4" aria-hidden="true" />
+          </a>
+          <ThemePicker showName={false} />
           <button
             type="button"
             onClick={() => onEarlyAccess?.()}

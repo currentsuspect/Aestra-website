@@ -118,20 +118,28 @@ export const Label = ({ x, y, children, size = 11, color = D.t2, anchor = "start
 /** A DAW panel: title strip, window keys, body. */
 export const Panel = ({ x = 8, y = 8, w = W - 16, h = H - 16, title, right, children }: {
   x?: number; y?: number; w?: number; h?: number; title: string; right?: React.ReactNode; children?: React.ReactNode;
-}) => (
+}) => {
+  // A panel filling the whole scene is the stage itself, not a window inside it: no frame, strip or keys —
+  // the one surface is the stage's own (border, header bar), and the scene draws straight onto it. Inset
+  // panels keep their window chrome: they are windows within the scene.
+  const fullFrame = x <= 8 && y <= 8 && w >= W - 16 && h >= H - 16;
+  return (
   <g>
-    <rect x={x} y={y} width={w} height={h} fill={D.chrome} stroke={D.border} />
-    <rect x={x} y={y} width={w} height={24} fill={D.panel} />
-    <line x1={x} x2={x + w} y1={y + 24.5} y2={y + 24.5} stroke={D.border} />
+    {!fullFrame && <rect x={x} y={y} width={w} height={h} fill={D.chrome} stroke={D.border} />}
+    {!fullFrame && <rect x={x} y={y} width={w} height={24} fill={D.panel} />}
+    {!fullFrame && <line x1={x} x2={x + w} y1={y + 24.5} y2={y + 24.5} stroke={D.border} />}
     <Label x={x + 10} y={y + 16} size={10.5} color={D.t2} weight={600}>{title.toUpperCase()}</Label>
     {right}
+    {!fullFrame && (
     <g stroke={D.t3} strokeWidth={1.2} fill="none">
       <line x1={x + w - 44} x2={x + w - 36} y1={y + 12.5} y2={y + 12.5} />
       <path d={`M${x + w - 18} ${y + 8.5}l7 7M${x + w - 11} ${y + 8.5}l-7 7`} />
     </g>
+    )}
     {children}
   </g>
-);
+  );
+};
 
 /** Plugin editor window (their own accent, like the real editors). */
 export const PluginWindow = ({ x, y, w, h, name, tag, accent, children }: {
@@ -357,12 +365,28 @@ export const Roll = ({ x, y, w, h, rows, beats, notes, rowNames, quiet = false, 
         const pitch = rows - 1 - r;
         const isBlack = black.includes(pitch % 12);
         return (
-          <g key={r}>
-            <rect x={x + kw} y={y + r * rh} width={w - kw} height={rh} fill={isBlack ? (quiet ? "var(--daw-bed)" : "var(--daw-chrome)") : "var(--daw-bed)"} />
-            <rect x={x} y={y + r * rh + 0.5} width={kw - 2} height={rh - 1} fill={isBlack ? D.control : D.raised} />
-            {rowNames?.[pitch] && <Label x={x + kw - 5} y={y + r * rh + rh / 2 + 3.5} size={8.5} anchor="end" color={D.t2}>{rowNames[pitch]}</Label>}
-          </g>
+          <rect key={r} x={x + kw} y={y + r * rh} width={w - kw} height={rh} fill={isBlack ? (quiet ? "var(--daw-bed)" : "var(--daw-chrome)") : "var(--daw-bed)"} />
         );
+      })}
+      {/* The keybed as a piano: white keys full-length and light, black keys short, dark and straddling
+          the boundary between the whites either side of them (owner, 15 Dec 2026: not a gray strip). */}
+      {Array.from({ length: rows }, (_, r) => {
+        const pitch = rows - 1 - r;
+        if (black.includes(pitch % 12)) return null;
+        return <rect key={`w${r}`} x={x} y={y + r * rh + 0.5} width={kw - 2} height={rh - 1} fill="#E9E5DC" stroke={D.borderStrong} strokeWidth={0.75} />;
+      })}
+      {Array.from({ length: rows }, (_, r) => {
+        const pitch = rows - 1 - r;
+        if (!black.includes(pitch % 12)) return null;
+        const top = Math.max(y, y + r * rh - rh * 0.32);
+        const bottom = Math.min(y + h, y + r * rh + rh * 1.32);
+        return <rect key={`b${r}`} x={x + kw * 0.4} y={top} width={kw * 0.58} height={bottom - top} rx={1} fill="#141318" stroke={D.borderStrong} strokeWidth={0.75} />;
+      })}
+      {Array.from({ length: rows }, (_, r) => {
+        const pitch = rows - 1 - r;
+        return rowNames?.[pitch]
+          ? <Label key={`n${r}`} x={x + kw - 5} y={y + r * rh + rh / 2 + 3.5} size={8.5} anchor="end" color={D.t2}>{rowNames[pitch]}</Label>
+          : null;
       })}
       {Array.from({ length: beats * 4 + 1 }, (_, i) => {
         const bar = i % 16 === 0;

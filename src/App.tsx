@@ -46,6 +46,14 @@ const LazyPage = ({ children }: { children: React.ReactNode }) => (
 
 const scrollOpts: ScrollIntoViewOptions = prefersReducedMotion() ? { behavior: "auto" } : { behavior: "smooth" };
 
+const queryHash = (hash: string) => {
+  try {
+    return document.querySelector(hash);
+  } catch {
+    return null;
+  }
+};
+
 export const App = () => {
   const [page, setPage] = useState(() => resolvePage(window.location.pathname));
   useTheme();
@@ -55,7 +63,7 @@ export const App = () => {
   // should restore the user's previous scroll position automatically.
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
-      window.history.scrollRestoration = 'manual';
+      window.history.scrollRestoration = 'auto';
     }
   }, []);
 
@@ -156,7 +164,7 @@ export const App = () => {
       // Retry until the lazy-loaded target exists.
       let attempts = 0;
       const tryScroll = () => {
-        const target = document.querySelector(hash);
+        const target = queryHash(hash);
         if (target) {
           target.scrollIntoView(scrollOpts);
           (target as HTMLElement).focus?.({ preventScroll: true });
@@ -176,10 +184,11 @@ export const App = () => {
     const handleClick = (e: MouseEvent) => {
       const target = (e.target as HTMLElement).closest("a[href^='#']");
       if (!target) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
       const hash = target.getAttribute("href");
       if (!hash || hash === "#") return;
       e.preventDefault();
-      const dest = document.querySelector(hash);
+      const dest = queryHash(hash);
       if (dest) {
         dest.scrollIntoView(scrollOpts);
         (dest as HTMLElement).focus?.({ preventScroll: true });
@@ -204,8 +213,8 @@ export const App = () => {
   const handleEarlyAccess = useCallback((purpose?: EarlyAccessPurpose) => {
     if (phase !== "site" && (purpose ?? "early-access") === "early-access") {
       if (window.location.pathname !== "/") { window.history.pushState(null, "", "/"); setPage("home"); }
-      if (phase === "countdown") window.setTimeout(() => document.getElementById("launch-notify")?.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
-      else window.scrollTo({ top: 0, behavior: "smooth" }); // launched: the downloads are at the top of the home page
+      if (phase === "countdown") window.setTimeout(() => document.getElementById("launch-notify")?.scrollIntoView({ behavior: scrollOpts.behavior, block: "center" }), 60);
+      else window.scrollTo({ top: 0, behavior: scrollOpts.behavior }); // launched: the downloads are at the top of the home page
       return;
     }
     setEarlyAccessPurpose(purpose ?? "early-access");
@@ -257,7 +266,7 @@ export const App = () => {
       case "docs":
         return withShell(<LazyPage><Docs setPage={handleSetPage} /></LazyPage>, "docs");
       case "download":
-        return withShell(<LazyPage><Downloads setPage={handleSetPage} /></LazyPage>, "download");
+        return withShell(<LazyPage><Downloads setPage={handleSetPage} onEarlyAccess={handleEarlyAccess} /></LazyPage>, "download");
       case "login":
       case "account":
         return withShell(<LazyPage><Dashboard setPage={handleSetPage} /></LazyPage>, "home");
@@ -304,7 +313,7 @@ export const App = () => {
     <ToastProvider>
       <div className="site-shell min-h-screen text-fg font-sans selection:bg-accent-soft">
         <EarlyAccessModal open={earlyAccessOpen} onClose={() => setEarlyAccessOpen(false)} purpose={earlyAccessPurpose} />
-        <main className="page-enter" id="main-content">
+        <main className="page-enter outline-none" id="main-content" tabIndex={-1}>
           {renderPage()}
         </main>
       </div>

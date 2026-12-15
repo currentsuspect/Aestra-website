@@ -84,6 +84,7 @@ export const RoutingDemo = () => {
                 type="button"
                 onClick={() => { setSel(sel === row ? null : row); setMsg(""); }}
                 aria-pressed={sel === row}
+                className="demo-btn"
                 style={{
                   all: "unset", boxSizing: "border-box", position: "absolute", left: SRC_X, top: srcY(i), width: SRC_W, height: NODE_H, cursor: "pointer",
                   display: "flex", alignItems: "center", gap: 8, padding: "0 12px", fontSize: 12, fontWeight: 500,
@@ -102,6 +103,7 @@ export const RoutingDemo = () => {
               type="button"
               onClick={() => { setSel(sel === "bus" ? null : "bus"); setMsg(""); }}
               aria-pressed={sel === "bus"}
+              className="demo-btn"
               style={{
                 all: "unset", boxSizing: "border-box", position: "absolute", left: BUS.x, top: BUS.y, width: BUS.w, height: NODE_H, cursor: "pointer",
                 display: "flex", alignItems: "center", gap: 8, padding: "0 12px", fontSize: 12, fontWeight: 500,
