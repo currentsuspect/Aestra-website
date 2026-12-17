@@ -111,35 +111,41 @@ const GROUPS: Group[] = [
 const tag = (it: Item) =>
   it.soon ? "Soon" : it.page ? "On this site" : it.href?.startsWith("#") ? "Above" : "GitHub";
 
+// Title and tag share the first line on phones, with the note full width below; three columns from sm up.
 const rowCls =
-  "grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)_auto] gap-x-6 gap-y-1 py-3.5 items-baseline";
+  "relative grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,13rem)_minmax(0,1fr)_auto] gap-x-6 gap-y-1 py-3.5 items-baseline";
 
+/* A linked row is clickable across its width through the title link's ::after, but the note
+   stays outside the link, so a term in it opens its meaning without following the row. */
 const Row = ({ item, setPage }: { item: Item; setPage: PageProps["setPage"] }) => {
-  const inner = (
-    <>
-      <span className={`text-fg text-[16px] font-semibold${item.href ? " group-hover:text-accent transition-colors" : ""}`}>{item.title}</span>
-      <span className="text-muted text-[14.5px] leading-relaxed">{item.note ? withTerms(item.note) : null}</span>
-      <span className={item.soon ? "readout text-dim" : "readout text-accent"}>{tag(item)}</span>
-    </>
+  const external = item.href?.startsWith("http");
+  const title = item.href ? (
+    <a
+      href={item.href}
+      className="text-fg text-[16px] font-semibold group-hover:text-accent transition-colors after:absolute after:inset-0 after:content-['']"
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      onClick={item.page ? (ev) => {
+        if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button !== 0) return;
+        ev.preventDefault();
+        setPage(item.page!);
+      } : undefined}
+    >
+      {item.title}
+    </a>
+  ) : (
+    <span className="text-fg text-[16px] font-semibold">{item.title}</span>
   );
-  if (!item.href) {
-    return <li className="list-none border-b border-border"><div className={rowCls}>{inner}</div></li>;
-  }
-  const external = item.href.startsWith("http");
   return (
     <li className="list-none border-b border-border">
-      <a
-        href={item.href}
-        className={`${rowCls} group`}
-        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-        onClick={item.page ? (ev) => {
-          if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button !== 0) return;
-          ev.preventDefault();
-          setPage(item.page!);
-        } : undefined}
-      >
-        {inner}
-      </a>
+      <div className={`${rowCls}${item.href ? " group" : ""}`}>
+        {title}
+        {item.note ? (
+          <span className="col-span-2 row-start-2 sm:col-span-1 sm:row-start-auto text-muted text-[14.5px] leading-relaxed [&_.term]:relative [&_.term]:z-[1]">
+            {withTerms(item.note)}
+          </span>
+        ) : <span className="hidden sm:block" aria-hidden="true" />}
+        <span className={`col-start-2 row-start-1 sm:col-start-auto sm:row-start-auto ${item.soon ? "readout text-dim" : "readout text-accent"}`}>{tag(item)}</span>
+      </div>
     </li>
   );
 };

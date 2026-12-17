@@ -80,9 +80,12 @@ export const Blueprint = ({ figure }: { figure: BlueprintFigure }) => {
     }
     if (!prev.current) {
       setClip({ inset: pointInset(part.rect, W, H), on: true, instant: true });
-      const raf = requestAnimationFrame(() => requestAnimationFrame(() => setClip({ inset: insetOf(part.rect, W, H), on: true })));
+      let inner = 0;
+      const outer = requestAnimationFrame(() => {
+        inner = requestAnimationFrame(() => setClip({ inset: insetOf(part.rect, W, H), on: true }));
+      });
       prev.current = part;
-      return () => cancelAnimationFrame(raf);
+      return () => { cancelAnimationFrame(outer); cancelAnimationFrame(inner); };
     }
     setClip({ inset: insetOf(part.rect, W, H), on: true });
     prev.current = part;

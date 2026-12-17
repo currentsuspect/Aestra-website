@@ -30,12 +30,25 @@ export const Term = ({ t, children }: { t?: string; children: React.ReactNode })
   const [pinned, setPinned] = useState(false);
   const [place, setPlace] = useState<Placement | null>(null);
   const timer = useRef<number>();
+  // Hover (on the word or its meaning), focus and a pin each keep it open; it closes when none is left.
+  const hovered = useRef(false);
+  const focused = useRef(false);
+  const pinnedRef = useRef(false);
 
   const close = useCallback(() => {
     window.clearTimeout(timer.current);
+    hovered.current = false;
+    pinnedRef.current = false;
     setOpen(false);
     setPinned(false);
   }, []);
+
+  const release = useCallback(() => {
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => {
+      if (!hovered.current && !focused.current && !pinnedRef.current) close();
+    }, 110);
+  }, [close]);
 
   const show = useCallback(() => {
     window.clearTimeout(timer.current);
@@ -68,7 +81,8 @@ export const Term = ({ t, children }: { t?: string; children: React.ReactNode })
     if (!open) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
     const onDown = (e: PointerEvent) => {
-      if (!ref.current?.contains(e.target as Node)) close();
+      const t = e.target as Node;
+      if (!ref.current?.contains(t) && !tipRef.current?.contains(t)) close();
     };
     const onMove = () => requestAnimationFrame(measure);
     window.addEventListener("keydown", onKey);
@@ -98,13 +112,20 @@ export const Term = ({ t, children }: { t?: string; children: React.ReactNode })
         aria-describedby={open ? id : undefined}
         aria-expanded={open}
         data-open={open || undefined}
-        onPointerEnter={(e) => { if (e.pointerType === "mouse" && hoverable()) { window.clearTimeout(timer.current); timer.current = window.setTimeout(show, 90); } }}
-        onPointerLeave={(e) => { if (e.pointerType === "mouse" && !pinned) { window.clearTimeout(timer.current); timer.current = window.setTimeout(close, 110); } }}
-        onFocus={() => show()}
-        onBlur={() => { if (!pinned) close(); }}
-        onClick={() => {
+        onPointerEnter={(e) => {
+          if (e.pointerType !== "mouse" || !hoverable()) return;
+          hovered.current = true;
+          window.clearTimeout(timer.current);
+          if (!open) timer.current = window.setTimeout(show, 90);
+        }}
+        onPointerLeave={(e) => { if (e.pointerType === "mouse") { hovered.current = false; release(); } }}
+        onFocus={() => { focused.current = true; show(); }}
+        onBlur={() => { focused.current = false; release(); }}
+        onClick={(e) => {
+          e.preventDefault();
           if (pinned) { close(); return; }
           show();
+          pinnedRef.current = true;
           setPinned(true);
         }}
       >
@@ -117,6 +138,8 @@ export const Term = ({ t, children }: { t?: string; children: React.ReactNode })
             id={id}
             role="tooltip"
             className="term-tip"
+            onPointerEnter={() => { hovered.current = true; window.clearTimeout(timer.current); }}
+            onPointerLeave={() => { hovered.current = false; release(); }}
             data-above={place?.above ? "" : undefined}
             style={place ? { left: place.left, top: place.top } : { left: -9999, top: 0, visibility: "hidden" }}
           >

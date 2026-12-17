@@ -30,7 +30,6 @@
   background: var(--color-surface-2);
   border: 1px solid var(--color-border-2);
   border-radius: var(--radius-md, 3px);
-  pointer-events: none;
   animation: termIn 140ms var(--ease-out, ease);
   text-align: left;
 }
