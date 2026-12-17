@@ -198,7 +198,7 @@ export const buildPageStructuredData = (
       name: "Aestra documentation",
       headline: "Aestra documentation",
       description:
-        "Documentation for the Aestra DAW: build guides, how it works, reference, license and philosophy.",
+        "Documentation for the Aestra DAW: a guided tour of the Timeline, guides to making music, reference, and the build and technical docs.",
       author: { "@id": `${ORIGIN}/#founder` },
       publisher: { "@id": ORG_ID },
       inLanguage: "en-US",
