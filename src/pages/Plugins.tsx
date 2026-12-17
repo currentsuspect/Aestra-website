@@ -188,6 +188,12 @@ const PluginShot = ({ plugin }: { plugin: Plugin }) => {
   );
 };
 
+/* The wall plaque under the print. Numbering continues from the home
+   page's Fig 1 (the Timeline), so the first plugin here is Fig 2. */
+const PluginPlaque = ({ index, name }: { index: number; name: string }) => (
+  <p className="readout m-0 mt-5 text-center">Fig {index + 2}: The {name.replace("Aestra ", "")}.</p>
+);
+
 export const Plugins = ({ setPage }: PageProps) => {
   useStructuredData("plugins-structured-data", PLUGINS_LD);
   const [videoOpen, setVideoOpen] = useState(false);
@@ -225,14 +231,17 @@ export const Plugins = ({ setPage }: PageProps) => {
         </div>
 
         <div className="mt-14 sm:mt-16 grid lg:grid-cols-12 gap-10 lg:gap-6 items-start">
-          {/* The sleeve: the open plugin's editor on black (desktop). */}
+          {/* The sleeve: the open plugin's editor matted on a lit wall (desktop). */}
           <div className="hidden lg:block lg:col-span-6 lg:sticky lg:top-24">
-            <div className="aspect-square bg-[var(--daw-bed)] grid place-items-center p-[7%]">
-              {current.shot ? <PluginShot plugin={current} key={current.id} /> : <span className="readout">Screenshot coming</span>}
-            </div>
-            <div className="readout flex justify-between gap-4 py-3 border-b border-border">
-              <span>Fig {openIndex + 1}: {current.name}.</span>
-              <span>Captured from the running alpha</span>
+            <div className="plugin-wall px-[7%] pt-[7%] pb-[10%]">
+              {current.shot ? (
+                <>
+                  <PluginShot plugin={current} key={current.id} />
+                  <PluginPlaque index={openIndex} name={current.name} />
+                </>
+              ) : (
+                <span className="readout">Screenshot coming</span>
+              )}
             </div>
           </div>
 
@@ -260,7 +269,10 @@ export const Plugins = ({ setPage }: PageProps) => {
                     <span className="readout">{p.since}</span>
                   </button>
                   <div id={`${p.id}-notes`} hidden={!open} className="pb-6 pl-[44px]">
-                    <div className="lg:hidden mb-5 bg-[var(--daw-bed)] p-4">{p.shot && <PluginShot plugin={p} />}</div>
+                    <div className="plugin-wall lg:hidden mb-5 px-5 pt-5 pb-7">
+                      {p.shot && <PluginShot plugin={p} />}
+                      {p.shot && <PluginPlaque index={i} name={p.name} />}
+                    </div>
                     <p className="m-0 mb-4 text-muted text-[15px] leading-relaxed">{p.desc}</p>
                     <dl className="m-0 grid grid-cols-2 sm:grid-cols-3 gap-3">
                       {p.facts.map(([k, v]) => (

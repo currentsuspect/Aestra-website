@@ -117,6 +117,13 @@ const build = (id, v) => {
   const accentHover = ratio(v.textOnPrimary, v.primaryHover) >= AA ? v.primaryHover : v.primaryPressed;
   if (accentHover !== v.primaryHover) notes.push(`accent hover: primaryHover ${v.primaryHover} -> primaryPressed ${v.primaryPressed} (ink ${ratio(v.textOnPrimary, v.primaryHover).toFixed(2)}:1 on primaryHover)`);
   const dark = lum(parse(bg)) < 0.2;
+  // Depth ink: matches the app's per-mode neuHi / neuLo / neuEdge, with the
+  // high-contrast inner edge taken from the kit's borderSubtle.
+  const light = id.endsWith("-light");
+  const hc = id.endsWith("-hc");
+  const neuHi = light ? "#ffffffe6" : "#ffffff26";
+  const neuLo = hc ? "#000000ff" : light ? "#0000002b" : "#000000d9";
+  const neuEdge = hc ? v.borderSubtle : "#00000000";
   const site = {
     // grounds, from sunk to raised
     "--color-well": v.editorWell,
@@ -149,6 +156,10 @@ const build = (id, v) => {
     "--color-pressed": v.pressed,
     "--color-overlay": v.overlay,
     "--color-shadow": v.shadow,
+    // depth: the DAW's sunken-well light and shade (NUIDepth.cpp; NUIThemeSystem.cpp:1489-1492)
+    "--color-neu-hi": neuHi,
+    "--color-neu-lo": neuLo,
+    "--color-neu-edge": neuEdge,
     // status only
     "--color-success": statusText(v.success, "success"),
     "--color-warn": statusText(v.warning, "warn"),

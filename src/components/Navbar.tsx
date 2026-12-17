@@ -33,7 +33,7 @@ const SegNav = ({ links, activePage, setPage }: { links: { name: string; id: str
     return () => ro.disconnect();
   }, [place]);
   return (
-    <div ref={track} className="seg" data-thumb={thumb ? "" : undefined}>
+    <div ref={track} className="seg seg-nav" data-thumb={thumb ? "" : undefined}>
       <span
         className="seg-thumb"
         aria-hidden="true"

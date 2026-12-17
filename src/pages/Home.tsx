@@ -131,11 +131,9 @@ const Hero = ({ setPage, onEarlyAccess }: PageProps) => {
               </PageLink>
             </div>
             <p className="mt-10 text-[16px] leading-relaxed text-muted max-w-[34rem]">
-              Aestra is a digital audio workstation that aims to make sure the people who use it
-              feel heard and respected. It tries as hard as it can to avoid feature bloat and focuses
-              on workflow and user experience instead. Where it's missing a feature, it makes up for
-              it with customizability, and the plan is to let you add or remove almost anything inside
-              the DAW. It's free. It's in alpha right now, and I hope you enjoy what I cooked up.
+              Aestra is a DAW built for the laptop you already have. I run it on 4GB of RAM, it's free,
+              and it skips the feature bloat so your time goes to making music. Where it doesn't do
+              something yet, you can always bend it to fit how you work. Hope you enjoyed what I cooked up.
             </p>
           </FadeIn>        </div>
 

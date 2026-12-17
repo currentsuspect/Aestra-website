@@ -38,69 +38,69 @@ type Track = {
 };
 
 const SIDES = {
-  A: { name: "Create", line: "Go from a first loop to a project you can keep building on." },
-  B: { name: "Understand", line: "See what the engine and the signal path are doing underneath." },
-  C: { name: "Finish", line: "Check how the mix sounds elsewhere, compare versions, keep the best one." },
+  A: { name: "Create", line: "Most songs I make don't start at bar one. They start as a loop... usually late, usually tired. This side is about getting that idea down and keeping it alive." },
+  B: { name: "Understand", line: "What is the engine doing? Where is the sound actually going? And when a mix sounds wrong, it's usually hiding in here." },
+  C: { name: "Finish", line: "Checking your work before it leaves the room. Hear it the way other people will, and keep the version that worked. Aestra also organizes your music as a collection, not a pile of folders: all your projects gathered in one view. Open any one at any time, and link them together however you like." },
 } as const;
 
 const TRACKS: Track[] = [
   {
     id: "a1", side: "A", n: 1, title: "Opens into your project", tag: "Startup",
-    desc: "The longer it takes to start, the more ideas you lose on the way. Aestra opens straight to your project.",
+    desc: "I hate waiting for a DAW to wake up. By the time it finishes scanning, the idea has gone cold. Aestra opens straight into your project: where you left it.",
     points: [
-      ["No rescan every launch", "The plugin list is prepared ahead of time instead of rebuilt each time you open the app."],
-      ["Project first", "No splash screen to sit through."],
+      ["No rescan every launch", "Your plugin list is ready before you open the app. No scanning spinner while the idea dies."],
+      ["Project first", "No splash screen to sit through. Your song is just there."],
       ["Back where you were", "Same project, same view, same spot in the song."],
     ],
     demo: <ReopenDemo />,
   },
   {
     id: "a2", side: "A", n: 2, title: "Start with a loop", tag: "Workflow",
-    desc: "Most beats start as a loop, not as bar one of a timeline. So Aestra starts there too, and you build the song around it.",
+    desc: "Almost everything I finish starts as a loop, not bar one of a timeline. So Aestra starts there too: you sketch the loop first, then build the song around it.",
     points: [
-      ["Reuse a loop anywhere", "Copy it, change one copy, drop it into the second verse."],
-      ["Sketch first", "Get the idea down in the loop view before you think about song structure."],
-      ["Use the sounds you want", "Swap any sound for another, or drag your own samples in. The loop is yours, not a fixed kit."],
+      ["Loop first", "Get the idea down before you start arranging anything."],
+      ["Reuse it anywhere", "Copy it to the second verse, change one copy, leave the first alone."],
+      ["Your sounds, not a kit", "Swap any sample or drag your own in. The loop is yours."],
     ],
     demo: <LoopDemo />,
   },
   {
     id: "b1", side: "B", n: 1, title: "Written in C++, readable on GitHub", tag: "Engine",
-    desc: "The app and its audio engine are one program, written in C++. All the code is on GitHub, so you can see what runs on your computer.",
+    desc: "Aestra is one program, written in C++, audio engine included. No browser or Java layer underneath. The code is on GitHub: you can read exactly what runs on your computer.",
     points: [
-      ["One native program", "No browser or Java layer underneath. The app and the audio engine are built together."],
-      ["Audio on its own thread", "Drawing the screen never gets in the way of playing sound."],
+      ["One native program", "App and engine built together. That's a big part of why it stays light."],
+      ["Audio on its own thread", "Playing sound never waits for the screen to redraw."],
       ["Source-available", "You can read it and build it. It's not open source, and the license says what you can do."],
     ],
     demo: <EngineDemo />,
   },
   {
     id: "b2", side: "B", n: 2, title: "See where the sound goes", tag: "Mixing",
-    desc: "A lot of mix problems are really routing problems you can't see. Aestra draws the signal path and lights it up while the music plays.",
+    desc: "Most mix problems I've had were routing problems I couldn't see. Aestra draws the signal path and lights it up while it plays: follow a sound from its track, through its buses, to the master.",
     points: [
-      ["Watch it move", "Follow the sound from each track, through your buses, to the master."],
-      ["Easy to tell apart", "Instruments, buses and outputs have their own colours, even in a busy project."],
+      ["Watch it move", "Track to master, live, in a busy project."],
+      ["Easy to tell apart", "Instruments, buses and outputs each get their own colour."],
       ["Change it on the map", "Re-route by dragging, instead of hunting through menus."],
     ],
     demo: <RoutingDemo />,
   },
   {
     id: "c1", side: "C", n: 1, title: "Check the mix before you share it", tag: "Monitoring",
-    desc: "A mix that sounds great in your headphones can fall apart on a phone. Audition lets you hear it the way other people will, while you can still fix it.",
+    desc: "A mix can sound huge in my headphones and fall apart on a phone speaker. Audition lets me hear it the way other people will: while I can still fix it.",
     points: [
-      ["Phone, earbuds, car", "Switch between listening profiles for the places people actually listen."],
-      ["Compare to a reference", "Flip between your mix and a track you love, at the same level, without leaving the project."],
-      ["Fix it now", "Catch a thin low end while the project is still open."],
+      ["Phone, earbuds, car", "Profiles for the places people actually listen."],
+      ["Compare at the same level", "Flip between your mix and a reference track, without leaving the project."],
+      ["Catch it early", "Hear the thin low end while the project is still open, not after you've sent it out."],
     ],
     demo: <AuditionDemo />,
   },
   {
     id: "c2", side: "C", n: 2, title: "Keep the version that worked", tag: "History",
-    desc: "Save checkpoints with names you'll recognise next week, try something risky, and go back if it doesn't work.",
+    desc: "I save checkpoints with names future-me will understand, try the risky thing, and go back if it breaks. Save, experiment, keep the good one.",
     points: [
-      ["Names, not final_final_v7", "Save checkpoints you can actually identify later."],
-      ["Try the weird idea", "Take the project somewhere new without losing the mix you already like."],
-      ["Compare and keep one", "Play two versions against each other and keep the better one."],
+      ["Names, not final_final_v7", "Checkpoints you can actually recognise next week."],
+      ["Try the weird idea", "Take the project somewhere new without losing the mix you already liked."],
+      ["Compare, keep one", "Play two versions against each other and keep the better one."],
     ],
     demo: <HistoryDemo />,
   },
@@ -275,8 +275,8 @@ const ComparisonTable = () => {
           Different bets. Same job.
         </h2>
         <p className="text-muted text-base sm:text-lg leading-relaxed max-w-2xl mb-10">
-          Ableton, Logic and FL have a twenty-year head start, and Aestra is an alpha.
-          It's making different bets: free, loops first, light on your machine.
+          Ableton, Logic and FL Studio have a twenty-year head start, and Aestra is an alpha made by one person.
+          So it bets differently: free, loops first, light on your machine.
           Here's how that looks today.
         </p>
 
@@ -340,10 +340,8 @@ const ComparisonTable = () => {
         </div>
 
         <p className="text-dim text-[12px] mt-4 leading-relaxed">
-          Based on each product's own documentation as of October 2026. "Limited" means
-          partly there: Aestra's plugin hosting arrived in v0.8.2 and is still alpha, Logic has Live Loops but is
-          timeline-first, and FL's free trial can't reopen saved projects. Aestra is in alpha, so
-          check the changelog for what works today.
+          Based on each product's own documentation, checked Oct 2026. "Limited" means partly there:
+          Aestra's plugin hosting is still alpha. If a row looks wrong, tell me: I'd rather fix the table than win it.
         </p>
       </div>
     </section>

@@ -331,7 +331,7 @@ const fades: Scene = {
 /* ── fix ───────────────────────────────────────────────────────────── */
 
 const leftTrim: Scene = {
-  title: "Left-trimmed MIDI clips", dur: 7, still: 5.4,
+  title: "Left-trimmed MIDI clips", dur: 7, still: 5.4, split: 3.5,
   draw: (t) => {
     const now = t > 3.5;
     const tt = now ? t - 3.5 : t;
@@ -341,19 +341,33 @@ const leftTrim: Scene = {
     const trim = 1.5;
     const notes: Note[] = [{ s: 3, l: 1, p: 6 }, { s: 4.5, l: 1, p: 4 }, { s: 6, l: 1.5, p: 7 }];
     const sounding = (n: Note) => play >= n.s + (now ? 0 : trim) && play < n.s + (now ? 0 : trim) + n.l;
-    const bx = rollX(20, 560, beats);
+    // No panel, no keys, no frame: two hairlines and the grid read as a piano roll on the page itself.
+    const x0 = 16, x1 = 584, y0 = 34, y1 = 196, rows = 10;
+    const rh = (y1 - y0) / rows;
+    const bx = (b: number) => x0 + (b / beats) * (x1 - x0);
     return (
-      <Panel title="Piano roll">
-        <Era now={now} />
-        <Roll x={20} y={38} w={560} h={150} rows={10} beats={beats}
-          notes={notes.map((n) => ({ ...n, sel: sounding(n), o: sounding(n) ? 1 : 0.7 }))} />
-        <rect x={bx(0)} y={38} width={bx(trim) - bx(0)} height={150} fill="var(--daw-bed)" opacity={0.5} />
-        <Label x={bx(0) + 6} y={56} size={9.5} mono color={D.t3}>trimmed</Label>
-        <Playhead x={bx(play)} y={38} h={150} />
-        <Label x={30} y={208} size={10.5} color={now ? D.meter : D.warn}>
-          {now ? "Notes sound exactly where they are drawn" : `Notes sounded ${trim} beats late, the amount you trimmed`}
+      <g>
+        {Array.from({ length: rows + 1 }, (_, r) => (
+          <line key={`r${r}`} x1={x0} x2={x1} y1={y0 + r * rh} y2={y0 + r * rh}
+            stroke={D.border} strokeWidth={r === 0 || r === rows ? 1.4 : 0.7} />
+        ))}
+        {Array.from({ length: beats + 1 }, (_, b) => (
+          <line key={`b${b}`} x1={bx(b)} x2={bx(b)} y1={y0} y2={y1} stroke={D.border} strokeWidth={0.7} />
+        ))}
+        <rect x={bx(0)} y={y0} width={bx(trim) - bx(0)} height={y1 - y0} fill="#000000" opacity={0.22} />
+        {notes.map((n, i) => {
+          const nx = bx(n.s);
+          const ny = y0 + (rows - 1 - n.p) * rh + 1;
+          return (
+            <rect key={i} x={nx} y={ny} width={Math.max(3, bx(n.s + n.l) - nx - 1)} height={rh - 2} rx={1.5}
+              fill={ACCENT} opacity={sounding(n) ? 1 : 0.55} />
+          );
+        })}
+        <Playhead x={bx(play)} y={y0} h={y1 - y0} />
+        <Label x={x0} y={220} size={10.5} mono color={D.t3}>
+          {now ? "v0.8.0" : `Played ${trim} beats late`}
         </Label>
-      </Panel>
+      </g>
     );
   },
 };

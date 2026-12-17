@@ -65,6 +65,7 @@ h1, h2, h3, h4 { text-wrap: balance; }
 p, li, figcaption, dd { text-wrap: pretty; }
 p { text-align: justify; hyphens: auto; }
 p.text-center, :where(.text-center) p { text-align: center; }
+p.text-left { text-align: left; hyphens: manual; }
 
 html {
   -webkit-font-smoothing: antialiased;
@@ -240,6 +241,29 @@ body {
   background: var(--color-surface-3);
   box-shadow: inset 0 1px 0 var(--color-hover);
   transition: transform var(--dur-spring) var(--ease-spring), width var(--dur-spring) var(--ease-spring), opacity var(--dur-fast) ease;
+}
+/* The navbar pill wears the app's depth recipe (NUIDepth.cpp; Depth::bed
+   Cut::Shallow + Depth::object): the track is the page's own ground, shaded
+   on its top-left inner edge and lit on the opposite; the thumb is a lit cap
+   casting two soft shadows down into the well. */
+.seg.seg-nav {
+  background: var(--color-bg);
+  box-shadow:
+    inset 2px 2px 4px var(--color-neu-lo),
+    inset -1px -1px 3px var(--color-neu-hi),
+    inset 0 0 0 1px var(--color-neu-edge);
+}
+.seg-nav .seg-thumb {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-surface-3), white 12%),
+    color-mix(in srgb, var(--color-surface-3), black 14%)
+  );
+  box-shadow:
+    0 5px 8px -2px color-mix(in srgb, var(--color-neu-lo) 75%, transparent),
+    0 1px 2px color-mix(in srgb, var(--color-neu-lo) 60%, transparent),
+    inset 0 1px 0 rgb(255 255 255 / 0.24),
+    inset 0 -1px 0 rgb(0 0 0 / 0.32);
 }
 .seg-item {
   position: relative;
@@ -630,17 +654,23 @@ body {
 
 /* ── Plugin screenshots (pages/Plugins.tsx) — real editor captures,
    shown no wider than their pixels so they never upscale soft. ──── */
-/* The PNG/WebP already carries the editor window's own 14px rounded
-   corners (AestraPanelWindow::kRadius) as transparency and its own 1px
-   border, so the page adds no frame. drop-shadow follows the alpha edge;
-   box-shadow would draw a square, or a mismatched radius once the image
-   scales down. */
+/* The PNG/WebP is the editor window cropped square (corners are sharp
+   now, AestraPanelWindow::kRadius = 0), so the page adds no frame; a
+   drop shadow seats it on the wall instead. */
+/* The wall: warm charcoal (the bed lifted toward the raised surface,
+   never pure black) with a soft accent glow falling from above, like a
+   gallery spotlight. */
+.plugin-wall {
+  background:
+    radial-gradient(115% 65% at 50% 0%, color-mix(in srgb, var(--color-accent) 13%, transparent) 0%, transparent 62%),
+    linear-gradient(to bottom, color-mix(in srgb, var(--daw-bed) 72%, var(--color-surface-3) 28%), var(--daw-bed));
+}
 .plugin-shot {
   margin: 0;
 }
 .plugin-shot img {
   /* The kit's floating-window shadow, in the theme's own shadow colour. */
-  filter: drop-shadow(0 16px 32px var(--color-shadow));
+  filter: drop-shadow(0 20px 34px var(--color-shadow)) drop-shadow(0 3px 8px var(--color-shadow));
 }
 .plugin-shot-pending {
   display: flex;
@@ -832,19 +862,14 @@ body {
 .cle-entry-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 .cle-play { color: var(--c); letter-spacing: .06em; font-size: 9.5px; }
 .cle-row[data-open] { border-bottom-color: var(--color-border-2); }
-.pvs { margin: 2px 0 16px; background: var(--daw-bed); animation: pvsIn .42s cubic-bezier(.2,.8,.1,1) both; transform-origin: top; }
+.pvs { margin: 2px 0 16px; animation: pvsIn .42s cubic-bezier(.2,.8,.1,1) both; transform-origin: top; }
 @keyframes pvsIn { from { clip-path: inset(0 0 100% 0); opacity: .4; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
-.pvs-bar { display: flex; align-items: center; gap: 10px; padding: 8px 10px 2px; font: 500 10px var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--daw-t2); }
-.pvs-title { color: var(--daw-t1); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pvs-note { color: var(--daw-t4-text); }
-.pvs-replay { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 9999px; background: var(--daw-control); color: var(--daw-t2); transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease; }
-.pvs-replay:hover { color: var(--daw-t1); background: var(--daw-raised); }
+.pvs-era { display: flex; justify-content: flex-end; padding: 2px 0 8px; }
 .pvs-svg { display: block; width: 100%; height: auto; }
 .pvs-view { overflow-x: auto; overscroll-behavior-x: contain; }
-.pvs-swipe { display: none; color: var(--daw-t3); }
 .pvs-progress { height: 2px; background: var(--daw-control); }
 .pvs-progress i { display: block; height: 100%; background: var(--c, var(--daw-accent)); transform-origin: left; }
-.pvs-frame { max-width: min(680px, 100%); border: 1px solid var(--color-border-2); }
+.pvs-frame { max-width: min(680px, 100%); }
 .pvs-frame .pvs { margin: 0; }
 .tier-details summary::-webkit-details-marker { display: none; }
 .tier-details .tier-chevron { transition: transform var(--dur-normal) var(--ease-out); }
@@ -853,8 +878,6 @@ body {
   .pvs { margin-left: -16px; margin-right: -16px; }
   /* The scenes are 600 x 240 drawings; at phone width their labels shrink to ~6px, so the stage keeps a readable size and scrolls sideways. */
   .pvs-svg { min-width: 500px; }
-  .pvs-swipe { display: inline; }
-  .pvs-note { display: none; }
 }
 
 @layer components {
@@ -889,18 +912,18 @@ body {
 
 /* ── Launch countdown (src/launch) ─────────────────────────────── */
 .launch-figure { display: block; pointer-events: none; }
-.launch-today path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.launch-cycle { opacity: 0; }
+.launch-cycle-lead { opacity: 0.28; }
 .launch-reveal { transition: opacity 600ms cubic-bezier(0.33, 1, 0.68, 1), transform 600ms cubic-bezier(0.33, 1, 0.68, 1); }
 .launch-star { transition: transform 900ms cubic-bezier(0.34, 1.36, 0.64, 1), opacity 500ms ease-out; }
 .launch-sweep { transition: left 900ms cubic-bezier(0.65, 0, 0.35, 1); }
 .launch-lit { transition: opacity 450ms cubic-bezier(0.33, 1, 0.68, 1); }
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes launch-turn { to { transform: rotate(360deg); } }
-  @keyframes launch-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
   @keyframes launch-seed { from { opacity: 0; } to { opacity: 1; } }
-  .launch-figure { animation: launch-turn 240s linear infinite; will-change: transform; }
-  .launch-today path { animation: launch-draw 2.6s cubic-bezier(0.33, 1, 0.68, 1) both; }
-  .launch-today circle { animation: launch-seed 0.5s ease-out both; }
+  /* 48 s loop per geometry: full for 8 s, 4 s fade out while the next fades in over the same 4 s, dark for 32 s. */
+  @keyframes launch-cycle { 0%, 16.6667% { opacity: 1; } 25%, 91.6667% { opacity: 0; } 100% { opacity: 1; } }
+  .launch-cycle { animation: launch-cycle 48s ease-in-out infinite both; will-change: opacity; }
+  .launch-dot { animation: launch-seed 0.32s cubic-bezier(0.33, 1, 0.68, 1) both; }
 }
 @media (prefers-reduced-motion: reduce) {
   .launch-reveal, .launch-star, .launch-sweep, .launch-lit { transition: none; }
