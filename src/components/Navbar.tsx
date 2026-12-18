@@ -198,11 +198,11 @@ export const Navbar = memo(({ activePage, setPage, onEarlyAccess, earlyAccessLab
           <span
             aria-hidden={hideEarlyAccess || undefined}
             className={cn(
-              "hidden md:inline-grid overflow-hidden transition-[grid-template-columns,opacity,visibility] duration-200 ease-out",
-              hideEarlyAccess ? "grid-cols-[0fr] opacity-0 invisible -ml-1.5" : "grid-cols-[1fr] opacity-100 visible"
+              "hidden md:inline-grid transition-[grid-template-columns,opacity,visibility] duration-200 ease-out",
+              hideEarlyAccess ? "grid-cols-[0fr] opacity-0 invisible -ml-1.5 overflow-hidden" : "grid-cols-[1fr] opacity-100 visible overflow-visible"
             )}
           >
-            <span className="min-w-0 overflow-hidden">
+            <span className={cn("min-w-0", hideEarlyAccess ? "overflow-hidden" : "overflow-visible")}>
               <button
                 type="button"
                 tabIndex={hideEarlyAccess ? -1 : undefined}

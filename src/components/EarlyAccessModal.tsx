@@ -70,8 +70,8 @@ export const EarlyAccessModal = ({
       aria-modal="true"
       aria-label={copy.aria}
     >
-      <div className="absolute inset-0 bg-[var(--color-overlay)]" onClick={onClose} />
-      <div className="relative w-full max-w-md bg-bg rounded-2xl border border-border/80 p-6 sm:p-8 shadow-2xl">
+      <div className="modal-backdrop absolute inset-0 bg-[var(--color-overlay)]" onClick={onClose} />
+      <div className="modal-panel relative w-full max-w-md bg-bg rounded-2xl border border-border/80 p-6 sm:p-8 shadow-2xl">
         <button
           onClick={onClose}
           className="absolute top-3 right-3 w-8 h-8 rounded-md flex items-center justify-center text-muted hover:text-fg hover:bg-surface-2 transition-colors"
@@ -144,7 +144,7 @@ export const EarlyAccessModal = ({
                   onChange={(e) => setName(e.target.value)}
                   required
                   maxLength={100}
-                  className="well w-full h-10 px-3 rounded-lg text-sm"
+                  className="well w-full h-10 px-3 text-sm"
                   placeholder="Your name"
                 />
               </div>
@@ -160,7 +160,7 @@ export const EarlyAccessModal = ({
                   aria-invalid={Boolean(error)}
                   aria-describedby={error ? "ea-error" : undefined}
                   autoComplete="email"
-                  className="well w-full h-10 px-3 rounded-lg text-sm"
+                  className="well w-full h-10 px-3 text-sm"
                   placeholder="you@studio.email"
                 />
               </div>
@@ -172,18 +172,20 @@ export const EarlyAccessModal = ({
                   value={daw}
                   onChange={(e) => setDaw(e.target.value)}
                   maxLength={120}
-                  className="well w-full h-10 px-3 rounded-lg text-sm"
+                  className="well w-full h-10 px-3 text-sm"
                   placeholder="FL Studio, Ableton, Reaper…"
                 />
               </div>
               {error && <p id="ea-error" role="alert" className="text-error text-sm">{error}</p>}
-              <button
-                type="submit"
-                disabled={submitting}
-                className="w-full h-11 rounded-lg bg-fg text-bg font-medium text-sm hover:bg-fg-muted transition-colors disabled:opacity-50"
-              >
-                {submitting ? "Sending…" : copy.cta}
-              </button>
+              <div className="flex justify-center pt-1">
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="btn btn-accent h-10 px-7 text-sm"
+                >
+                  {submitting ? "Sending…" : copy.cta}
+                </button>
+              </div>
             </form>
           </>
         )}

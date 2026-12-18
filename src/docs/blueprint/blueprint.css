@@ -36,8 +36,8 @@
   transition: opacity 400ms ease;
   pointer-events: none;
 }
-.bp-lines[data-ready] { opacity: 0.78; }
-:root[data-theme$="-light"] .bp-lines[data-ready] { opacity: 0.9; }
+.bp-lines[data-ready] { opacity: 0.52; }
+:root[data-theme$="-light"] .bp-lines[data-ready] { opacity: 0.66; }
 :root[data-theme$="-hc"] .bp-lines[data-ready] { opacity: 1; }
 /* If the pixels can't be read, a quiet monochrome capture stands in. */
 .bp-stage img.bp-lines-fallback { filter: grayscale(1); opacity: 0.35; }
