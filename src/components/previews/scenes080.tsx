@@ -333,7 +333,7 @@ const fades: Scene = {
 const leftTrim: Scene = {
   title: "Left-trimmed MIDI clips", dur: 7, still: 5.4, split: 3.5,
   draw: (t) => {
-    const now = t > 3.5;
+    const now = t >= 3.5;
     const tt = now ? t - 3.5 : t;
     const beats = 8;
     const play = clamp(tt / 3.2) * beats;

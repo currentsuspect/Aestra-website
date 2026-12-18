@@ -40,7 +40,9 @@ const PlayScene = memo(({ scene, id }: { scene?: Scene; id: string }) => {
     const loop = (now: number) => {
       const s = ((now - origin.current) / 1000) % (segDur + HOLD);
       elapsedRef.current = s;
-      setT(segStart + Math.min(s, segDur));
+      // The Before segment holds just short of the split, so the boundary frame belongs to Now.
+      const cap = era === "before" && split ? split - 0.05 : segStart + segDur;
+      setT(Math.min(segStart + s, cap));
       raf = requestAnimationFrame(loop);
     };
     const start = () => {
@@ -68,6 +70,14 @@ const PlayScene = memo(({ scene, id }: { scene?: Scene; id: string }) => {
 
   return (
     <div ref={box} className="pvs" id={id} aria-busy={scene ? undefined : true}>
+      {!scene && (
+        <div className="pvs-era" aria-hidden="true">
+          <div className="seg">
+            <button type="button" className="seg-item" tabIndex={-1} style={{ visibility: "hidden" }}>Before</button>
+            <button type="button" className="seg-item" tabIndex={-1} style={{ visibility: "hidden" }}>Now</button>
+          </div>
+        </div>
+      )}
       {scene?.split && (
         <div className="pvs-era">
           <div className="seg" role="group" aria-label="Before or now">

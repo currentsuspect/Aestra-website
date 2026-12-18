@@ -36,7 +36,7 @@ const JumpLink = ({
   <a
     href={page === "home" ? "/" : `/${page}`}
     onClick={(e) => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
       e.preventDefault();
       setPage(page);
     }}

@@ -229,6 +229,10 @@ body {
     inset 0 0 0 1px var(--color-neu-edge),
     0 0 0 2px var(--color-focus);
 }
+@media (forced-colors: active) {
+  .well { border: 1px solid CanvasText; }
+  .well:focus { outline: 2px solid Highlight; }
+}
 
 /* ── Segment switch: a sunk pill track with a lit thumb carrying flat
    text (the app's Arsenal | Timeline | Audition). The thumb slides; it
