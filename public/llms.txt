@@ -32,7 +32,7 @@ Aestra is not a clone of FL Studio, Ableton, Logic, or any other DAW. It is a ne
 - [Plugins](https://www.aestra.studio/plugins) — The eleven built-in effects, free with the DAW.
 - [Roadmap](https://www.aestra.studio/roadmap) — What has shipped, what is being built, and what comes after the beta.
 - [Download](https://www.aestra.studio/download) — Alpha builds for Windows and Linux by email on request (Early access), or build from source. No public download yet.
-- [Documentation](https://www.aestra.studio/docs) — Build guides, how Aestra works, reference, license and philosophy.
+- [Documentation](https://www.aestra.studio/docs) — A guided tour of the Timeline, guides to making music, reference, and the build and technical docs.
 - [Changelog](https://www.aestra.studio/changelog) — Release history and development progress.
 - [About](https://www.aestra.studio/about) — About Aestra Studios, founder, brand, and key terminology.
 - [Privacy Policy](https://www.aestra.studio/privacy) — How we handle data (waitlist emails and host logs only; no tracking).

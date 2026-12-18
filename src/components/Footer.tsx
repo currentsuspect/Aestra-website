@@ -64,7 +64,7 @@ export const Footer = memo(({ setPage }: PageProps) => {
                 <GitHubIcon className="w-4 h-4" aria-hidden="true" />
               </a>
               <a
-                href="https://discord.gg/48DUWgvPZ"
+                href="https://discord.gg/EmuhAq6Vt"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-quiet w-9 h-9"
