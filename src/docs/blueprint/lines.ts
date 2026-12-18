@@ -58,19 +58,19 @@ const drawLines = (url: string): Promise<string> =>
 
       const lum = new Float32Array(w * h);
       for (let i = 0, j = 0; j < lum.length; i += 4, j++) lum[j] = (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) / 255;
-      const blur = boxBlur(boxBlur(lum, w, h, 2), w, h, 2);
+      const blur = boxBlur(boxBlur(lum, w, h, 3), w, h, 3);
 
       const ink = new Float32Array(w * h);
-      for (let j = 0; j < ink.length; j++) ink[j] = Math.min(1, Math.max(0, (lum[j] - blur[j] - 0.01) * 7));
+      for (let j = 0; j < ink.length; j++) ink[j] = Math.min(1, Math.max(0, (lum[j] - blur[j] - 0.02) * 6));
       // Outlines stay off text, so letters keep their own shape instead of gaining a rim.
-      const near = boxBlur(ink, w, h, 2);
+      const near = boxBlur(ink, w, h, 3);
 
       for (let y = 0; y < h; y++) {
         for (let x = 0; x < w; x++) {
           const j = y * w + x;
           const gx = x > 0 && x < w - 1 ? lum[j + 1] - lum[j - 1] : 0;
           const gy = y > 0 && y < h - 1 ? lum[j + w] - lum[j - w] : 0;
-          const edge = Math.min(1, Math.max(0, (Math.hypot(gx, gy) - 0.06) * 4)) * 0.5 * Math.max(0, 1 - 2.5 * near[j]);
+          const edge = Math.min(1, Math.max(0, (Math.hypot(gx, gy) - 0.09) * 3.2)) * 0.38 * Math.max(0, 1 - 3 * near[j]);
           const a = Math.max(ink[j], edge);
           const i = j * 4;
           d[i] = d[i + 1] = d[i + 2] = 255;

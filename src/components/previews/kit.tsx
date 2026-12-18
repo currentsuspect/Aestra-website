@@ -21,6 +21,9 @@ export type Scene = {
   dur: number;
   /** The frame shown when motion is reduced. Defaults to the end. */
   still?: number;
+  /** When set, the seconds where the Now half begins: the stage offers a
+      Before/Now switch (opening on Now) and loops only the chosen half. */
+  split?: number;
   draw: (t: number) => React.ReactNode;
 };
 

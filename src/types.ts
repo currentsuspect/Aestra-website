@@ -4,11 +4,15 @@ export interface PageProps {
   setPage: (page: string) => void;
   topOffset?: number;
   onEarlyAccess?: (purpose?: EarlyAccessPurpose) => void;
+  /** Home hero reports whether its CTA is on screen; the nav button hides while it is. */
+  onHeroCtaVisibility?: (visible: boolean) => void;
 }
 
 export interface NavbarProps extends PageProps {
   /** The early-access button's words; from 20 Dec it leads to the launch note instead. */
   earlyAccessLabel?: string;
+  /** Collapse the early-access button (the hero's own CTA is already on screen). */
+  hideEarlyAccess?: boolean;
   activePage: string;
   topOffset?: number;
 }
@@ -112,7 +116,7 @@ export const PAGE_DESCRIPTIONS = asSEO({
   home: "Make music, not excuses. Aestra is a free, lightweight app for making music, built to run well on old laptops and machines never meant for music production. Eleven effects come in the box. It's in alpha, on Windows and Linux.",
   features: "Create, understand and finish in Aestra: loop-first workflow, an inspectable native engine, routing you can see, translation previews and mix history.",
   pricing: "Aestra pricing: the whole DAW and every Aestra plugin free; Supporter at $5/month, $50/year or KES 300/month by M-Pesa pays for hosted features like shared projects; the first 500 are Founding Supporters.",
-  changelog: "Every Aestra release laid out like a session: what's new, fixed and faster in each version, with an animated preview of every change since v0.7.0.",
+  changelog: "Every Aestra release, newest first: what's new, fixed and faster in each version, with the screenshots that shipped with it.",
   docs: "Find your way around Aestra: the Timeline drawn from the real app, each part explained in plain words, guides to making music, and the build and technical docs.",
   download: "Get Aestra for Windows or Linux. Alpha builds by email on request, or build it from source.",
   plugins: "Eleven effects free in every copy of Aestra: EQ, Compressor, Verb, Delay, Limit, OTT, Transient, Sat, Filter, Drift and LFO, shown as they look in the current build.",

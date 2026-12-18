@@ -210,6 +210,7 @@ export const App = () => {
   // From 20 Dec early access is closed: the home page is the countdown, and every "early access" button leads to its
   // launch-note form instead of the old dialog (shared/launch.ts).
   const phase = usePhase();
+  const [heroCtaVisible, setHeroCtaVisible] = useState(false);
   const handleEarlyAccess = useCallback((purpose?: EarlyAccessPurpose) => {
     if (phase !== "site" && (purpose ?? "early-access") === "early-access") {
       if (window.location.pathname !== "/") { window.history.pushState(null, "", "/"); setPage("home"); }
@@ -229,7 +230,7 @@ export const App = () => {
 
   const withShell = (content: React.ReactNode, navPage: string) => (
     <>
-      <Navbar activePage={navPage} setPage={handleSetPage} onEarlyAccess={handleEarlyAccess} earlyAccessLabel={phase === "site" ? undefined : phase === "out" ? "Download" : "Notify me"} />
+      <Navbar activePage={navPage} setPage={handleSetPage} onEarlyAccess={handleEarlyAccess} hideEarlyAccess={heroCtaVisible} earlyAccessLabel={phase === "site" ? undefined : phase === "out" ? "Download" : "Notify me"} />
       {content}
       <Footer setPage={handleSetPage} />
     </>
@@ -241,8 +242,8 @@ export const App = () => {
         if (phase !== "site") return withShell(<LaunchPage phase={phase} />, "home");
         return (
           <>
-            <Navbar activePage="home" setPage={handleSetPage} onEarlyAccess={handleEarlyAccess} />
-            <Hero setPage={handleSetPage} onEarlyAccess={handleEarlyAccess} />
+            <Navbar activePage="home" setPage={handleSetPage} onEarlyAccess={handleEarlyAccess} hideEarlyAccess={heroCtaVisible} />
+            <Hero setPage={handleSetPage} onEarlyAccess={handleEarlyAccess} onHeroCtaVisibility={setHeroCtaVisible} />
             <Details setPage={handleSetPage} />
             <Status setPage={handleSetPage} />
             <Principles />

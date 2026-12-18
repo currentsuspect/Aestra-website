@@ -4,8 +4,7 @@ import { Button, FadeIn } from "../components/ui";
 import { useToast } from "../components/Toast";
 import { FORM_ERRORS } from "../waitlistCopy";
 import { EMAIL_RE } from "../../shared/waitlist";
-import { RELEASES } from "../changelogData";
-import { CHANGELOG_SELECT_KEY } from "../components/ChangelogArrangement";
+import { RELEASES, CHANGELOG_SELECT_KEY } from "../changelogData";
 import { EntryPreview } from "../components/previews/PreviewStage";
 import { previewKey, prefetchPreview } from "../components/previews";
 
@@ -85,16 +84,26 @@ const FACTS: { cap: string; value: string; small?: string }[] = [
   { cap: "Price", value: "Free", small: "the whole DAW" },
 ];
 
-const Hero = ({ setPage, onEarlyAccess }: PageProps) => {
+const Hero = ({ setPage, onEarlyAccess, onHeroCtaVisibility }: PageProps) => {
   const { resolved } = useTheme();
   const mode = resolved.endsWith("-light") ? "light" : resolved.endsWith("-hc") ? "hc" : "dark";
   const family = resolved.replace(/-(dark|light|hc)$/, "");
   const variant = `${["ember", "obsidian-moss", "solace", "monolith"].includes(family) ? family : "solace"}-${mode}`;
+  const ctaRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ctaRef.current;
+    if (!el || !onHeroCtaVisibility) return;
+    const r = el.getBoundingClientRect();
+    onHeroCtaVisibility(r.bottom > 64 && r.top < window.innerHeight);
+    const io = new IntersectionObserver(([e]) => onHeroCtaVisibility(e.isIntersecting), { rootMargin: "-64px 0px 0px 0px", threshold: 0 });
+    io.observe(el);
+    return () => { io.disconnect(); onHeroCtaVisibility(false); };
+  }, [onHeroCtaVisibility]);
   return (
     <section className="px-4 sm:px-6 pt-24 sm:pt-28 lg:pt-32">
       <Wrap>
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center pb-10 sm:pb-12">
-          <FadeIn delay={0.1} className="lg:col-span-6 lg:order-first min-w-0">
+          <FadeIn delay={0.1} className="lg:col-span-7 lg:order-first min-w-0">
             <figure className="m-0 bg-[var(--color-surface)] border border-[var(--color-border)] px-3 pt-3 pb-2.5 sm:px-4 sm:pt-4 sm:pb-3.5">
               <picture>
                 <source srcSet={`/sessions/timeline-ep01-${variant}.webp`} type="image/webp" />
@@ -111,7 +120,7 @@ const Hero = ({ setPage, onEarlyAccess }: PageProps) => {
               </figcaption>
             </figure>
           </FadeIn>
-          <FadeIn className="lg:col-span-6">
+          <FadeIn className="lg:col-span-5">
             <p className="readout max-w-[30rem] leading-relaxed">
               A lightweight DAW that respects your time, hardware, and the way you want to create.
             </p>
@@ -119,7 +128,7 @@ const Hero = ({ setPage, onEarlyAccess }: PageProps) => {
               <span className="block">Make music,</span>
               <span className="block sm:ml-[3.5rem]">not excuses.</span>
             </h1>
-            <div className="mt-9">
+            <div className="mt-9" ref={ctaRef}>
               <Button size="lg" onClick={() => onEarlyAccess?.()}>Request early access <ArrowRight className="w-4 h-4" aria-hidden="true" /></Button>
             </div>
             <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
@@ -131,11 +140,9 @@ const Hero = ({ setPage, onEarlyAccess }: PageProps) => {
               </PageLink>
             </div>
             <p className="mt-10 text-[16px] leading-relaxed text-muted max-w-[34rem]">
-              Aestra is a digital audio workstation that aims to make sure the people who use it
-              feel heard and respected. It tries as hard as it can to avoid feature bloat and focuses
-              on workflow and user experience instead. Where it's missing a feature, it makes up for
-              it with customizability, and the plan is to let you add or remove almost anything inside
-              the DAW. It's free. It's in alpha right now, and I hope you enjoy what I cooked up.
+              Aestra is a DAW built for the laptop you already have. I run it on 4GB of RAM, it's free,
+              and it skips the feature bloat so your time goes to making music. Where it doesn't do
+              something yet, you can always bend it to fit how you work.
             </p>
           </FadeIn>        </div>
 

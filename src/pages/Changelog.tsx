@@ -1,153 +1,215 @@
-import React, { memo, useCallback, useMemo, useRef, useState } from "react";
-import { ArrowRight } from "lucide-react";
+import React, { memo, useEffect, useState } from "react";
 
-import { Button, FadeIn } from "../components/ui";
-import { RELEASES } from "../changelogData";
-import type { Release, Shot } from "../changelogData";
-import {
-  ChangelogArrangement, CHANGELOG_SELECT_KEY, type ArrangementSelection, type LaneKey,
-} from "../components/ChangelogArrangement";
-import { ClipEditor, type Take } from "../components/ClipEditor";
+import { CHANGELOG_SELECT_KEY, RELEASES } from "../changelogData";
+import type { ChangeType, Release, Shot } from "../changelogData";
 import type { PageProps } from "../types";
 
 /* ─────────────────────────────────────────────────────────────────
-   Changelog — every release, laid out like a session. The arrangement
-   is the index; selecting a clip or a locator opens it in the clip
-   editor below. The archive underneath keeps every release note in the
-   page as plain text, for search, for screen readers, and for anyone who
-   just wants to read it top to bottom.
+   Changelog — every release, newest first, in one quiet column.
+
+   The page is a reading page, not a second application: a release is a
+   heading, a date, a summary, its screenshots, and its notes grouped by
+   kind. Nothing is collapsed and nothing is rendered twice, so the
+   prerendered HTML, a screen reader and a reader scrolling top to bottom
+   all get the same page. The arrangement editor and the clip editor it
+   opened were retired here; Home's "See it in the changelog" handoff still
+   lands on the release (and, when it names one, lights that kind).
    ───────────────────────────────────────────────────────────────── */
 
 export const releaseAnchor = (version: string) =>
   `release-${version.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`;
 
 const LATEST = RELEASES.find((r) => r.status !== "active") ?? RELEASES[0];
+const TOTAL_CHANGES = RELEASES.reduce((n, r) => n + r.entries.length, 0);
 
-/** Where the page opens: a clip handed over from Home (which then plays), a shared link, or the latest release. */
-const initialSelection = (releases: Release[]): { sel: ArrangementSelection; handoff: boolean } => {
-  try {
-    const raw = sessionStorage.getItem(CHANGELOG_SELECT_KEY);
-    if (raw) {
-      sessionStorage.removeItem(CHANGELOG_SELECT_KEY);
-      const s = JSON.parse(raw) as ArrangementSelection;
-      if (releases.some((r) => r.version === s.version)) return { sel: s, handoff: true };
-    }
-  } catch { /* storage may be unavailable; fall through */ }
-  const hash = typeof window !== "undefined" ? window.location.hash.slice(1) : "";
-  const byHash = releases.find((r) => releaseAnchor(r.version) === hash);
-  return { sel: { version: (byHash ?? LATEST).version, lane: null }, handoff: false };
+/* The app's lanes, kept as labels here: a change still says what kind it is. */
+const KINDS: { type: ChangeType; label: string }[] = [
+  { type: "new", label: "New" },
+  { type: "fix", label: "Fixes" },
+  { type: "perf", label: "Performance" },
+  { type: "security", label: "Security" },
+  { type: "ci", label: "CI" },
+  { type: "docs", label: "Docs" },
+];
+
+type Handoff = { version: string; lane: string | null };
+
+const releaseGroups = (release: Release) =>
+  KINDS.map((kind) => ({
+    ...kind,
+    entries: release.entries.filter((entry) => entry.type === kind.type),
+  })).filter((group) => group.entries.length > 0);
+
+const scrollToRelease = (version: string, behavior: ScrollBehavior) => {
+  document.getElementById(releaseAnchor(version))?.scrollIntoView({ block: "start", behavior });
 };
 
-/** Real screenshots from a release: what shipped, as it looks. Crop each to 960x720 (4:3) around its subject. */
-const ReleaseShots = ({ shots, className = "" }: { shots: Shot[]; className?: string }) =>
+const scrollBehavior = (): ScrollBehavior =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+
+/** Real screenshots from a release: what shipped, as it looks. */
+const ReleaseShots = ({ shots }: { shots: Shot[] }) =>
   shots.length === 0 ? null : (
-    <div className={`grid sm:grid-cols-2 gap-4 ${className}`}>
-      {shots.map((s) => (
-        <figure key={s.src} className="m-0">
+    <div className="mt-6 grid gap-x-6 gap-y-5 sm:grid-cols-2">
+      {shots.map((shot) => (
+        <figure key={shot.src} className="m-0">
           <picture>
-            {s.src.endsWith(".png") && <source srcSet={s.src.replace(/\.png$/, ".webp")} type="image/webp" />}
+            {shot.src.endsWith(".png") && <source srcSet={shot.src.replace(/\.png$/, ".webp")} type="image/webp" />}
             <img
-              src={s.src}
-              alt={s.caption}
+              src={shot.src}
+              alt={shot.caption}
               width={960}
               height={720}
               loading="lazy"
               decoding="async"
-              className="w-full h-auto bg-[var(--daw-bed)]"
+              className="block w-full h-auto bg-[var(--daw-bed)]"
             />
           </picture>
-          <figcaption className="mt-2 text-[13px] leading-relaxed text-muted">{s.caption}</figcaption>
+          <figcaption className="mt-2 text-[13px] leading-relaxed text-muted">{shot.caption}</figcaption>
         </figure>
       ))}
     </div>
   );
 
 export const Changelog = memo(({ setPage }: PageProps) => {
-  const oldestFirst = useMemo<Release[]>(() => [...RELEASES].reverse(), []);
-  const [initial] = useState(() => initialSelection(oldestFirst));
-  const [sel, setSel] = useState<ArrangementSelection>(initial.sel);
-  // Arriving from Home, give the page a moment to land before the clip moves.
-  const [take, setTake] = useState<Take>({ n: 0, motion: initial.handoff, wait: 320 });
-  const arrangement = useRef<HTMLDivElement>(null);
+  const [handoff, setHandoff] = useState<Handoff | null>(null);
 
-  const release = oldestFirst.find((r) => r.version === sel.version) ?? LATEST;
+  // Home hands over { version, lane } through sessionStorage; a shared link uses the hash. Both are
+  // applied after mount so the first render is the same on the server and in the browser.
+  useEffect(() => {
+    let raw: string | null = null;
+    try { raw = sessionStorage.getItem(CHANGELOG_SELECT_KEY); } catch { /* storage may be unavailable */ }
 
-  const open = useCallback((s: ArrangementSelection) => {
-    setSel(s);
-    setTake((t) => ({ n: t.n + 1, motion: true }));
-    try { window.history.replaceState(null, "", `#${releaseAnchor(s.version)}`); } catch { /* cosmetic */ }
+    if (raw) {
+      try { sessionStorage.removeItem(CHANGELOG_SELECT_KEY); } catch { /* ignore */ }
+      try {
+        const selection = JSON.parse(raw) as Partial<Handoff>;
+        const version = selection.version;
+        if (typeof version === "string" && RELEASES.some((r) => r.version === version)) {
+          setHandoff({ version, lane: typeof selection.lane === "string" ? selection.lane : null });
+          try { window.history.replaceState(null, "", `#${releaseAnchor(version)}`); } catch { /* cosmetic */ }
+          requestAnimationFrame(() => scrollToRelease(version, scrollBehavior()));
+          return;
+        }
+      } catch { /* malformed handoff: fall through to the hash */ }
+    }
+
+    const hash = window.location.hash.slice(1);
+    const byHash = hash ? RELEASES.find((r) => releaseAnchor(r.version) === hash) : undefined;
+    if (byHash) requestAnimationFrame(() => scrollToRelease(byHash.version, "auto"));
   }, []);
-  const onLane = useCallback((lane: LaneKey | null) => open({ version: release.version, lane }), [open, release.version]);
+
+  // A shared link can also change while the page is already open.
+  useEffect(() => {
+    const onHash = () => {
+      setHandoff(null);
+      const hash = window.location.hash.slice(1);
+      const release = hash ? RELEASES.find((r) => releaseAnchor(r.version) === hash) : undefined;
+      if (release) scrollToRelease(release.version, scrollBehavior());
+    };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
 
   return (
     <div className="pt-28 sm:pt-32 pb-24 sm:pb-32 px-5 sm:px-6 min-h-screen">
-      <div className="max-w-[1320px] mx-auto">
-        <div className="grid lg:grid-cols-12 gap-6 items-end">
-          <FadeIn className="lg:col-span-7">
-            <p className="readout mb-5">Latest · {LATEST.version} · {LATEST.date}</p>
-            <h1 className="display text-[clamp(3rem,1.6rem+5vw,7rem)] m-0">Changelog</h1>
-          </FadeIn>
-          <FadeIn delay={0.05} className="lg:col-span-4 lg:col-start-9">
-            <p className="m-0 text-muted text-[16px] leading-relaxed">
-              Every release, laid out like a song. Each column is a release, each row is
-              a kind of change, and each block is one change. Open one to watch it below.
-            </p>
-          </FadeIn>
+      <div className="max-w-[880px] mx-auto">
+        <header>
+          <p className="readout m-0 mb-5">
+            {RELEASES.length} releases · latest {LATEST.version}
+            <span className="hidden sm:inline"> · {LATEST.date}</span>
+          </p>
+          <h1 className="display text-[clamp(3rem,1.6rem+5vw,6.5rem)] m-0">Changelog</h1>
+          <p className="mt-6 mb-0 max-w-[58ch] text-left text-[16px] leading-relaxed text-muted">
+            Every release since the first build, newest first. The in-progress cycle sits at the top;
+            everything below has shipped.
+          </p>
+          <p className="mt-3 mb-0 max-w-[58ch] text-left text-[13.5px] leading-relaxed text-dim">
+            {TOTAL_CHANGES} notes across {RELEASES.length} releases, grouped by kind. Screenshots sit with
+            the release they shipped in.
+          </p>
+        </header>
+
+        <div className="mt-14 sm:mt-20">
+          {RELEASES.map((release) => {
+            const anchor = releaseAnchor(release.version);
+            const active = release.status === "active";
+            const groups = releaseGroups(release);
+            return (
+              <section
+                key={release.version}
+                id={anchor}
+                aria-labelledby={`${anchor}-h`}
+                className="scroll-mt-24 sm:scroll-mt-28 border-t border-border-2 pt-8 sm:pt-10 pb-12 sm:pb-16"
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                  <h2
+                    id={`${anchor}-h`}
+                    className="display-2 text-[clamp(1.7rem,1.2rem+1.6vw,2.5rem)] m-0"
+                    style={{ textTransform: "none" }}
+                  >
+                    {active ? "Unreleased" : release.version}
+                  </h2>
+                  <p className="readout m-0">
+                    {release.date} · {active ? "In progress" : `${release.entries.length} ${release.entries.length === 1 ? "change" : "changes"}`}
+                  </p>
+                </div>
+
+                <p className="mt-4 mb-0 max-w-[65ch] text-left text-[16px] leading-relaxed text-muted">
+                  {release.summary}
+                </p>
+
+                <ReleaseShots shots={release.shots} />
+
+                <div className="mt-8 space-y-6">
+                  {groups.map((group) => {
+                    const handedOff = handoff?.version === release.version && handoff.lane === group.type;
+                    return (
+                      <section key={group.type} aria-labelledby={`${anchor}-${group.type}`}>
+                        <h3
+                          id={`${anchor}-${group.type}`}
+                          className={`cap m-0 flex items-baseline justify-between gap-4 ${handedOff ? "text-accent" : ""}`}
+                        >
+                          <span>{group.label}</span>
+                          <span className="font-mono text-[10px] tracking-[0.08em] text-dim">{group.entries.length}</span>
+                        </h3>
+                        <ul
+                          aria-labelledby={`${anchor}-${group.type}`}
+                          className={`mt-2 m-0 p-0 list-none border-t ${handedOff ? "border-accent" : "border-border"}`}
+                        >
+                          {group.entries.map((entry, i) => (
+                            <li
+                              key={`${entry.type}:${i}`}
+                              className="border-b border-border py-2.5 text-[15px] leading-relaxed text-fg-muted"
+                            >
+                              {entry.text}
+                            </li>
+                          ))}
+                        </ul>
+                      </section>
+                    );
+                  })}
+                </div>
+              </section>
+            );
+          })}
         </div>
 
-        <FadeIn delay={0.08} className="mt-12">
-          <div ref={arrangement}>
-            <ChangelogArrangement releases={oldestFirst} selection={sel} onSelect={open} />
-          </div>
-          <ClipEditor release={release} lane={sel.lane} take={take} arrangement={arrangement} onLane={onLane} />
-          <ReleaseShots shots={release.shots} className="mt-8" />
-        </FadeIn>
-
-        {/* Archive: every release, as text */}
-        <section className="mt-24" aria-labelledby="archive-h">
-          <div className="grid lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-4">
-              <p className="readout mb-4">Archive</p>
-              <h2 id="archive-h" className="display-2 text-[clamp(2rem,1.2rem+2.4vw,3.2rem)] m-0">Every release, in full</h2>
-            </div>
-            <div className="lg:col-span-8 border-t border-border-2">
-              {RELEASES.map((r) => (
-                <details key={r.version} id={releaseAnchor(r.version)} className="group faq-row border-b border-border scroll-mt-24">
-                  <summary className="flex items-baseline justify-between gap-6 cursor-pointer list-none py-4">
-                    <span className="flex items-baseline gap-3 flex-wrap">
-                      <span className="text-fg text-[17px] font-semibold">{r.status === "active" ? "Unreleased" : r.version}</span>
-                      <span className="readout">{r.date}</span>
-                      <span className="readout">{r.entries.length} entries</span>
-                    </span>
-                    <span aria-hidden="true" className="faq-toggle" />
-                  </summary>
-                  <div className="pb-6 max-w-3xl">
-                    <p className="m-0 mb-4 text-muted text-[15px] leading-relaxed">{r.summary}</p>
-                    <ReleaseShots shots={r.shots} className="mb-5" />
-                    <ul className="m-0 p-0 list-none">
-                      {r.entries.map((e, i) => (
-                        <li key={i} className="grid grid-cols-[84px_1fr] gap-3 py-1.5 text-[14px] leading-relaxed text-fg-muted">
-                          <span className="font-mono text-[10px] uppercase tracking-[0.05em] text-dim pt-[3px]">{e.type}</span>
-                          <span>{e.text}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <div className="mt-16 pt-6 border-t border-border flex flex-wrap gap-3">
-          <Button variant="secondary" onClick={() => setPage("docs")}>Open docs</Button>
+        <div className="mt-4 pt-6 border-t border-border-2 flex flex-wrap items-baseline gap-x-8 gap-y-3 text-[14px]">
+          <button
+            type="button"
+            className="quiet-link bg-transparent border-0 p-0 cursor-pointer"
+            onClick={() => setPage("docs")}
+          >
+            Open docs
+          </button>
           <a
             href="https://github.com/currentsuspect/Aestra/blob/main/CHANGELOG.md"
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-soft gap-1.5 px-4 h-10 text-sm"
+            className="quiet-link"
           >
-            Open canonical CHANGELOG.md <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            Canonical CHANGELOG.md
           </a>
         </div>
       </div>

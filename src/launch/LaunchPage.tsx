@@ -82,9 +82,9 @@ const Notify = () => {
   return (
     <div id="launch-notify" className="panel p-6 sm:p-7 flex flex-col gap-3 self-start scroll-mt-24">
       <h2 className="text-fg text-lg font-semibold m-0">Get a note when it opens</h2>
-      <p className="m-0 text-muted text-[15px]">One email on 25 December with the download. Nothing else.</p>
+      <p className="m-0 text-left text-muted text-[15px]">One email on 25 December with the download. Nothing else.</p>
       {state === "done" ? (
-        <p role="status" className="m-0 mt-2 flex items-center gap-2 text-fg font-medium"><Check className="w-4 h-4 text-success" aria-hidden="true" /> You'll get the note.</p>
+        <p role="status" className="m-0 mt-2 flex items-center gap-2 text-left text-fg font-medium"><Check className="w-4 h-4 text-success" aria-hidden="true" /> You'll get the note.</p>
       ) : (
         <form onSubmit={submit} noValidate className="mt-1 flex flex-col sm:flex-row gap-2.5" aria-label="Launch note signup">
           <label className="sr-only" aria-hidden="true">Website<input type="text" value={website} onChange={(e) => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off" /></label>
@@ -97,8 +97,8 @@ const Notify = () => {
           </button>
         </form>
       )}
-      {error && <p id="launch-email-error" role="alert" className="m-0 text-error text-sm">{error}</p>}
-      <p className="m-0 text-dim text-xs">Already in early access? Your build keeps updating until then.</p>
+      {error && <p id="launch-email-error" role="alert" className="m-0 text-left text-error text-sm">{error}</p>}
+      <p className="m-0 text-left text-dim text-xs">Already in early access? Your build keeps updating until then.</p>
     </div>
   );
 };
@@ -174,7 +174,7 @@ export const LaunchPage = ({ phase }: { phase: Phase }) => {
           <section className="pt-16 sm:pt-24 pb-8 sm:pb-10 flex flex-col gap-4">
             <p className="readout m-0 text-accent-2">Public beta</p>
             <h1 className="display-2 m-0 max-w-[820px] text-[clamp(2.1rem,1.2rem+3vw,3.5rem)]">Aestra opens on 25 December 2026.</h1>
-            <p className="m-0 max-w-[640px] text-muted text-base sm:text-lg leading-relaxed">
+            <p className="m-0 max-w-[640px] text-left text-muted text-base sm:text-lg leading-relaxed">
               Free, for Windows and Linux. Early access is closed while I get the beta ready. This is the last week of work, happening live.
             </p>
           </section>
@@ -187,7 +187,7 @@ export const LaunchPage = ({ phase }: { phase: Phase }) => {
               </div>
             ))}
           </section>
-          <p className="m-0 mt-3 text-dim text-xs tabular-nums">
+          <p className="m-0 mt-3 text-left text-dim text-xs tabular-nums">
             Midnight on 25 December, your time ({place(clock.tz)}).{already ? ` It's already 25 December in ${already.name}.` : ""}
           </p>
 
@@ -215,7 +215,7 @@ export const LaunchPage = ({ phase }: { phase: Phase }) => {
                     </div>;
                   })}
                 </div>
-                <div className="relative" style={{ height: lanes.length * 52 }}>
+                <div className="relative min-h-[52px]" style={{ height: Math.max(1, lanes.length) * 52 }}>
                   {clips.map((c) => (
                     <div key={`${c.lane}:${c.day}`} title={c.text} className="launch-lit absolute h-11 px-2 py-1.5 overflow-hidden text-[12px] font-medium whitespace-nowrap text-[#14110f]"
                       style={{ left: `${(c.day / 7) * 100}%`, width: `calc(${100 / 7}% - 3px)`, top: 4 + c.lane * 52, background: LANE_COLORS[c.lane],
@@ -223,21 +223,25 @@ export const LaunchPage = ({ phase }: { phase: Phase }) => {
                       {c.count > 1 ? `${c.count} changes` : c.text}
                     </div>
                   ))}
-                  {clips.length === 0 && <p className="absolute inset-0 m-0 flex items-center justify-center text-dim text-sm px-4 text-center">The work lands here as it merges.</p>}
+                  {clips.length === 0 && (
+                    <p className="absolute inset-0 m-0 flex items-center justify-center text-dim text-sm px-4 text-center max-sm:z-10">
+                      <span className="max-sm:bg-[var(--color-surface-2)] max-sm:px-3 max-sm:py-1 max-sm:rounded-md max-sm:text-muted">The work lands here as it merges.</span>
+                    </p>
+                  )}
                 </div>
-                <div className="launch-sweep absolute top-0 bottom-0 right-0 bg-black/40 pointer-events-none" style={{ left: `${played}%` }} />
-                <div className="launch-sweep absolute top-0 bottom-0 w-0.5 -ml-px bg-[var(--color-fg)]" style={{ left: `${played}%` }} />
+                <div className="launch-sweep absolute top-8 sm:top-0 bottom-0 right-0 bg-black/40 pointer-events-none" style={{ left: `${played}%` }} />
+                <div className="launch-sweep absolute top-8 sm:top-0 bottom-0 w-0.5 -ml-px bg-[var(--color-fg)]" style={{ left: `${played}%` }} />
                 <div className="absolute right-0 top-8 bottom-0 w-[3px] bg-[var(--color-accent-fill)]" />
                 <span className="hidden sm:inline absolute right-2 top-10 px-2 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] bg-[var(--color-accent-fill)] text-[var(--color-on-accent)]">Beta · 25 Dec</span>
               </div>
             </div>
           </section>
-          <p className="m-0 mt-2.5 text-dim text-xs">The playhead is now. Each clip is a day's finished work, straight from the code as it merges.</p>
+          <p className="m-0 mt-2.5 text-left text-dim text-xs">The playhead is now. Each clip is a day's finished work, straight from the code as it merges.</p>
 
           <section className="mt-16 mb-24 grid md:grid-cols-2 gap-8">
             <div className="flex flex-col">
               <h2 className="readout m-0 mb-3 text-muted">Recent changes</h2>
-              {changes.length === 0 && <p className="m-0 text-dim text-sm">Changes appear here as they land.</p>}
+              {changes.length === 0 && <p className="m-0 text-left text-dim text-sm">Changes appear here as they land.</p>}
               {changes.slice(0, 6).map((c) => (
                 <div key={c.pr} className="flex gap-4 py-3 border-b border-[var(--color-border)]">
                   <span className="w-[52px] shrink-0 pt-0.5 text-dim text-xs tabular-nums">{shortDate(Date.parse(c.at))}</span>

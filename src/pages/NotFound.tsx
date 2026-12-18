@@ -1,13 +1,50 @@
 import React, { memo, useEffect, useRef } from "react";
-import { ArrowLeft, Home, FileQuestion, BookOpen, Layers, Workflow, Cpu } from "lucide-react";
-import { Button } from "../components/ui";
+import { ArrowLeft } from "lucide-react";
+import { Button, FadeIn } from "../components/ui";
 
-const QUICK_LINKS: { label: string; page: string; Icon: React.ComponentType<{ className?: string }> }[] = [
-  { label: "Features",  page: "features",  Icon: Workflow },
-  { label: "Pricing",   page: "pricing",   Icon: Layers },
-  { label: "Docs",      page: "docs",      Icon: BookOpen },
-  { label: "Changelog", page: "changelog", Icon: Cpu },
+const QUICK_LINKS: { label: string; page: string }[] = [
+  { label: "Features", page: "features" },
+  { label: "Plugins", page: "plugins" },
+  { label: "Docs", page: "docs" },
+  { label: "Pricing", page: "pricing" },
+  { label: "Downloads", page: "download" },
+  { label: "Changelog", page: "changelog" },
 ];
+
+/* A lingering side-eye: a round eyeball drawn to sit where a capital O sits. */
+const Eye = () => (
+  <svg
+    viewBox="0 0 100 100"
+    aria-hidden="true"
+    className="mx-[-0.03em] inline-block h-[0.7em] w-[0.7em] -mb-[0.02em]"
+  >
+    <circle cx="50" cy="50" r="45" fill="#ffffff" stroke="#14100d" strokeWidth="6" />
+    <circle cx="63" cy="50" r="20" fill="#14100d" />
+    <circle cx="70" cy="43" r="6" fill="#ffffff" />
+  </svg>
+);
+
+const JumpLink = ({
+  page,
+  setPage,
+  children,
+}: {
+  page: string;
+  setPage: (p: string) => void;
+  children: React.ReactNode;
+}) => (
+  <a
+    href={page === "home" ? "/" : `/${page}`}
+    onClick={(e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      setPage(page);
+    }}
+    className="quiet-link text-[15px]"
+  >
+    {children}
+  </a>
+);
 
 export const NotFound = memo(({ setPage }: { setPage: (p: string) => void }) => {
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -25,63 +62,55 @@ export const NotFound = memo(({ setPage }: { setPage: (p: string) => void }) => 
   };
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center px-5 sm:px-6 py-24">
-      <div className="max-w-2xl w-full text-center">
-        <div className="relative mx-auto mb-10 w-32 h-32 sm:w-40 sm:h-40" aria-hidden="true">
-          <div className="absolute inset-0 bg-surface flex items-center justify-center">
-            <FileQuestion className="w-12 h-12 sm:w-14 sm:h-14 text-muted" strokeWidth={1.25} />
+    <div className="px-5 sm:px-6 pt-28 sm:pt-36 pb-24 sm:pb-32">
+      <div className="mx-auto max-w-[1320px]">
+        <FadeIn>
+          <div className="flex items-baseline justify-between gap-6 border-t border-border-2 pt-5">
+            <p className="readout m-0">Error 404</p>
+            <p className="readout m-0 text-right">Page not found</p>
           </div>
-          <div className="absolute -top-2 -right-2 w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[color-mix(in_srgb,var(--color-error)_14%,transparent)] flex items-center justify-center font-mono text-error text-sm font-semibold">
-            404
-          </div>
-          <div className="absolute -bottom-1 -left-1 w-3 h-3 rounded-full bg-warn animate-pulse" />
-        </div>
 
-        <p className="text-[13px] font-mono text-muted uppercase tracking-wider mb-4">
-          Lost in the mix
-        </p>
-        <h1
-          ref={headingRef}
-          id="not-found-title"
-          tabIndex={-1}
-          className="display text-5xl sm:text-6xl text-fg mb-5 outline-none"
-        >
-          Page not found.
-        </h1>
-        <p className="text-muted text-base sm:text-lg leading-relaxed mb-10 max-w-md mx-auto">
-          The page you're looking for doesn't exist, or it was moved.
-          Your session is still running — head back to the home page.
-        </p>
+          <h1
+            ref={headingRef}
+            id="not-found-title"
+            tabIndex={-1}
+            aria-label="You look lost. Like my hard drive in 2025."
+            className="display mt-10 sm:mt-14 text-center text-[clamp(3rem,1.4rem+6vw,7.5rem)] outline-none"
+          >
+            You l<Eye />
+            <Eye />k lost.
+            <br />
+            Like my hard drive
+            <br />
+            in 2025.
+          </h1>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-12">
-          <Button size="lg" onClick={() => setPage("home")} icon={Home}>
-            Take me home
-          </Button>
-          <Button size="lg" variant="secondary" onClick={handleBack}>
-            <ArrowLeft className="w-4 h-4" aria-hidden="true" /> Go back
-          </Button>
-        </div>
-
-        <div>
-          <p className="text-[12px] font-mono text-muted uppercase tracking-wider mb-4">
-            Or jump to
+          <p className="mt-8 mx-auto max-w-[56ch] text-center text-[17px] leading-relaxed text-muted">
+            That page isn't here. It may have moved, or I filed it somewhere only I can find. Either way, the way back is below.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            {QUICK_LINKS.map((l) => {
-              const Icon = l.Icon;
-              return (
-                <button
-                  key={l.page}
-                  onClick={() => setPage(l.page)}
-                  className="btn btn-soft gap-2 px-4 h-9 text-[13px]"
-                >
-                  <Icon className="w-3.5 h-3.5 text-muted" aria-hidden="true" />
-                  {l.label}
-                </button>
-              );
-            })}
+
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+            <Button size="lg" onClick={() => setPage("home")}>
+              Take me home
+            </Button>
+            <Button size="lg" variant="secondary" onClick={handleBack} icon={ArrowLeft}>
+              Go back
+            </Button>
           </div>
-        </div>
+        </FadeIn>
+
+        <FadeIn delay={0.08}>
+          <nav aria-label="Popular pages" className="mt-20 border-t border-border-2 pt-6">
+            <p className="readout m-0 text-center">Or jump to</p>
+            <div className="mt-4 flex flex-wrap justify-center gap-x-8 gap-y-3">
+              {QUICK_LINKS.map((l) => (
+                <JumpLink key={l.page} page={l.page} setPage={setPage}>
+                  {l.label}
+                </JumpLink>
+              ))}
+            </div>
+          </nav>
+        </FadeIn>
       </div>
     </div>
   );
