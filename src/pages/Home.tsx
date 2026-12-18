@@ -4,8 +4,7 @@ import { Button, FadeIn } from "../components/ui";
 import { useToast } from "../components/Toast";
 import { FORM_ERRORS } from "../waitlistCopy";
 import { EMAIL_RE } from "../../shared/waitlist";
-import { RELEASES } from "../changelogData";
-import { CHANGELOG_SELECT_KEY } from "../components/ChangelogArrangement";
+import { RELEASES, CHANGELOG_SELECT_KEY } from "../changelogData";
 import { EntryPreview } from "../components/previews/PreviewStage";
 import { previewKey, prefetchPreview } from "../components/previews";
 

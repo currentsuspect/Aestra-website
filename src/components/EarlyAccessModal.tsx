@@ -144,7 +144,7 @@ export const EarlyAccessModal = ({
                   onChange={(e) => setName(e.target.value)}
                   required
                   maxLength={100}
-                  className="w-full h-10 px-3 rounded-lg bg-surface-2 border border-border text-fg text-sm placeholder-dim focus:outline-none focus:ring-1 focus:ring-accent"
+                  className="well w-full h-10 px-3 rounded-lg text-sm"
                   placeholder="Your name"
                 />
               </div>
@@ -160,7 +160,7 @@ export const EarlyAccessModal = ({
                   aria-invalid={Boolean(error)}
                   aria-describedby={error ? "ea-error" : undefined}
                   autoComplete="email"
-                  className="w-full h-10 px-3 rounded-lg bg-surface-2 border border-border text-fg text-sm placeholder-dim focus:outline-none focus:ring-1 focus:ring-accent"
+                  className="well w-full h-10 px-3 rounded-lg text-sm"
                   placeholder="you@studio.email"
                 />
               </div>
@@ -172,7 +172,7 @@ export const EarlyAccessModal = ({
                   value={daw}
                   onChange={(e) => setDaw(e.target.value)}
                   maxLength={120}
-                  className="w-full h-10 px-3 rounded-lg bg-surface-2 border border-border text-fg text-sm placeholder-dim focus:outline-none focus:ring-1 focus:ring-accent"
+                  className="well w-full h-10 px-3 rounded-lg text-sm"
                   placeholder="FL Studio, Ableton, Reaper…"
                 />
               </div>
