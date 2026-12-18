@@ -4,11 +4,15 @@ export interface PageProps {
   setPage: (page: string) => void;
   topOffset?: number;
   onEarlyAccess?: (purpose?: EarlyAccessPurpose) => void;
+  /** Home hero reports whether its CTA is on screen; the nav button hides while it is. */
+  onHeroCtaVisibility?: (visible: boolean) => void;
 }
 
 export interface NavbarProps extends PageProps {
   /** The early-access button's words; from 20 Dec it leads to the launch note instead. */
   earlyAccessLabel?: string;
+  /** Collapse the early-access button (the hero's own CTA is already on screen). */
+  hideEarlyAccess?: boolean;
   activePage: string;
   topOffset?: number;
 }

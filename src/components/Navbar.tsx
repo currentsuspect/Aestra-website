@@ -54,7 +54,7 @@ const SegNav = ({ links, activePage, setPage }: { links: { name: string; id: str
   );
 };
 
-export const Navbar = memo(({ activePage, setPage, onEarlyAccess, earlyAccessLabel }: NavbarProps) => {
+export const Navbar = memo(({ activePage, setPage, onEarlyAccess, earlyAccessLabel, hideEarlyAccess }: NavbarProps) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -195,13 +195,27 @@ export const Navbar = memo(({ activePage, setPage, onEarlyAccess, earlyAccessLab
             <DiscordIcon className="w-4 h-4" aria-hidden="true" />
           </a>
           <ThemePicker showName={false} />
-          <button
-            type="button"
-            onClick={() => onEarlyAccess?.()}
-            className="btn btn-accent h-8 px-3.5 text-[12.5px] hidden md:inline-flex"
+          <span
+            aria-hidden={hideEarlyAccess || undefined}
+            className={cn(
+              "hidden md:inline-grid overflow-hidden transition-[grid-template-columns,opacity,visibility] duration-200 ease-out",
+              hideEarlyAccess ? "grid-cols-[0fr] opacity-0 invisible -ml-1.5" : "grid-cols-[1fr] opacity-100 visible"
+            )}
           >
-            {earlyAccessLabel ?? "Early access"}
-          </button>
+            <span className="min-w-0 overflow-hidden">
+              <button
+                type="button"
+                tabIndex={hideEarlyAccess ? -1 : undefined}
+                onClick={() => onEarlyAccess?.()}
+                className={cn(
+                  "btn btn-accent h-8 px-3.5 text-[12.5px] inline-flex whitespace-nowrap transition-transform duration-200 ease-out",
+                  hideEarlyAccess ? "scale-75" : "scale-100"
+                )}
+              >
+                {earlyAccessLabel ?? "Early access"}
+              </button>
+            </span>
+          </span>
           <button
             ref={toggleRef}
             type="button"
