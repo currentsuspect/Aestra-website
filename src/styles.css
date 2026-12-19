@@ -701,6 +701,30 @@ body {
   /* The kit's floating-window shadow, in the theme's own shadow colour. */
   filter: drop-shadow(0 20px 34px var(--color-shadow)) drop-shadow(0 3px 8px var(--color-shadow));
 }
+/* An app screenshot shown as the app window resting on the page (owner, 19 Dec 2026: the old
+   bordered plate looked "plopped there"). No plate and no outline: the window has its own corners,
+   a lit top edge, and the kit's floating-window shadow, like .plugin-shot. The caption sits under it
+   as a quiet label. The image inside is swappable; nothing here depends on it. */
+.app-shot { margin: 0; }
+.app-shot-window {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: var(--color-daw-bed);
+  box-shadow: 0 22px 40px -10px var(--color-shadow), 0 4px 10px -2px var(--color-shadow);
+}
+.app-shot-window img { display: block; width: 100%; height: auto; }
+.app-shot-window::after {
+  /* Light from above: a hairline of light on the top edge. On a dark ground a cast shadow cannot show,
+     so a window keeps a faint edge of its own (8% of the text colour), as dark desktop windows do. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 1px 0 var(--color-neu-hi), inset 0 0 0 1px color-mix(in srgb, var(--color-fg) 8%, transparent);
+}
+.app-shot figcaption { margin-top: 0.9rem; padding-inline: 0.125rem; }
 .plugin-shot-pending {
   display: flex;
   align-items: center;

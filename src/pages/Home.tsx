@@ -104,18 +104,18 @@ const Hero = ({ setPage, onEarlyAccess, onHeroCtaVisibility }: PageProps) => {
       <Wrap>
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center pb-10 sm:pb-12">
           <FadeIn delay={0.1} className="lg:col-span-7 lg:order-first min-w-0">
-            <figure className="m-0 bg-[var(--color-surface)] border border-[var(--color-border)] px-3 pt-3 pb-2.5 sm:px-4 sm:pt-4 sm:pb-3.5">
-              <picture>
+            <figure className="app-shot">
+              <picture className="app-shot-window block">
                 <source srcSet={`/sessions/timeline-ep01-${variant}.webp`} type="image/webp" />
                 <img
                   src={`/sessions/timeline-ep01-${variant}.png`}
                   alt="Aestra's Timeline holding a full session: piano, violins, violas, cellos, basses and horn audio tracks above piano and string pattern lanes"
                   width={1366}
                   height={738}
-                  className="block w-full h-auto border border-[var(--color-border-2)]"
+                  className="block w-full h-auto"
                 />
               </picture>
-              <figcaption className="mt-3 flex items-center justify-between gap-x-8">
+              <figcaption className="flex items-center justify-between gap-x-8">
                 <span className="readout leading-none">Fig 1: The Timeline.</span>
               </figcaption>
             </figure>

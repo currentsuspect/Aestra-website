@@ -2,27 +2,29 @@
    Default theme: solace-dark. Change DEFAULT_THEME in the script and run it again.
 
    Worst-case text contrast per theme (on page, panel and card grounds):
-     ember-dark           fg 10.60 · fg-muted 7.86 · muted 5.15 · dim 4.54 · accent 4.62 · success 6.21 · warn 6.43 · error 5.73 · on-accent 5.19
+     ember-dark           fg 9.67 · fg-muted 7.19 · muted 4.81 · dim 4.53 · accent 4.56 · success 5.89 · warn 6.04 · error 5.61 · on-accent 5.19
      ember-light          fg 10.91 · fg-muted 8.79 · muted 6.53 · dim 4.50 · accent 5.32 · success 5.25 · warn 5.16 · error 5.54 · on-accent 7.10
      ember-hc             fg 10.92 · fg-muted 9.33 · muted 7.52 · dim 5.33 · accent 5.92 · success 5.97 · warn 6.05 · error 5.55 · on-accent 7.72
-     obsidian-moss-dark   fg 11.46 · fg-muted 8.81 · muted 6.13 · dim 4.60 · accent 5.41 · success 6.66 · warn 6.91 · error 5.57 · on-accent 7.59
+     obsidian-moss-dark   fg 8.84 · fg-muted 6.59 · muted 4.57 · dim 4.57 · accent 6.08 · success 6.02 · warn 6.01 · error 5.48 · on-accent 7.59
      obsidian-moss-light  fg 12.10 · fg-muted 9.55 · muted 6.77 · dim 4.53 · accent 4.87 · success 5.30 · warn 5.10 · error 5.47 · on-accent 5.79
      obsidian-moss-hc     fg 8.10 · fg-muted 7.28 · muted 6.32 · dim 4.76 · accent 5.47 · success 5.75 · warn 5.76 · error 5.23 · on-accent 14.18
-     solace-dark          fg 11.26 · fg-muted 8.46 · muted 5.74 · dim 4.61 · accent 5.80 · success 6.57 · warn 6.81 · error 5.59 · on-accent 8.10
+     solace-dark          fg 8.85 · fg-muted 6.57 · muted 4.55 · dim 4.55 · accent 5.66 · success 5.97 · warn 6.10 · error 5.35 · on-accent 8.10
      solace-light         fg 12.58 · fg-muted 10.23 · muted 7.54 · dim 4.77 · accent 4.51 · success 5.31 · warn 5.20 · error 5.62 · on-accent 5.03
      solace-hc            fg 8.99 · fg-muted 8.00 · muted 6.89 · dim 5.13 · accent 5.08 · success 5.78 · warn 5.95 · error 5.61 · on-accent 11.87
-     monolith-dark        fg 10.16 · fg-muted 7.60 · muted 5.07 · dim 4.56 · accent 10.16 · success 6.09 · warn 6.12 · error 5.60 · on-accent 17.68
+     monolith-dark        fg 9.05 · fg-muted 6.73 · muted 4.55 · dim 4.55 · accent 9.55 · success 6.03 · warn 6.04 · error 5.51 · on-accent 17.68
      monolith-light       fg 13.25 · fg-muted 10.75 · muted 7.62 · dim 4.55 · accent 13.25 · success 5.23 · warn 5.15 · error 5.52 · on-accent 18.88
      monolith-hc          fg 6.48 · fg-muted 5.74 · muted 4.91 · dim 4.51 · accent 6.48 · success 5.47 · warn 5.59 · error 5.05 · on-accent 21.00
 
    Adjusted for AA:
-     ember-dark: daw muted text (t3): #857d72 -> #968e84 (16% toward text, for 4.7:1)
-     ember-dark: daw hint text (t4-text): #57514a -> #938e86 (40% toward text, for 4.5:1)
-     ember-dark: accent text (secondary): #a67dff -> #ac86fd (8% toward text, for 4.5:1)
+     ember-dark: daw muted text (t3): #8f8f8f -> #989898 (10% toward text, for 4.7:1)
+     ember-dark: daw hint text (t4-text): #6a6a6a -> #949494 (32% toward text, for 4.5:1)
+     ember-dark: accent text (secondary): #a67dff -> #b391fc (18% toward text, for 4.5:1)
      ember-dark: accent hover: primaryHover #9f5dff -> primaryPressed #7430d6 (ink 3.83:1 on primaryHover)
-     ember-dark: dim (textMuted): #857d72 -> #a0998f (26% toward text, for 4.5:1)
-     ember-dark: faint (textMuted): #857d72 -> #a0998f (26% toward text, for 4.5:1)
-     ember-dark: error: #ff6b4f -> #fa917b (30% toward text, for 4.5:1)
+     ember-dark: dim (textMuted): #8f8f8f -> #a3a3a3 (22% toward text, for 4.5:1)
+     ember-dark: faint (textMuted): #8f8f8f -> #a3a3a3 (22% toward text, for 4.5:1)
+     ember-dark: success: #5cc98a -> #6dcd96 (12% toward text, for 4.5:1)
+     ember-dark: warn: #f3a93b -> #f2b04d (10% toward text, for 4.5:1)
+     ember-dark: error: #ff6b4f -> #f79f8e (40% toward text, for 4.5:1)
      ember-light: daw muted text (t3): #686875 -> #60606d (12% toward text, for 4.7:1)
      ember-light: daw hint text (t4-text): #9a9aa6 -> #63636f (48% toward text, for 4.5:1)
      ember-light: daw warn text: #c98a1e -> #825f27 (44% toward text, for 4.5:1)
@@ -38,11 +40,15 @@
      ember-hc: success: #5cc98a -> #76d29d (16% toward text, for 4.5:1)
      ember-hc: warn: #f3a93b -> #f5b556 (14% toward text, for 4.5:1)
      ember-hc: error: #ff6b4f -> #ffa08e (36% toward text, for 4.5:1)
-     obsidian-moss-dark: daw muted text (t3): #7c887f -> #879289 (10% toward text, for 4.7:1)
-     obsidian-moss-dark: daw hint text (t4-text): #4f5952 -> #858e87 (36% toward text, for 4.5:1)
-     obsidian-moss-dark: dim (textMuted): #7c887f -> #8d988f (16% toward text, for 4.5:1)
-     obsidian-moss-dark: faint (textMuted): #7c887f -> #8d988f (16% toward text, for 4.5:1)
-     obsidian-moss-dark: error: #ff6b4f -> #fb826a (18% toward text, for 4.5:1)
+     obsidian-moss-dark: daw muted text (t3): #8c918d -> #a4a9a5 (26% toward text, for 4.7:1)
+     obsidian-moss-dark: daw hint text (t4-text): #676b68 -> #a0a5a1 (44% toward text, for 4.5:1)
+     obsidian-moss-dark: daw error text: #ff6b4f -> #fb8068 (16% toward text, for 4.5:1)
+     obsidian-moss-dark: muted (textSecondary): #a5aaa6 -> #a8ada9 (4% toward text, for 4.5:1)
+     obsidian-moss-dark: dim (textMuted): #8c918d -> #a8ada9 (30% toward text, for 4.5:1)
+     obsidian-moss-dark: faint (textMuted): #8c918d -> #a8ada9 (30% toward text, for 4.5:1)
+     obsidian-moss-dark: success: #5cc98a -> #89d5a8 (32% toward text, for 4.5:1)
+     obsidian-moss-dark: warn: #f3a93b -> #f0bc6c (28% toward text, for 4.5:1)
+     obsidian-moss-dark: error: #ff6b4f -> #f4aa99 (48% toward text, for 4.5:1)
      obsidian-moss-light: daw muted text (t3): #5d685e -> #556056 (12% toward text, for 4.7:1)
      obsidian-moss-light: daw hint text (t4-text): #939b92 -> #596159 (48% toward text, for 4.5:1)
      obsidian-moss-light: daw warn text: #c98a1e -> #795a1d (46% toward text, for 4.5:1)
@@ -59,11 +65,15 @@
      obsidian-moss-hc: success: #5cc98a -> #b1e5c7 (52% toward text, for 4.5:1)
      obsidian-moss-hc: warn: #f3a93b -> #f9d49d (50% toward text, for 4.5:1)
      obsidian-moss-hc: error: #ff6b4f -> #ffc1b5 (58% toward text, for 4.5:1)
-     solace-dark: daw muted text (t3): #8c8071 -> #9c9182 (16% toward text, for 4.7:1)
-     solace-dark: daw hint text (t4-text): #5c5248 -> #988e84 (40% toward text, for 4.5:1)
-     solace-dark: dim (textMuted): #8c8071 -> #a09587 (20% toward text, for 4.5:1)
-     solace-dark: faint (textMuted): #8c8071 -> #a09587 (20% toward text, for 4.5:1)
-     solace-dark: error: #ff4d6a -> #fa8291 (34% toward text, for 4.5:1)
+     solace-dark: daw muted text (t3): #8f8f8f -> #a7a7a7 (26% toward text, for 4.7:1)
+     solace-dark: daw hint text (t4-text): #6a6a6a -> #a3a3a3 (44% toward text, for 4.5:1)
+     solace-dark: daw error text: #ff4d6a -> #f97d91 (30% toward text, for 4.5:1)
+     solace-dark: muted (textSecondary): #a8a8a8 -> #ababab (4% toward text, for 4.5:1)
+     solace-dark: dim (textMuted): #8f8f8f -> #ababab (30% toward text, for 4.5:1)
+     solace-dark: faint (textMuted): #8f8f8f -> #ababab (30% toward text, for 4.5:1)
+     solace-dark: success: #5cc98a -> #87d4a7 (30% toward text, for 4.5:1)
+     solace-dark: warn: #f3a93b -> #f1bd70 (30% toward text, for 4.5:1)
+     solace-dark: error: #ff4d6a -> #f5a3b0 (54% toward text, for 4.5:1)
      solace-light: daw muted text (t3): #6a5d50 -> #66594c (6% toward text, for 4.7:1)
      solace-light: daw hint text (t4-text): #9c9084 -> #675d53 (44% toward text, for 4.5:1)
      solace-light: daw warn text: #c98a1e -> #7d571a (46% toward text, for 4.5:1)
@@ -77,13 +87,14 @@
      solace-hc: success: #5cc98a -> #9adeb6 (38% toward text, for 4.5:1)
      solace-hc: warn: #f3a93b -> #f8cb89 (40% toward text, for 4.5:1)
      solace-hc: error: #ff6f8a -> #ffbac7 (52% toward text, for 4.5:1)
-     monolith-dark: daw muted text (t3): #838383 -> #8e8e8e (10% toward text, for 4.7:1)
-     monolith-dark: daw hint text (t4-text): #565656 -> #8b8b8b (34% toward text, for 4.5:1)
-     monolith-dark: dim (textMuted): #838383 -> #a4a4a4 (30% toward text, for 4.5:1)
-     monolith-dark: faint (textMuted): #838383 -> #a4a4a4 (30% toward text, for 4.5:1)
-     monolith-dark: success: #5cc98a -> #74d09b (16% toward text, for 4.5:1)
-     monolith-dark: warn: #f3a93b -> #f3b251 (12% toward text, for 4.5:1)
-     monolith-dark: error: #ff6b4f -> #fa9e8d (38% toward text, for 4.5:1)
+     monolith-dark: daw muted text (t3): #8f8f8f -> #919191 (2% toward text, for 4.7:1)
+     monolith-dark: daw hint text (t4-text): #6a6a6a -> #8e8e8e (28% toward text, for 4.5:1)
+     monolith-dark: muted (textSecondary): #a8a8a8 -> #a9a9a9 (2% toward text, for 4.5:1)
+     monolith-dark: dim (textMuted): #8f8f8f -> #a9a9a9 (28% toward text, for 4.5:1)
+     monolith-dark: faint (textMuted): #8f8f8f -> #a9a9a9 (28% toward text, for 4.5:1)
+     monolith-dark: success: #5cc98a -> #84d3a5 (28% toward text, for 4.5:1)
+     monolith-dark: warn: #f3a93b -> #f1b965 (24% toward text, for 4.5:1)
+     monolith-dark: error: #ff6b4f -> #f6a697 (46% toward text, for 4.5:1)
      monolith-light: daw hint text (t4-text): #9a9a9a -> #606060 (42% toward text, for 4.5:1)
      monolith-light: daw warn text: #c98a1e -> #7f5a19 (40% toward text, for 4.5:1)
      monolith-light: daw error text: #d64545 -> #ab3a3a (22% toward text, for 4.5:1)
@@ -100,21 +111,21 @@
 */
 
 @theme {
-  --color-well: #060404;
-  --color-bg: #0e0b09;
-  --color-bg-elev: #18130f;
-  --color-surface: #18130f;
-  --color-surface-2: #221b16;
-  --color-surface-3: #2e261f;
-  --color-border: #382f27;
-  --color-border-2: #4b4036;
-  --color-border-3: #5c5248;
-  --color-fg: #f1e9de;
-  --color-fg-muted: #d5cbbe;
-  --color-muted: #b3a797;
-  --color-dim: #a09587;
-  --color-faint: #a09587;
-  --color-accent: #ff8a4c;
+  --color-well: #171717;
+  --color-bg: #1f1f1f;
+  --color-bg-elev: #2a2a2a;
+  --color-surface: #2a2a2a;
+  --color-surface-2: #333333;
+  --color-surface-3: #3a3a3a;
+  --color-border: #3a3a3a;
+  --color-border-2: #4a4a4a;
+  --color-border-3: #6a6a6a;
+  --color-fg: #ececec;
+  --color-fg-muted: #cdcdcd;
+  --color-muted: #ababab;
+  --color-dim: #ababab;
+  --color-faint: #ababab;
+  --color-accent: #ffab7d;
   --color-accent-fill: #ff8a4c;
   --color-accent-hover: #ffa26e;
   --color-accent-press: #e8743a;
@@ -129,30 +140,30 @@
   --color-neu-hi: #ffffff26;
   --color-neu-lo: #000000d9;
   --color-neu-edge: #00000000;
-  --color-success: #5cc98a;
-  --color-warn: #f3a93b;
-  --color-error: #fa8291;
+  --color-success: #87d4a7;
+  --color-warn: #f1bd70;
+  --color-error: #f5a3b0;
   --color-daw-bed: #000000;
   --color-daw-panel: #18130f;
 }
 
 :root {
   color-scheme: dark;
-  --color-well: #060404;
-  --color-bg: #0e0b09;
-  --color-bg-elev: #18130f;
-  --color-surface: #18130f;
-  --color-surface-2: #221b16;
-  --color-surface-3: #2e261f;
-  --color-border: #382f27;
-  --color-border-2: #4b4036;
-  --color-border-3: #5c5248;
-  --color-fg: #f1e9de;
-  --color-fg-muted: #d5cbbe;
-  --color-muted: #b3a797;
-  --color-dim: #a09587;
-  --color-faint: #a09587;
-  --color-accent: #ff8a4c;
+  --color-well: #171717;
+  --color-bg: #1f1f1f;
+  --color-bg-elev: #2a2a2a;
+  --color-surface: #2a2a2a;
+  --color-surface-2: #333333;
+  --color-surface-3: #3a3a3a;
+  --color-border: #3a3a3a;
+  --color-border-2: #4a4a4a;
+  --color-border-3: #6a6a6a;
+  --color-fg: #ececec;
+  --color-fg-muted: #cdcdcd;
+  --color-muted: #ababab;
+  --color-dim: #ababab;
+  --color-faint: #ababab;
+  --color-accent: #ffab7d;
   --color-accent-fill: #ff8a4c;
   --color-accent-hover: #ffa26e;
   --color-accent-press: #e8743a;
@@ -167,25 +178,25 @@
   --color-neu-hi: #ffffff26;
   --color-neu-lo: #000000d9;
   --color-neu-edge: #00000000;
-  --color-success: #5cc98a;
-  --color-warn: #f3a93b;
-  --color-error: #fa8291;
+  --color-success: #87d4a7;
+  --color-warn: #f1bd70;
+  --color-error: #f5a3b0;
   --color-daw-bed: #000000;
   --color-daw-panel: #18130f;
   --daw-bed: #000000;
-  --daw-chrome: #0e0b09;
-  --daw-panel: #18130f;
-  --daw-control: #221b16;
-  --daw-raised: #2e261f;
-  --daw-well: #060404;
-  --daw-border: #382f27;
-  --daw-border-strong: #4b4036;
+  --daw-chrome: #1f1f1f;
+  --daw-panel: #2a2a2a;
+  --daw-control: #333333;
+  --daw-raised: #3a3a3a;
+  --daw-well: #171717;
+  --daw-border: #3a3a3a;
+  --daw-border-strong: #4a4a4a;
   --daw-divider: #322922;
-  --daw-t1: #f1e9de;
-  --daw-t2: #b3a797;
-  --daw-t3: #9c9182;
-  --daw-t4: #5c5248;
-  --daw-t4-text: #988e84;
+  --daw-t1: #ececec;
+  --daw-t2: #a8a8a8;
+  --daw-t3: #a7a7a7;
+  --daw-t4: #6a6a6a;
+  --daw-t4-text: #a3a3a3;
   --daw-primary: #ff8a4c;
   --daw-primary-hover: #ffa26e;
   --daw-on-primary: #1a0e07;
@@ -204,7 +215,7 @@
   --daw-on-error: #12100e;
   --daw-error-solid: #ff4d6a;
   --daw-warn-text: #f3a93b;
-  --daw-error-text: #ff4d6a;
+  --daw-error-text: #f97d91;
   --daw-meter-text: #62cfc0;
   --daw-grid-major: #ffffff1a;
   --daw-grid-minor: #ffffff0f;
@@ -215,21 +226,21 @@
 
 [data-theme="ember-dark"] {
   color-scheme: dark;
-  --color-well: #040403;
-  --color-bg: #0a0908;
-  --color-bg-elev: #131110;
-  --color-surface: #131110;
-  --color-surface-2: #1d1a18;
-  --color-surface-3: #292522;
-  --color-border: #332e2a;
-  --color-border-2: #463f39;
-  --color-border-3: #57514a;
-  --color-fg: #eee9e1;
-  --color-fg-muted: #d0cac0;
-  --color-muted: #aca397;
-  --color-dim: #a0998f;
-  --color-faint: #a0998f;
-  --color-accent: #ac86fd;
+  --color-well: #0a0a0a;
+  --color-bg: #121212;
+  --color-bg-elev: #1d1d1d;
+  --color-surface: #1d1d1d;
+  --color-surface-2: #262626;
+  --color-surface-3: #2d2d2d;
+  --color-border: #2d2d2d;
+  --color-border-2: #3d3d3d;
+  --color-border-3: #6a6a6a;
+  --color-fg: #ececec;
+  --color-fg-muted: #cdcdcd;
+  --color-muted: #a8a8a8;
+  --color-dim: #a3a3a3;
+  --color-faint: #a3a3a3;
+  --color-accent: #b391fc;
   --color-accent-fill: #8a3ff0;
   --color-accent-hover: #7430d6;
   --color-accent-press: #7430d6;
@@ -241,28 +252,28 @@
   --color-pressed: #ffffff18;
   --color-overlay: #0000008c;
   --color-shadow: #0000006b;
-  --color-neu-hi: #ffffff26;
+  --color-neu-hi: #ffffff43;
   --color-neu-lo: #000000d9;
   --color-neu-edge: #00000000;
-  --color-success: #5cc98a;
-  --color-warn: #f3a93b;
-  --color-error: #fa917b;
+  --color-success: #6dcd96;
+  --color-warn: #f2b04d;
+  --color-error: #f79f8e;
   --color-daw-bed: #000000;
   --color-daw-panel: #131110;
   --daw-bed: #000000;
-  --daw-chrome: #0a0908;
-  --daw-panel: #131110;
-  --daw-control: #1d1a18;
-  --daw-raised: #292522;
-  --daw-well: #040403;
-  --daw-border: #332e2a;
-  --daw-border-strong: #463f39;
+  --daw-chrome: #121212;
+  --daw-panel: #1d1d1d;
+  --daw-control: #262626;
+  --daw-raised: #2d2d2d;
+  --daw-well: #0a0a0a;
+  --daw-border: #2d2d2d;
+  --daw-border-strong: #3d3d3d;
   --daw-divider: #2d2825;
-  --daw-t1: #eee9e1;
-  --daw-t2: #aca397;
-  --daw-t3: #968e84;
-  --daw-t4: #57514a;
-  --daw-t4-text: #938e86;
+  --daw-t1: #ececec;
+  --daw-t2: #a8a8a8;
+  --daw-t3: #989898;
+  --daw-t4: #6a6a6a;
+  --daw-t4-text: #949494;
   --daw-primary: #8a3ff0;
   --daw-primary-hover: #9f5dff;
   --daw-on-primary: #ffffff;
@@ -446,21 +457,21 @@
 
 [data-theme="obsidian-moss-dark"] {
   color-scheme: dark;
-  --color-well: #040404;
-  --color-bg: #090b0a;
-  --color-bg-elev: #101412;
-  --color-surface: #101412;
-  --color-surface-2: #181d1a;
-  --color-surface-3: #202723;
-  --color-border: #29322d;
-  --color-border-2: #3a463f;
-  --color-border-3: #4f5952;
-  --color-fg: #e6ece6;
-  --color-fg-muted: #c9d1ca;
-  --color-muted: #a5b0a7;
-  --color-dim: #8d988f;
-  --color-faint: #8d988f;
-  --color-accent: #74b25c;
+  --color-well: #131914;
+  --color-bg: #1b211c;
+  --color-bg-elev: #262c27;
+  --color-surface: #262c27;
+  --color-surface-2: #2f3530;
+  --color-surface-3: #363c37;
+  --color-border: #363c37;
+  --color-border-2: #464c47;
+  --color-border-3: #676b68;
+  --color-fg: #e8eee9;
+  --color-fg-muted: #cacfcb;
+  --color-muted: #a8ada9;
+  --color-dim: #a8ada9;
+  --color-faint: #a8ada9;
+  --color-accent: #9fd48b;
   --color-accent-fill: #74b25c;
   --color-accent-hover: #8cc774;
   --color-accent-press: #5e9a48;
@@ -475,25 +486,25 @@
   --color-neu-hi: #ffffff26;
   --color-neu-lo: #000000d9;
   --color-neu-edge: #00000000;
-  --color-success: #5cc98a;
-  --color-warn: #f3a93b;
-  --color-error: #fb826a;
+  --color-success: #89d5a8;
+  --color-warn: #f0bc6c;
+  --color-error: #f4aa99;
   --color-daw-bed: #000000;
   --color-daw-panel: #101412;
   --daw-bed: #000000;
-  --daw-chrome: #090b0a;
-  --daw-panel: #101412;
-  --daw-control: #181d1a;
-  --daw-raised: #202723;
-  --daw-well: #040404;
-  --daw-border: #29322d;
-  --daw-border-strong: #3a463f;
+  --daw-chrome: #1b211c;
+  --daw-panel: #262c27;
+  --daw-control: #2f3530;
+  --daw-raised: #363c37;
+  --daw-well: #131914;
+  --daw-border: #363c37;
+  --daw-border-strong: #464c47;
   --daw-divider: #242c28;
-  --daw-t1: #e6ece6;
-  --daw-t2: #a5b0a7;
-  --daw-t3: #879289;
-  --daw-t4: #4f5952;
-  --daw-t4-text: #858e87;
+  --daw-t1: #e8eee9;
+  --daw-t2: #a5aaa6;
+  --daw-t3: #a4a9a5;
+  --daw-t4: #676b68;
+  --daw-t4-text: #a0a5a1;
   --daw-primary: #74b25c;
   --daw-primary-hover: #8cc774;
   --daw-on-primary: #08100a;
@@ -512,7 +523,7 @@
   --daw-on-error: #12100e;
   --daw-error-solid: #ff6b4f;
   --daw-warn-text: #f3a93b;
-  --daw-error-text: #ff6b4f;
+  --daw-error-text: #fb8068;
   --daw-meter-text: #5fd0b0;
   --daw-grid-major: #ffffff1a;
   --daw-grid-minor: #ffffff0f;
@@ -677,21 +688,21 @@
 
 [data-theme="solace-dark"] {
   color-scheme: dark;
-  --color-well: #060404;
-  --color-bg: #0e0b09;
-  --color-bg-elev: #18130f;
-  --color-surface: #18130f;
-  --color-surface-2: #221b16;
-  --color-surface-3: #2e261f;
-  --color-border: #382f27;
-  --color-border-2: #4b4036;
-  --color-border-3: #5c5248;
-  --color-fg: #f1e9de;
-  --color-fg-muted: #d5cbbe;
-  --color-muted: #b3a797;
-  --color-dim: #a09587;
-  --color-faint: #a09587;
-  --color-accent: #ff8a4c;
+  --color-well: #171717;
+  --color-bg: #1f1f1f;
+  --color-bg-elev: #2a2a2a;
+  --color-surface: #2a2a2a;
+  --color-surface-2: #333333;
+  --color-surface-3: #3a3a3a;
+  --color-border: #3a3a3a;
+  --color-border-2: #4a4a4a;
+  --color-border-3: #6a6a6a;
+  --color-fg: #ececec;
+  --color-fg-muted: #cdcdcd;
+  --color-muted: #ababab;
+  --color-dim: #ababab;
+  --color-faint: #ababab;
+  --color-accent: #ffab7d;
   --color-accent-fill: #ff8a4c;
   --color-accent-hover: #ffa26e;
   --color-accent-press: #e8743a;
@@ -706,25 +717,25 @@
   --color-neu-hi: #ffffff26;
   --color-neu-lo: #000000d9;
   --color-neu-edge: #00000000;
-  --color-success: #5cc98a;
-  --color-warn: #f3a93b;
-  --color-error: #fa8291;
+  --color-success: #87d4a7;
+  --color-warn: #f1bd70;
+  --color-error: #f5a3b0;
   --color-daw-bed: #000000;
   --color-daw-panel: #18130f;
   --daw-bed: #000000;
-  --daw-chrome: #0e0b09;
-  --daw-panel: #18130f;
-  --daw-control: #221b16;
-  --daw-raised: #2e261f;
-  --daw-well: #060404;
-  --daw-border: #382f27;
-  --daw-border-strong: #4b4036;
+  --daw-chrome: #1f1f1f;
+  --daw-panel: #2a2a2a;
+  --daw-control: #333333;
+  --daw-raised: #3a3a3a;
+  --daw-well: #171717;
+  --daw-border: #3a3a3a;
+  --daw-border-strong: #4a4a4a;
   --daw-divider: #322922;
-  --daw-t1: #f1e9de;
-  --daw-t2: #b3a797;
-  --daw-t3: #9c9182;
-  --daw-t4: #5c5248;
-  --daw-t4-text: #988e84;
+  --daw-t1: #ececec;
+  --daw-t2: #a8a8a8;
+  --daw-t3: #a7a7a7;
+  --daw-t4: #6a6a6a;
+  --daw-t4-text: #a3a3a3;
   --daw-primary: #ff8a4c;
   --daw-primary-hover: #ffa26e;
   --daw-on-primary: #1a0e07;
@@ -743,7 +754,7 @@
   --daw-on-error: #12100e;
   --daw-error-solid: #ff4d6a;
   --daw-warn-text: #f3a93b;
-  --daw-error-text: #ff4d6a;
+  --daw-error-text: #f97d91;
   --daw-meter-text: #62cfc0;
   --daw-grid-major: #ffffff1a;
   --daw-grid-minor: #ffffff0f;
@@ -908,20 +919,20 @@
 
 [data-theme="monolith-dark"] {
   color-scheme: dark;
-  --color-well: #040404;
-  --color-bg: #0a0a0a;
-  --color-bg-elev: #121212;
-  --color-surface: #121212;
-  --color-surface-2: #1a1a1a;
-  --color-surface-3: #242424;
-  --color-border: #2c2c2c;
-  --color-border-2: #3d3d3d;
-  --color-border-3: #565656;
-  --color-fg: #f2f2f2;
-  --color-fg-muted: #d3d3d3;
-  --color-muted: #adadad;
-  --color-dim: #a4a4a4;
-  --color-faint: #a4a4a4;
+  --color-well: #060606;
+  --color-bg: #0d0d0d;
+  --color-bg-elev: #161616;
+  --color-surface: #161616;
+  --color-surface-2: #1e1e1e;
+  --color-surface-3: #272727;
+  --color-border: #272727;
+  --color-border-2: #373737;
+  --color-border-3: #6a6a6a;
+  --color-fg: #ececec;
+  --color-fg-muted: #cdcdcd;
+  --color-muted: #a9a9a9;
+  --color-dim: #a9a9a9;
+  --color-faint: #a9a9a9;
   --color-accent: #f2f2f2;
   --color-accent-fill: #f2f2f2;
   --color-accent-hover: #ffffff;
@@ -934,28 +945,28 @@
   --color-pressed: #ffffff18;
   --color-overlay: #0000008c;
   --color-shadow: #0000006b;
-  --color-neu-hi: #ffffff26;
+  --color-neu-hi: #ffffff4a;
   --color-neu-lo: #000000d9;
   --color-neu-edge: #00000000;
-  --color-success: #74d09b;
-  --color-warn: #f3b251;
-  --color-error: #fa9e8d;
+  --color-success: #84d3a5;
+  --color-warn: #f1b965;
+  --color-error: #f6a697;
   --color-daw-bed: #000000;
   --color-daw-panel: #121212;
   --daw-bed: #000000;
-  --daw-chrome: #0a0a0a;
-  --daw-panel: #121212;
-  --daw-control: #1a1a1a;
-  --daw-raised: #242424;
-  --daw-well: #040404;
-  --daw-border: #2c2c2c;
-  --daw-border-strong: #3d3d3d;
+  --daw-chrome: #0d0d0d;
+  --daw-panel: #161616;
+  --daw-control: #1e1e1e;
+  --daw-raised: #272727;
+  --daw-well: #060606;
+  --daw-border: #272727;
+  --daw-border-strong: #373737;
   --daw-divider: #272727;
-  --daw-t1: #f2f2f2;
-  --daw-t2: #adadad;
-  --daw-t3: #8e8e8e;
-  --daw-t4: #565656;
-  --daw-t4-text: #8b8b8b;
+  --daw-t1: #ececec;
+  --daw-t2: #a8a8a8;
+  --daw-t3: #919191;
+  --daw-t4: #6a6a6a;
+  --daw-t4-text: #8e8e8e;
   --daw-primary: #f2f2f2;
   --daw-primary-hover: #ffffff;
   --daw-on-primary: #0a0a0a;

@@ -27,16 +27,16 @@ export const MODE_NAMES: Record<ResolvedMode, string> = {"dark":"Dark","light":"
 
 /** Ground, panel and accent of every theme, for the picker's swatches and the browser's theme-color. */
 export const SWATCH: Record<string, { bg: string; panel: string; accent: string; fg: string }> = {
-  "ember-dark": { bg: "#0a0908", panel: "#1d1a18", accent: "#8a3ff0", fg: "#eee9e1" },
+  "ember-dark": { bg: "#121212", panel: "#262626", accent: "#8a3ff0", fg: "#ececec" },
   "ember-light": { bg: "#f4f4f7", panel: "#ececf1", accent: "#6d28d9", fg: "#282833" },
   "ember-hc": { bg: "#000000", panel: "#151515", accent: "#a78bfa", fg: "#ffffff" },
-  "obsidian-moss-dark": { bg: "#090b0a", panel: "#181d1a", accent: "#74b25c", fg: "#e6ece6" },
+  "obsidian-moss-dark": { bg: "#1b211c", panel: "#2f3530", accent: "#74b25c", fg: "#e8eee9" },
   "obsidian-moss-light": { bg: "#eef0ea", panel: "#e4e7dd", accent: "#3a7230", fg: "#1b221c" },
   "obsidian-moss-hc": { bg: "#000000", panel: "#131814", accent: "#a4e58e", fg: "#ffffff" },
-  "solace-dark": { bg: "#0e0b09", panel: "#221b16", accent: "#ff8a4c", fg: "#f1e9de" },
+  "solace-dark": { bg: "#1f1f1f", panel: "#333333", accent: "#ff8a4c", fg: "#ececec" },
   "solace-light": { bg: "#f4f0ea", panel: "#ebe5dc", accent: "#b3531c", fg: "#231c15" },
   "solace-hc": { bg: "#000000", panel: "#171310", accent: "#ffb184", fg: "#ffffff" },
-  "monolith-dark": { bg: "#0a0a0a", panel: "#1a1a1a", accent: "#f2f2f2", fg: "#f2f2f2" },
+  "monolith-dark": { bg: "#0d0d0d", panel: "#1e1e1e", accent: "#f2f2f2", fg: "#ececec" },
   "monolith-light": { bg: "#f3f3f3", panel: "#e9e9e9", accent: "#111111", fg: "#111111" },
   "monolith-hc": { bg: "#000000", panel: "#151515", accent: "#ffffff", fg: "#ffffff" },
 };
