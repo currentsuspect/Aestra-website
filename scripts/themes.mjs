@@ -80,15 +80,16 @@ const ensure = (c, grounds, toward, min, label, notes) => {
  * app's real values. Keys are kit token names; every derived text colour is still checked
  * for AA against these grounds below. */
 const SITE_GROUNDS = {
-  // The page grey itself, under the orange and the violet themes.
+  // The page grey itself under the orange theme. Violet (Ember) sits the same ladder lower (owner, 19 Dec 2026:
+  // lighter grounds "wash the purple"; it pops on depth).
   "solace-dark": {
     editorWell: "#171717", backgroundPrimary: "#1f1f1f", backgroundSecondary: "#2a2a2a", surfaceTertiary: "#333333",
     surfaceRaised: "#3a3a3a", border: "#3a3a3a", borderStrong: "#4a4a4a", borderSubtle: "#2a2a2a",
     textPrimary: "#ececec", textSecondary: "#a8a8a8", textMuted: "#8f8f8f", textDisabled: "#6a6a6a",
   },
   "ember-dark": {
-    editorWell: "#171717", backgroundPrimary: "#1f1f1f", backgroundSecondary: "#2a2a2a", surfaceTertiary: "#333333",
-    surfaceRaised: "#3a3a3a", border: "#3a3a3a", borderStrong: "#4a4a4a", borderSubtle: "#2a2a2a",
+    editorWell: "#0a0a0a", backgroundPrimary: "#121212", backgroundSecondary: "#1d1d1d", surfaceTertiary: "#262626",
+    surfaceRaised: "#2d2d2d", border: "#2d2d2d", borderStrong: "#3d3d3d", borderSubtle: "#1d1d1d",
     textPrimary: "#ececec", textSecondary: "#a8a8a8", textMuted: "#8f8f8f", textDisabled: "#6a6a6a",
   },
   // The same style taken toward black: same steps, each darker.

@@ -2,7 +2,7 @@
    Default theme: solace-dark. Change DEFAULT_THEME in the script and run it again.
 
    Worst-case text contrast per theme (on page, panel and card grounds):
-     ember-dark           fg 8.45 · fg-muted 6.28 · muted 4.55 · dim 4.55 · accent 4.56 · success 5.81 · warn 5.96 · error 5.44 · on-accent 5.19
+     ember-dark           fg 9.67 · fg-muted 7.19 · muted 4.81 · dim 4.53 · accent 4.56 · success 5.89 · warn 6.04 · error 5.61 · on-accent 5.19
      ember-light          fg 10.91 · fg-muted 8.79 · muted 6.53 · dim 4.50 · accent 5.32 · success 5.25 · warn 5.16 · error 5.54 · on-accent 7.10
      ember-hc             fg 10.92 · fg-muted 9.33 · muted 7.52 · dim 5.33 · accent 5.92 · success 5.97 · warn 6.05 · error 5.55 · on-accent 7.72
      obsidian-moss-dark   fg 8.84 · fg-muted 6.59 · muted 4.57 · dim 4.57 · accent 6.08 · success 6.02 · warn 6.01 · error 5.48 · on-accent 7.59
@@ -16,17 +16,15 @@
      monolith-hc          fg 6.48 · fg-muted 5.74 · muted 4.91 · dim 4.51 · accent 6.48 · success 5.47 · warn 5.59 · error 5.05 · on-accent 21.00
 
    Adjusted for AA:
-     ember-dark: daw muted text (t3): #8f8f8f -> #a7a7a7 (26% toward text, for 4.7:1)
-     ember-dark: daw hint text (t4-text): #6a6a6a -> #a3a3a3 (44% toward text, for 4.5:1)
-     ember-dark: daw error text: #ff6b4f -> #fc8068 (16% toward text, for 4.5:1)
-     ember-dark: accent text (secondary): #a67dff -> #bca1f9 (32% toward text, for 4.5:1)
+     ember-dark: daw muted text (t3): #8f8f8f -> #989898 (10% toward text, for 4.7:1)
+     ember-dark: daw hint text (t4-text): #6a6a6a -> #949494 (32% toward text, for 4.5:1)
+     ember-dark: accent text (secondary): #a67dff -> #b391fc (18% toward text, for 4.5:1)
      ember-dark: accent hover: primaryHover #9f5dff -> primaryPressed #7430d6 (ink 3.83:1 on primaryHover)
-     ember-dark: muted (textSecondary): #a8a8a8 -> #afafaf (10% toward text, for 4.5:1)
-     ember-dark: dim (textMuted): #8f8f8f -> #afafaf (34% toward text, for 4.5:1)
-     ember-dark: faint (textMuted): #8f8f8f -> #afafaf (34% toward text, for 4.5:1)
-     ember-dark: success: #5cc98a -> #8dd5ab (34% toward text, for 4.5:1)
-     ember-dark: warn: #f3a93b -> #f1c077 (34% toward text, for 4.5:1)
-     ember-dark: error: #ff6b4f -> #f5aea1 (52% toward text, for 4.5:1)
+     ember-dark: dim (textMuted): #8f8f8f -> #a3a3a3 (22% toward text, for 4.5:1)
+     ember-dark: faint (textMuted): #8f8f8f -> #a3a3a3 (22% toward text, for 4.5:1)
+     ember-dark: success: #5cc98a -> #6dcd96 (12% toward text, for 4.5:1)
+     ember-dark: warn: #f3a93b -> #f2b04d (10% toward text, for 4.5:1)
+     ember-dark: error: #ff6b4f -> #f79f8e (40% toward text, for 4.5:1)
      ember-light: daw muted text (t3): #686875 -> #60606d (12% toward text, for 4.7:1)
      ember-light: daw hint text (t4-text): #9a9aa6 -> #63636f (48% toward text, for 4.5:1)
      ember-light: daw warn text: #c98a1e -> #825f27 (44% toward text, for 4.5:1)
@@ -228,21 +226,21 @@
 
 [data-theme="ember-dark"] {
   color-scheme: dark;
-  --color-well: #171717;
-  --color-bg: #1f1f1f;
-  --color-bg-elev: #2a2a2a;
-  --color-surface: #2a2a2a;
-  --color-surface-2: #333333;
-  --color-surface-3: #3a3a3a;
-  --color-border: #3a3a3a;
-  --color-border-2: #4a4a4a;
+  --color-well: #0a0a0a;
+  --color-bg: #121212;
+  --color-bg-elev: #1d1d1d;
+  --color-surface: #1d1d1d;
+  --color-surface-2: #262626;
+  --color-surface-3: #2d2d2d;
+  --color-border: #2d2d2d;
+  --color-border-2: #3d3d3d;
   --color-border-3: #6a6a6a;
   --color-fg: #ececec;
   --color-fg-muted: #cdcdcd;
-  --color-muted: #afafaf;
-  --color-dim: #afafaf;
-  --color-faint: #afafaf;
-  --color-accent: #bca1f9;
+  --color-muted: #a8a8a8;
+  --color-dim: #a3a3a3;
+  --color-faint: #a3a3a3;
+  --color-accent: #b391fc;
   --color-accent-fill: #8a3ff0;
   --color-accent-hover: #7430d6;
   --color-accent-press: #7430d6;
@@ -257,25 +255,25 @@
   --color-neu-hi: #ffffff26;
   --color-neu-lo: #000000d9;
   --color-neu-edge: #00000000;
-  --color-success: #8dd5ab;
-  --color-warn: #f1c077;
-  --color-error: #f5aea1;
+  --color-success: #6dcd96;
+  --color-warn: #f2b04d;
+  --color-error: #f79f8e;
   --color-daw-bed: #000000;
   --color-daw-panel: #131110;
   --daw-bed: #000000;
-  --daw-chrome: #1f1f1f;
-  --daw-panel: #2a2a2a;
-  --daw-control: #333333;
-  --daw-raised: #3a3a3a;
-  --daw-well: #171717;
-  --daw-border: #3a3a3a;
-  --daw-border-strong: #4a4a4a;
+  --daw-chrome: #121212;
+  --daw-panel: #1d1d1d;
+  --daw-control: #262626;
+  --daw-raised: #2d2d2d;
+  --daw-well: #0a0a0a;
+  --daw-border: #2d2d2d;
+  --daw-border-strong: #3d3d3d;
   --daw-divider: #2d2825;
   --daw-t1: #ececec;
   --daw-t2: #a8a8a8;
-  --daw-t3: #a7a7a7;
+  --daw-t3: #989898;
   --daw-t4: #6a6a6a;
-  --daw-t4-text: #a3a3a3;
+  --daw-t4-text: #949494;
   --daw-primary: #8a3ff0;
   --daw-primary-hover: #9f5dff;
   --daw-on-primary: #ffffff;
@@ -294,7 +292,7 @@
   --daw-on-error: #12100e;
   --daw-error-solid: #ff6b4f;
   --daw-warn-text: #f3a93b;
-  --daw-error-text: #fc8068;
+  --daw-error-text: #ff6b4f;
   --daw-meter-text: #3fd6ad;
   --daw-grid-major: #ffffff1a;
   --daw-grid-minor: #ffffff0f;

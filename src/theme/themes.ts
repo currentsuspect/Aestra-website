@@ -27,7 +27,7 @@ export const MODE_NAMES: Record<ResolvedMode, string> = {"dark":"Dark","light":"
 
 /** Ground, panel and accent of every theme, for the picker's swatches and the browser's theme-color. */
 export const SWATCH: Record<string, { bg: string; panel: string; accent: string; fg: string }> = {
-  "ember-dark": { bg: "#1f1f1f", panel: "#333333", accent: "#8a3ff0", fg: "#ececec" },
+  "ember-dark": { bg: "#121212", panel: "#262626", accent: "#8a3ff0", fg: "#ececec" },
   "ember-light": { bg: "#f4f4f7", panel: "#ececf1", accent: "#6d28d9", fg: "#282833" },
   "ember-hc": { bg: "#000000", panel: "#151515", accent: "#a78bfa", fg: "#ffffff" },
   "obsidian-moss-dark": { bg: "#1b211c", panel: "#2f3530", accent: "#74b25c", fg: "#e8eee9" },
