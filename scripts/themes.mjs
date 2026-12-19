@@ -80,11 +80,28 @@ const ensure = (c, grounds, toward, min, label, notes) => {
  * app's real values. Keys are kit token names; every derived text colour is still checked
  * for AA against these grounds below. */
 const SITE_GROUNDS = {
+  // The page grey itself, under the orange and the violet themes.
   "solace-dark": {
-    editorWell: "#171717", backgroundPrimary: "#1f1f1f", backgroundSecondary: "#2a2a2a",
-    surfaceTertiary: "#333333", surfaceRaised: "#3a3a3a",
-    border: "#3a3a3a", borderStrong: "#4a4a4a", borderSubtle: "#2a2a2a",
+    editorWell: "#171717", backgroundPrimary: "#1f1f1f", backgroundSecondary: "#2a2a2a", surfaceTertiary: "#333333",
+    surfaceRaised: "#3a3a3a", border: "#3a3a3a", borderStrong: "#4a4a4a", borderSubtle: "#2a2a2a",
     textPrimary: "#ececec", textSecondary: "#a8a8a8", textMuted: "#8f8f8f", textDisabled: "#6a6a6a",
+  },
+  "ember-dark": {
+    editorWell: "#171717", backgroundPrimary: "#1f1f1f", backgroundSecondary: "#2a2a2a", surfaceTertiary: "#333333",
+    surfaceRaised: "#3a3a3a", border: "#3a3a3a", borderStrong: "#4a4a4a", borderSubtle: "#2a2a2a",
+    textPrimary: "#ececec", textSecondary: "#a8a8a8", textMuted: "#8f8f8f", textDisabled: "#6a6a6a",
+  },
+  // The same style taken toward black: same steps, each darker.
+  "monolith-dark": {
+    editorWell: "#0b0b0b", backgroundPrimary: "#121212", backgroundSecondary: "#1b1b1b", surfaceTertiary: "#232323",
+    surfaceRaised: "#2c2c2c", border: "#2c2c2c", borderStrong: "#3c3c3c", borderSubtle: "#1b1b1b",
+    textPrimary: "#ececec", textSecondary: "#a8a8a8", textMuted: "#8f8f8f", textDisabled: "#6a6a6a",
+  },
+  // The same lightness steps at a faint green (OKLCH h 152, C 0.012): grey that leans green.
+  "obsidian-moss-dark": {
+    editorWell: "#131914", backgroundPrimary: "#1b211c", backgroundSecondary: "#262c27", surfaceTertiary: "#2f3530",
+    surfaceRaised: "#363c37", border: "#363c37", borderStrong: "#464c47", borderSubtle: "#262c27",
+    textPrimary: "#e8eee9", textSecondary: "#a5aaa6", textMuted: "#8c918d", textDisabled: "#676b68",
   },
 };
 
