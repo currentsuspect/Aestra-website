@@ -36,7 +36,7 @@ export const SWATCH: Record<string, { bg: string; panel: string; accent: string;
   "solace-dark": { bg: "#1f1f1f", panel: "#333333", accent: "#ff8a4c", fg: "#ececec" },
   "solace-light": { bg: "#f4f0ea", panel: "#ebe5dc", accent: "#b3531c", fg: "#231c15" },
   "solace-hc": { bg: "#000000", panel: "#171310", accent: "#ffb184", fg: "#ffffff" },
-  "monolith-dark": { bg: "#121212", panel: "#232323", accent: "#f2f2f2", fg: "#ececec" },
+  "monolith-dark": { bg: "#0d0d0d", panel: "#1e1e1e", accent: "#f2f2f2", fg: "#ececec" },
   "monolith-light": { bg: "#f3f3f3", panel: "#e9e9e9", accent: "#111111", fg: "#111111" },
   "monolith-hc": { bg: "#000000", panel: "#151515", accent: "#ffffff", fg: "#ffffff" },
 };

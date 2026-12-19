@@ -92,10 +92,11 @@ const SITE_GROUNDS = {
     surfaceRaised: "#2d2d2d", border: "#2d2d2d", borderStrong: "#3d3d3d", borderSubtle: "#1d1d1d",
     textPrimary: "#ececec", textSecondary: "#a8a8a8", textMuted: "#8f8f8f", textDisabled: "#6a6a6a",
   },
-  // The same style taken toward black: same steps, each darker.
+  // The same style taken toward black: same steps, each darker; one step below Ember's #121212 so the two
+  // themes keep their own depth (owner, 19 Dec 2026).
   "monolith-dark": {
-    editorWell: "#0b0b0b", backgroundPrimary: "#121212", backgroundSecondary: "#1b1b1b", surfaceTertiary: "#232323",
-    surfaceRaised: "#2c2c2c", border: "#2c2c2c", borderStrong: "#3c3c3c", borderSubtle: "#1b1b1b",
+    editorWell: "#060606", backgroundPrimary: "#0d0d0d", backgroundSecondary: "#161616", surfaceTertiary: "#1e1e1e",
+    surfaceRaised: "#272727", border: "#272727", borderStrong: "#373737", borderSubtle: "#161616",
     textPrimary: "#ececec", textSecondary: "#a8a8a8", textMuted: "#8f8f8f", textDisabled: "#6a6a6a",
   },
   // The same lightness steps at a faint green (OKLCH h 152, C 0.012): grey that leans green.
@@ -157,7 +158,12 @@ const build = (id, appValues) => {
   // high-contrast inner edge taken from the kit's borderSubtle.
   const light = id.endsWith("-light");
   const hc = id.endsWith("-hc");
-  const neuHi = light ? "#ffffffe6" : "#ffffff26";
+  // On a near-black ground the top-left shade has nothing left to darken, so the sunk-well illusion rests on the
+  // lit bottom-right lip: it strengthens as the ground darkens below the page grey (#1f1f1f keeps the app's 15%).
+  // Owner, 19 Dec 2026: at Monolith's #0d0d0d "the bed starts to lose the illusion". Up to +20% at black.
+  const PAGE_GREY_LUM = lum(parse("#1f1f1f"));
+  const hiAlpha = 0.15 + Math.max(0, Math.min(1, (PAGE_GREY_LUM - lum(parse(bg))) / PAGE_GREY_LUM)) * 0.20;
+  const neuHi = light ? "#ffffffe6" : hc ? "#ffffff26" : "#ffffff" + Math.round(hiAlpha * 255).toString(16).padStart(2, "0");
   const neuLo = hc ? "#000000ff" : light ? "#0000002b" : "#000000d9";
   const neuEdge = hc ? v.borderSubtle : "#00000000";
   const site = {
