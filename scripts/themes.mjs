@@ -76,9 +76,11 @@ const ensure = (c, grounds, toward, min, label, notes) => {
  * The page around the app is not the app. Owner, 19 Dec 2026, on a neutral grey review page
  * that held warm app renders: "that is it ... the warm feel I was talking about". The warmth
  * comes from warm app imagery sitting on a quiet neutral grey, so the site's own grounds,
- * lines and text use that grey while the accent and the DAW mock (--color-daw-*) keep the
- * app's real values. Keys are kit token names; every derived text colour is still checked
- * for AA against these grounds below. */
+ * lines and text use that grey. The accent keeps the app's value. The interactive mock
+ * (--daw-*) deliberately follows these grounds too, so demos sit in the same grey: the kit
+ * snapshot's dark grounds are the older muddy ones the owner rejected. Only --color-daw-bed
+ * and --color-daw-panel (the screenshot window's backing) read the kit values. Keys are kit
+ * token names; every derived text colour is still checked for AA against these grounds below. */
 const SITE_GROUNDS = {
   // The page grey itself under the orange theme. Violet (Ember) sits the same ladder lower (owner, 19 Dec 2026:
   // lighter grounds "wash the purple"; it pops on depth).
