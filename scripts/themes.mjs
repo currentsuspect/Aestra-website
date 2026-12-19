@@ -72,10 +72,28 @@ const ensure = (c, grounds, toward, min, label, notes) => {
   throw new Error(`${CURRENT}: ${label}: cannot reach ${min}:1 (best ${out} against ${grounds.map((g) => `${g} ${ratio(out, g).toFixed(2)}`).join(", ")})`);
 };
 
+/* ── site grounds ─────────────────────────────────────────────────
+ * The page around the app is not the app. Owner, 19 Dec 2026, on a neutral grey review page
+ * that held warm app renders: "that is it ... the warm feel I was talking about". The warmth
+ * comes from warm app imagery sitting on a quiet neutral grey, so the site's own grounds,
+ * lines and text use that grey while the accent and the DAW mock (--color-daw-*) keep the
+ * app's real values. Keys are kit token names; every derived text colour is still checked
+ * for AA against these grounds below. */
+const SITE_GROUNDS = {
+  "solace-dark": {
+    editorWell: "#171717", backgroundPrimary: "#1f1f1f", backgroundSecondary: "#2a2a2a",
+    surfaceTertiary: "#333333", surfaceRaised: "#3a3a3a",
+    border: "#3a3a3a", borderStrong: "#4a4a4a", borderSubtle: "#2a2a2a",
+    textPrimary: "#ececec", textSecondary: "#a8a8a8", textMuted: "#8f8f8f", textDisabled: "#6a6a6a",
+  },
+};
+
 /* ── the mapping ──────────────────────────────────────────────── */
 let CURRENT = "";
-const build = (id, v) => {
+const build = (id, appValues) => {
   CURRENT = id;
+  const app = appValues; // the DAW mock keeps these
+  const v = { ...appValues, ...(SITE_GROUNDS[id] || {}) };
   const notes = [];
   const bg = v.backgroundPrimary;
   const panel = v.backgroundSecondary;
@@ -165,8 +183,8 @@ const build = (id, v) => {
     "--color-warn": statusText(v.warning, "warn"),
     "--color-error": statusText(v.error, "error"),
     // the DAW drawn on the page (hero mock, previews, demos)
-    "--color-daw-bed": v.timelineBed,
-    "--color-daw-panel": panel,
+    "--color-daw-bed": app.timelineBed,
+    "--color-daw-panel": app.backgroundSecondary,
     "--daw-bed": v.timelineBed,
     "--daw-chrome": bg,
     "--daw-panel": panel,

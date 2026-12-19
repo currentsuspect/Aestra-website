@@ -33,7 +33,7 @@ export const SWATCH: Record<string, { bg: string; panel: string; accent: string;
   "obsidian-moss-dark": { bg: "#090b0a", panel: "#181d1a", accent: "#74b25c", fg: "#e6ece6" },
   "obsidian-moss-light": { bg: "#eef0ea", panel: "#e4e7dd", accent: "#3a7230", fg: "#1b221c" },
   "obsidian-moss-hc": { bg: "#000000", panel: "#131814", accent: "#a4e58e", fg: "#ffffff" },
-  "solace-dark": { bg: "#0e0b09", panel: "#221b16", accent: "#ff8a4c", fg: "#f1e9de" },
+  "solace-dark": { bg: "#1f1f1f", panel: "#333333", accent: "#ff8a4c", fg: "#ececec" },
   "solace-light": { bg: "#f4f0ea", panel: "#ebe5dc", accent: "#b3531c", fg: "#231c15" },
   "solace-hc": { bg: "#000000", panel: "#171310", accent: "#ffb184", fg: "#ffffff" },
   "monolith-dark": { bg: "#0a0a0a", panel: "#1a1a1a", accent: "#f2f2f2", fg: "#f2f2f2" },
