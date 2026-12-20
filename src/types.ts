@@ -95,7 +95,7 @@ export const PAGE_PATHS = asSEO({
 });
 
 export const PAGE_TITLES = asSEO({
-  home: "Aestra",
+  home: "Aestra: a free DAW for Windows and Linux",
   features: "Features · Aestra",
   pricing: "Pricing · Aestra",
   changelog: "Changelog · Aestra",
@@ -113,7 +113,7 @@ export const PAGE_TITLES = asSEO({
 });
 
 export const PAGE_DESCRIPTIONS = asSEO({
-  home: "Make music, not excuses. Aestra is a free, lightweight app for making music, built to run well on old laptops and machines never meant for music production. Eleven effects come in the box. It's in alpha, on Windows and Linux.",
+  home: "Make music, not excuses. A 6 MB download that runs on old laptops with 4 GB of RAM: sampler, piano roll and 11 effects built in. Free beta from 25 December.",
   features: "Create, understand and finish in Aestra: loop-first workflow, an inspectable native engine, routing you can see, translation previews and mix history.",
   pricing: "Aestra pricing: the whole DAW and every Aestra plugin free; Supporter at $5/month, $50/year or KES 300/month by M-Pesa pays for hosted features like shared projects; the first 500 are Founding Supporters.",
   changelog: "Every Aestra release, newest first: what's new, fixed and faster in each version, with the screenshots that shipped with it.",
@@ -167,21 +167,21 @@ export const PAGE_OG_TYPES = asSEO({
 });
 
 export const PAGE_OG_IMAGES = asSEO({
-  home: "/og-image.png",
-  features: "/og-image.png",
-  pricing: "/og-image.png",
-  changelog: "/og-image.png",
-  docs: "/og-image.png",
-  download: "/og-image.png",
-  plugins: "/og-image.png",
-  login: "/og-image.png",
-  account: "/og-image.png",
-  privacy: "/og-image.png",
-  terms: "/og-image.png",
-  about: "/og-image.png",
-  roadmap: "/og-image.png",
-  recovery: "/og-image.png",
-  "404": "/og-image.png",
+  home: "/og-image-2026-12.png",
+  features: "/og-image-2026-12.png",
+  pricing: "/og-image-2026-12.png",
+  changelog: "/og-image-2026-12.png",
+  docs: "/og-image-2026-12.png",
+  download: "/og-image-2026-12.png",
+  plugins: "/og-image-2026-12.png",
+  login: "/og-image-2026-12.png",
+  account: "/og-image-2026-12.png",
+  privacy: "/og-image-2026-12.png",
+  terms: "/og-image-2026-12.png",
+  about: "/og-image-2026-12.png",
+  roadmap: "/og-image-2026-12.png",
+  recovery: "/og-image-2026-12.png",
+  "404": "/og-image-2026-12.png",
 });
 
 export const PAGE_ROBOTS = asSEO({
