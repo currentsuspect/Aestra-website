@@ -18,7 +18,7 @@ const QUESTIONS: [string, string][] = [
   ],
   [
     "How does paying work?",
-    "The button opens a Paystack page where you choose the amount and pay. Paystack handles the payment and emails your receipt, so your payment details never touch this site.",
+    "The button opens a Paystack page where you choose the amount and pay. It shows the name PlainSight Digital, the business behind Aestra. Paystack handles the payment and emails your receipt, so your payment details never touch this site.",
   ],
   [
     "Is this the Supporter plan?",
