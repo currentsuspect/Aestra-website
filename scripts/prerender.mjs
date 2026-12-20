@@ -24,6 +24,7 @@ const routes = [
   { path: "/about", output: "about/index.html", threshold: 500 },
   { path: "/roadmap", output: "roadmap/index.html", threshold: 500 },
   { path: "/recovery", output: "recovery/index.html", threshold: 500 },
+  { path: "/donate", output: "donate/index.html", threshold: 500 },
   { path: "/404", output: "404/index.html", threshold: 500 },
 ];
 
@@ -43,6 +44,7 @@ const ROUTE_SOURCES = {
   "/about": ["src/pages/About.tsx"],
   "/roadmap": ["src/pages/Roadmap.tsx"],
   "/recovery": ["src/pages/Recovery.tsx"],
+  "/donate": ["src/pages/Donate.tsx"],
 };
 
 const git = (...args) => {

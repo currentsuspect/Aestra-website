@@ -36,6 +36,7 @@ const About = lazy(() => routeLoaders.about().then(m => ({ default: m.About })))
 const Roadmap = lazy(() => routeLoaders.roadmap().then(m => ({ default: m.Roadmap })));
 const PluginsPage = lazy(() => routeLoaders.plugins().then(m => ({ default: m.Plugins })));
 const Recovery = lazy(() => routeLoaders.recovery().then(m => ({ default: m.Recovery })));
+const Donate = lazy(() => routeLoaders.donate().then(m => ({ default: m.Donate })));
 const NotFound = lazy(() => import("./pages/NotFound").then(m => ({ default: m.NotFound })));
 
 const PageLoader = () => <LoadingFallback />;
@@ -205,6 +206,16 @@ export const App = () => {
     window.history.pushState(null, "", path);
   }, []);
 
+  // Right after a download button is pressed, the donate page takes over (the download carries on in the background).
+  // The short wait lets the browser start the download before the page changes.
+  const handleDownloaded = useCallback((os: "windows" | "linux") => {
+    window.setTimeout(() => {
+      window.history.pushState(null, "", `/donate?from=${os}`);
+      setPage("donate");
+      window.scrollTo(0, 0);
+    }, 400);
+  }, []);
+
   const [earlyAccessOpen, setEarlyAccessOpen] = useState(false);
   const [earlyAccessPurpose, setEarlyAccessPurpose] = useState<EarlyAccessPurpose>("early-access");
   // From 20 Dec early access is closed: the home page is the countdown, and every "early access" button leads to its
@@ -239,7 +250,7 @@ export const App = () => {
   const renderPage = () => {
     switch (page) {
       case "home":
-        if (phase !== "site") return withShell(<LaunchPage phase={phase} />, "home");
+        if (phase !== "site") return withShell(<LaunchPage phase={phase} onDownloaded={handleDownloaded} />, "home");
         return (
           <>
             <Navbar activePage="home" setPage={handleSetPage} onEarlyAccess={handleEarlyAccess} hideEarlyAccess={heroCtaVisible} />
@@ -295,6 +306,8 @@ export const App = () => {
         return withShell(<LazyPage><PluginsPage setPage={handleSetPage} /></LazyPage>, "plugins");
       case "recovery":
         return withShell(<LazyPage><Recovery setPage={handleSetPage} /></LazyPage>, "");
+      case "donate":
+        return withShell(<LazyPage><Donate setPage={handleSetPage} /></LazyPage>, "");
       default:
         return (
           <LazyPage>

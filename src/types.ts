@@ -70,6 +70,7 @@ export type PageId =
   | "about"
   | "roadmap"
   | "recovery"
+  | "donate"
   | "404";
 
 type SEOConstants = Record<PageId, string>;
@@ -91,6 +92,7 @@ export const PAGE_PATHS = asSEO({
   about: "/about",
   roadmap: "/roadmap",
   recovery: "/recovery",
+  donate: "/donate",
   "404": "/404",
 });
 
@@ -109,6 +111,7 @@ export const PAGE_TITLES = asSEO({
   about: "About · Aestra",
   roadmap: "Roadmap · Aestra",
   recovery: "Recovery Center · Aestra",
+  donate: "Donate · Aestra",
   "404": "Not Found · Aestra",
 });
 
@@ -127,6 +130,7 @@ export const PAGE_DESCRIPTIONS = asSEO({
   about: "About Aestra Studios: building a DAW that keeps up with producers instead of getting in their way.",
   roadmap: "Aestra's public roadmap. What works today, what's being built, what comes next, and what's still just an idea.",
   recovery: "Report a bug, investigate it with a coding agent, contribute a fix upstream, or recover a damaged project. Aestra's debugging protocol, published and versioned.",
+  donate: "Aestra is free, with no limits. Donate any amount through Paystack to help keep it going.",
   "404": "Page not found — Aestra",
 });
 
@@ -145,6 +149,7 @@ export const PAGE_KEYWORDS = asSEO({
   about: "about Aestra Studios, Dylan Makori, founder, mission, Aestra team",
   roadmap: "Aestra roadmap, Aestra public roadmap, upcoming features, DAW development",
   recovery: "Aestra bug report, DAW crash, corrupted project recovery, agent debugging protocol, contribute fix, Aestra support, project won't open",
+  donate: "donate to Aestra, support Aestra, free DAW, Paystack",
   "404": "page not found, 404, Aestra",
 });
 
@@ -163,6 +168,7 @@ export const PAGE_OG_TYPES = asSEO({
   about: "profile",
   roadmap: "article",
   recovery: "article",
+  donate: "website",
   "404": "website",
 });
 
@@ -181,6 +187,7 @@ export const PAGE_OG_IMAGES = asSEO({
   about: "/og-image.png",
   roadmap: "/og-image.png",
   recovery: "/og-image.png",
+  donate: "/og-image.png",
   "404": "/og-image.png",
 });
 
@@ -199,6 +206,7 @@ export const PAGE_ROBOTS = asSEO({
   about: "index, follow",
   roadmap: "index, follow, max-snippet:-1",
   recovery: "index, follow, max-snippet:-1",
+  donate: "index, follow",
   "404": "noindex, nofollow",
 });
 
@@ -217,5 +225,6 @@ export const PAGE_SECTION_TITLES = asSEO({
   about: "About",
   roadmap: "Roadmap",
   recovery: "Recovery Center",
+  donate: "Donate",
   "404": "Not Found",
 });
