@@ -71,3 +71,12 @@ vercel deploy --prebuilt --prod
 - `src/styles.css` is the active stylesheet entry
 - `api/waitlist.ts` is the server-side waitlist/Resend endpoint
 - `shared/*` is imported by both `src/` and `api/`; keep it dependency-free so the function bundle stays clean
+
+## Beta downloads (from 25 December)
+
+The installers are served from Cloudflare, not from this site: `https://update.aestra.studio/download/windows` and
+`/download/linux` always redirect to the newest build (the R2 bucket `aestra-releases` behind the `aestra-update`
+Worker, whose source is in the Aestra repo under `tools/update/worker`). The Beta Installer workflow there publishes a
+build when run by hand with `publish: stable`. `/api/launch` reads each platform's `installer.json` for the version and
+size and sends the links only once a build is up, so a new build needs no change here.
+`BETA_WINDOWS_URL`, `BETA_LINUX_URL`, `BETA_VERSION` and `BETA_SIZE_MB` in Vercel override those if ever needed.
