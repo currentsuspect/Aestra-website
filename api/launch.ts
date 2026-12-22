@@ -10,7 +10,9 @@ import { CLOSE_AT, DOWNLOAD_HOST, launchAt, phaseAt, validZone } from "../shared
 const PLATFORMS = { windows: "windows-x64", linux: "linux-x64" } as const;
 type Installer = { version: string; size: number };
 
-let cached: { at: number; value: Record<keyof typeof PLATFORMS, Installer | null> } | null = null;
+type Published = Record<keyof typeof PLATFORMS, Installer | null>;
+let cached: { at: number; value: Published } | null = null;
+let pending: Promise<Published> | null = null;
 
 async function installer(platform: string): Promise<Installer | null> {
   try {
@@ -25,26 +27,32 @@ async function installer(platform: string): Promise<Installer | null> {
   }
 }
 
-/** What has been published, read at most once a minute per function instance. */
-async function published() {
+/** What has been published, read at most once a minute per function instance; requests that overlap share one read. */
+async function published(): Promise<Published> {
   if (cached && Date.now() - cached.at < 60_000) return cached.value;
-  const [windows, linux] = await Promise.all([installer(PLATFORMS.windows), installer(PLATFORMS.linux)]);
-  cached = { at: Date.now(), value: { windows, linux } };
-  return cached.value;
+  pending ??= Promise.all([installer(PLATFORMS.windows), installer(PLATFORMS.linux)])
+    .then(([windows, linux]) => {
+      cached = { at: Date.now(), value: { windows, linux } };
+      return cached.value;
+    })
+    .finally(() => { pending = null; });
+  return pending;
 }
 
 async function downloads() {
   const env = (name: string) => process.env[name]?.trim() || null;
   const found = await published();
+  const overridden = Boolean(env("BETA_WINDOWS_URL") || env("BETA_LINUX_URL"));
   const windows = env("BETA_WINDOWS_URL") ?? (found.windows ? `${DOWNLOAD_HOST}/download/windows` : null);
   const linux = env("BETA_LINUX_URL") ?? (found.linux ? `${DOWNLOAD_HOST}/download/linux` : null);
   if (!windows && !linux) return null; // launched, but nothing is up yet: the page says so
-  // Megabytes of a million bytes, the figure the trailer shows for the same file.
-  const largest = Math.max(found.windows?.size ?? 0, found.linux?.size ?? 0);
+  // When a link is overridden, the published files may not be what it serves, so their version and size are not
+  // shown; BETA_VERSION / BETA_SIZE_MB still can be. Megabytes of a million bytes, as the trailer shows.
+  const largest = overridden ? 0 : Math.max(found.windows?.size ?? 0, found.linux?.size ?? 0);
   return {
     windows,
     linux,
-    version: env("BETA_VERSION") ?? found.windows?.version ?? found.linux?.version ?? null,
+    version: env("BETA_VERSION") ?? (overridden ? null : found.windows?.version ?? found.linux?.version ?? null),
     sizeMb: env("BETA_SIZE_MB") ?? (largest ? (largest / 1_000_000).toFixed(1) : null),
   };
 }

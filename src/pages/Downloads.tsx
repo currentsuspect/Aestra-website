@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { DOWNLOAD_HOST } from "../../shared/launch";
 import { ArrowRight } from "lucide-react";
 import type { SVGProps } from "react";
@@ -6,7 +6,7 @@ import type { SVGProps } from "react";
 import { Badge } from "../components/ui";
 import { GitHubIcon } from "../components/Icons";
 import { detectOS } from "../lib";
-import { isPreview, useLaunchClock, usePhase } from "../launch/clock";
+import { clockState, isPreview, syncWithServer, useLaunchClock, usePhase } from "../launch/clock";
 import type { PageProps } from "../types";
 
 const WinIcon = (props: SVGProps<SVGSVGElement>) => (
@@ -28,41 +28,58 @@ const BUILD_DOCS = `${REPO}/blob/main/docs/getting-started/building.md`;
 
 /*
  * Until it is 25 December where the visitor is, the Windows and Linux rows point at building from source, as before.
- * From then on they are the beta's installers, served from Cloudflare (update.aestra.studio, see api/launch.ts):
- * /download/<windows|linux> always redirects to the newest build. The links the server sends win; until they
- * arrive (and in the prerendered page) the rows use those same stable addresses.
+ * From then on they are the beta's installers, served from Cloudflare (update.aestra.studio, see api/launch.ts).
+ * A row becomes a download only once the server sends its link, so the device clock alone never opens a download,
+ * and a platform whose build isn't up yet keeps the build-from-source link and says the installer is on its way.
+ * Preview links (not on www) use the real addresses so the page can be tried before launch.
  */
 export const Downloads = ({ setPage, onEarlyAccess }: PageProps) => {
   const currentOS = useMemo(() => detectOS(), []);
   const phase = usePhase();
   const { downloads } = useLaunchClock(60_000);
   const out = phase === "out";
+
+  // The clock asks the server once; from the 25th, ask again until both links are here (as the home page does).
+  useEffect(() => {
+    if (!out) return;
+    let tries = 0;
+    void syncWithServer();
+    const id = window.setInterval(() => {
+      const d = clockState().downloads;
+      if ((d?.windows && d?.linux) || ++tries > 60) window.clearInterval(id); else void syncWithServer();
+    }, 5000);
+    return () => window.clearInterval(id);
+  }, [out]);
+
+  const winUrl = out ? downloads?.windows ?? (isPreview ? `${DOWNLOAD_HOST}/download/windows` : null) : null;
+  const linuxUrl = out ? downloads?.linux ?? (isPreview ? `${DOWNLOAD_HOST}/download/linux` : null) : null;
+  const waiting = "The installer is going up now; check back in a few minutes. Until then you can build it from source.";
   const meta = downloads ? [downloads.version, downloads.sizeMb && `${downloads.sizeMb} MB`].filter(Boolean).join(" · ") : "";
 
   const builds = [
     {
       id: "Windows",
       os: "Windows",
-      arch: out ? "x64 · Setup" : "x64",
+      arch: winUrl ? "x64 · Setup" : "x64",
       icon: WinIcon,
-      status: out
+      status: winUrl
         ? "Installs just for you, no admin prompt. Windows 10 and 11."
-        : "The installer opens here on 25 December. Until then you can build it with MSVC.",
-      href: out ? downloads?.windows ?? `${DOWNLOAD_HOST}/download/windows` : BUILD_DOCS,
-      cta: out ? "Download for Windows" : "Build from source",
-      external: !out,
+        : out ? waiting : "The installer opens here on 25 December. Until then you can build it with MSVC.",
+      href: winUrl ?? BUILD_DOCS,
+      cta: winUrl ? "Download for Windows" : "Build from source",
+      external: !winUrl,
     },
     {
       id: "Linux",
       os: "Linux",
-      arch: out ? "x86_64 · AppImage" : "x86_64",
+      arch: linuxUrl ? "x86_64 · AppImage" : "x86_64",
       icon: LinuxIcon,
-      status: out
+      status: linuxUrl
         ? "One file. Make it executable, then double-click it."
-        : "The AppImage opens here on 25 December. Until then you can build it; it's built and tested most here.",
-      href: out ? downloads?.linux ?? `${DOWNLOAD_HOST}/download/linux` : BUILD_DOCS,
-      cta: out ? "Download for Linux" : "Build from source",
-      external: !out,
+        : out ? waiting : "The AppImage opens here on 25 December. Until then you can build it; it's built and tested most here.",
+      href: linuxUrl ?? BUILD_DOCS,
+      cta: linuxUrl ? "Download for Linux" : "Build from source",
+      external: !linuxUrl,
     },
     {
       id: "Source",
@@ -142,7 +159,7 @@ export const Downloads = ({ setPage, onEarlyAccess }: PageProps) => {
                       {isCurrent(build.id) && (
                         <Badge>Your platform</Badge>
                       )}
-                      <span className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg text-sm font-medium whitespace-nowrap ${out && build.id !== "Source" && (isCurrent(build.id) || !currentOS) ? "btn-accent" : "bg-surface-2 text-fg border border-border"}`}>
+                      <span className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg text-sm font-medium whitespace-nowrap ${out && !build.external && (isCurrent(build.id) || !currentOS) ? "btn-accent" : "bg-surface-2 text-fg border border-border"}`}>
                         {build.cta} <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                       </span>
                     </div>

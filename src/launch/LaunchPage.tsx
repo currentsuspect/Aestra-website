@@ -140,7 +140,8 @@ export const LaunchPage = ({ phase }: { phase: Phase }) => {
     let tries = 0;
     void syncWithServer();
     const id = window.setInterval(() => {
-      if (clockState().downloads || ++tries > 60) window.clearInterval(id); else void syncWithServer();
+      const d = clockState().downloads; // both platforms, since each is published on its own
+      if ((d?.windows && d?.linux) || ++tries > 60) window.clearInterval(id); else void syncWithServer();
     }, 5000);
     if (mountedPhase.current === "out") return () => window.clearInterval(id);
     const timers = [window.setTimeout(() => setStep(1), 0), window.setTimeout(() => setStep(2), 900),
