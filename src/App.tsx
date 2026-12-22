@@ -278,7 +278,7 @@ export const App = () => {
       case "docs":
         return withShell(<LazyPage><Docs setPage={handleSetPage} /></LazyPage>, "docs");
       case "download":
-        return withShell(<LazyPage><Downloads setPage={handleSetPage} onEarlyAccess={handleEarlyAccess} /></LazyPage>, "download");
+        return withShell(<LazyPage><Downloads setPage={handleSetPage} onEarlyAccess={handleEarlyAccess} onDownloaded={handleDownloaded} /></LazyPage>, "download");
       case "login":
       case "account":
         return withShell(<LazyPage><Dashboard setPage={handleSetPage} /></LazyPage>, "home");

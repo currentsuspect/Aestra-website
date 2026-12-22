@@ -12,6 +12,9 @@ export const FIRST_DAY = "2026-12-20"; // the first figure; one more each day un
 
 export type Phase = "site" | "countdown" | "out";
 
+/** Where the beta's installers are served from (Cloudflare). /download/<windows|linux> follows the newest build. */
+export const DOWNLOAD_HOST = "https://update.aestra.studio";
+
 /** A real IANA zone, or null. */
 export function validZone(tz: string | null | undefined): string | null {
   if (!tz || tz.length > 64) return null;

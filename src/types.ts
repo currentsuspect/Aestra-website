@@ -6,6 +6,8 @@ export interface PageProps {
   onEarlyAccess?: (purpose?: EarlyAccessPurpose) => void;
   /** Home hero reports whether its CTA is on screen; the nav button hides while it is. */
   onHeroCtaVisibility?: (visible: boolean) => void;
+  /** A beta download button was pressed: the donate page follows once the download has started (App.handleDownloaded). */
+  onDownloaded?: (os: "windows" | "linux") => void;
 }
 
 export interface NavbarProps extends PageProps {
