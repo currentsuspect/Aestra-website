@@ -39,12 +39,13 @@ async function downloads() {
   const windows = env("BETA_WINDOWS_URL") ?? (found.windows ? `${DOWNLOAD_HOST}/download/windows` : null);
   const linux = env("BETA_LINUX_URL") ?? (found.linux ? `${DOWNLOAD_HOST}/download/linux` : null);
   if (!windows && !linux) return null; // launched, but nothing is up yet: the page says so
+  // Megabytes of a million bytes, the figure the trailer shows for the same file.
   const largest = Math.max(found.windows?.size ?? 0, found.linux?.size ?? 0);
   return {
     windows,
     linux,
     version: env("BETA_VERSION") ?? found.windows?.version ?? found.linux?.version ?? null,
-    sizeMb: env("BETA_SIZE_MB") ?? (largest ? (Math.ceil(largest / 104857.6) / 10).toFixed(1) : null),
+    sizeMb: env("BETA_SIZE_MB") ?? (largest ? (largest / 1_000_000).toFixed(1) : null),
   };
 }
 
