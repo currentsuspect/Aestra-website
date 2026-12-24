@@ -1,6 +1,8 @@
 // The launch clock: the server's time, the visitor's time zone (from Vercel's IP lookup), the phase, and, only once
-// it is 25 December where the visitor is, the beta downloads. Never cached: each answer is for one visitor, now.
+// it is 25 December where the visitor is, the beta downloads. The donate link (Paystack) comes with every answer,
+// so /donate can show it whenever it is set. Never cached: each answer is for one visitor, now.
 import { CLOSE_AT, DOWNLOAD_HOST, launchAt, phaseAt, validZone } from "../shared/launch.js";
+import { donateUrl } from "../shared/donate.js";
 
 // The beta's files live on update.aestra.studio (Cloudflare: the R2 bucket aestra-releases behind the aestra-update
 // Worker, kept in Cloudflare's cache near each visitor). /download/<windows|linux> always redirects to the newest
@@ -68,7 +70,11 @@ export default {
     const now = Date.now();
     const phase = phaseAt(now, tz);
     return Response.json(
-      { now, tz, phase, closeAt: CLOSE_AT, launchAt: launchAt(tz), downloads: phase === "out" ? await downloads() : null },
+      {
+        now, tz, phase, closeAt: CLOSE_AT, launchAt: launchAt(tz),
+        downloads: phase === "out" ? await downloads() : null,
+        donate: donateUrl(process.env.PAYSTACK_DONATE_URL),
+      },
       { headers: { "Cache-Control": "no-store" } },
     );
   },

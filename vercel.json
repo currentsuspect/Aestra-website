@@ -19,7 +19,7 @@
       "statusCode": 301
     },
     {
-      "source": "/:page(features|pricing|changelog|docs|download|plugins|privacy|terms|about|roadmap|recovery)/index.html",
+      "source": "/:page(features|pricing|changelog|docs|download|plugins|privacy|terms|about|roadmap|recovery|donate)/index.html",
       "destination": "/:page",
       "statusCode": 301
     },
@@ -134,7 +134,7 @@
       ]
     },
     {
-      "source": "/(features|pricing|changelog|docs|download|plugins|privacy|terms|about|roadmap|recovery|404)",
+      "source": "/(features|pricing|changelog|docs|download|plugins|privacy|terms|about|roadmap|recovery|donate|404)",
       "headers": [
         {
           "key": "Cache-Control",

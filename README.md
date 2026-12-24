@@ -50,6 +50,25 @@ Abuse protection is the honeypot + same-origin check in the function plus rate l
 
 The live rule is on `aestra.studio` under Security -> WAF -> Rate limiting rules: `POST` to `/api/waitlist` on host `www.aestra.studio`, 10 requests per 10 minutes per IP.
 
+## Donations
+
+From the beta (25 Dec 2026) Aestra takes donations, not payments for a tier. `/donate` shows a button to a
+**Paystack Payment Page** (hosted by Paystack, amount chosen by the donor). Pressing a download button on the launch
+or /download page starts the download and then moves to `/donate?from=windows|linux`.
+
+Set the page's link in Vercel Project Settings as `PAYSTACK_DONATE_URL` (server-side, no `VITE_` prefix). It reaches
+the browser through `/api/launch`, so changing it needs no rebuild. Only `https://paystack.shop/pay/...` or
+`https://paystack.com/pay/...` links are accepted (`shared/donate.ts`); anything else and the page says donations
+aren't open yet. On the Payment Page, set the redirect after payment to `https://www.aestra.studio/donate` to get the
+thank-you view (Paystack adds `?reference=`; it is not proof of payment and nothing depends on it).
+
+Why a Payment Page and not Paystack's inline popup: the popup needs `js.paystack.co` in `script-src`, Paystack's
+frames and API in the CSP, a public key in the bundle, and a server function plus webhook to verify each payment. A
+Payment Page needs none of that, and Paystack still handles receipts, card and M-Pesa.
+
+The download links (Cloudflare's `/download/<platform>` redirect, or an override in `BETA_WINDOWS_URL` /
+`BETA_LINUX_URL`) must end at the file itself, so the browser downloads in place and the page can move on to `/donate`.
+
 ## Routing
 
 `vercel.json` rewrites are evaluated **in array order, first match wins**. The `/login`, `/account`, and `/recovery` entries map SPA routes to `/index.html`; keep route-specific rewrites above any future catch-all.

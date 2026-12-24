@@ -3,10 +3,12 @@
 // Preview links (not on www.aestra.studio): ?at=2026-12-24T23:58:00+03:00 sets the time, to see any day of the week.
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { phaseAt, validZone, type Phase } from "../../shared/launch";
+import { donateUrl } from "../../shared/donate";
 
 export type Downloads = { windows: string | null; linux: string | null; version: string | null; sizeMb: string | null };
 
-type ClockState = { offset: number; tz: string; downloads: Downloads | null; serverPhase: Phase | null };
+/** donate: the Paystack Payment Page link, or null until it is set (shared/donate.ts). */
+type ClockState = { offset: number; tz: string; downloads: Downloads | null; serverPhase: Phase | null; donate: string | null };
 
 const deviceZone = (() => {
   try { return validZone(Intl.DateTimeFormat().resolvedOptions().timeZone) ?? "UTC"; } catch { return "UTC"; }
@@ -20,7 +22,7 @@ const previewOffset = (() => {
 })();
 export const isPreview = previewOffset !== 0;
 
-let state: ClockState = { offset: previewOffset, tz: deviceZone, downloads: null, serverPhase: null };
+let state: ClockState = { offset: previewOffset, tz: deviceZone, downloads: null, serverPhase: null, donate: null };
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((l) => l());
 let asked = false;
@@ -31,13 +33,14 @@ export async function syncWithServer() {
     const sent = Date.now();
     const res = await fetch(`/api/launch?tz=${encodeURIComponent(deviceZone)}`, { cache: "no-store" });
     if (!res.ok) return;
-    const body = await res.json() as { now: number; tz: string; phase: Phase; downloads: Downloads | null };
+    const body = await res.json() as { now: number; tz: string; phase: Phase; downloads: Downloads | null; donate?: string | null };
     const rtt = Date.now() - sent;
     state = {
       offset: isPreview ? previewOffset : body.now + rtt / 2 - Date.now(),
       tz: validZone(body.tz) ?? deviceZone,
       downloads: body.downloads,
       serverPhase: body.phase,
+      donate: donateUrl(body.donate), // checked again here: only a Paystack Payment Page link is ever shown
     };
     emit();
   } catch {

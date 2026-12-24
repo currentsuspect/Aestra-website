@@ -66,7 +66,7 @@ export function useInView(options?: IntersectionObserverInit) {
 // Resolve page from URL path
 const VALID_PAGES = new Set([
   "features", "pricing", "changelog", "docs", "download", "plugins",
-  "login", "account", "privacy", "terms", "about", "roadmap", "recovery",
+  "login", "account", "privacy", "terms", "about", "roadmap", "recovery", "donate",
 ]);
 
 export const resolvePage = (path: string): string => {

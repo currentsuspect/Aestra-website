@@ -33,7 +33,7 @@ const BUILD_DOCS = `${REPO}/blob/main/docs/getting-started/building.md`;
  * and a platform whose build isn't up yet keeps the build-from-source link and says the installer is on its way.
  * Preview links (not on www) use the real addresses so the page can be tried before launch.
  */
-export const Downloads = ({ setPage, onEarlyAccess }: PageProps) => {
+export const Downloads = ({ setPage, onEarlyAccess, onDownloaded }: PageProps) => {
   const currentOS = useMemo(() => detectOS(), []);
   const phase = usePhase();
   const { downloads } = useLaunchClock(60_000);
@@ -143,6 +143,12 @@ export const Downloads = ({ setPage, onEarlyAccess }: PageProps) => {
                 <a
                   href={build.href}
                   {...(build.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  onClick={(e) => {
+                    // A plain click on an installer starts the download, then the donate page follows.
+                    if (build.external || build.id === "Source" || !onDownloaded) return;
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                    onDownloaded(build.id === "Windows" ? "windows" : "linux");
+                  }}
                   className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-5 sm:p-6 hover:bg-surface-2/40 transition-colors"
                 >
                   <div className="flex items-center gap-4 min-w-0">
