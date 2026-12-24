@@ -88,7 +88,7 @@ Aestra is positioned as a native DAW for producers who value:
 - **Visual signal routing** — see the audio path on a real-time graph
 - **Audition mode** — hear your mix on phone, earbuds and car profiles
 - **Versions** — your project's history as named versions you can branch and go back to
-- **VST3 + CLAP hosting** — since v0.8.2, third-party plugins run in a separate process with their own windows, parameters and automation, on Linux and Windows (plugin windows on Windows have been tested on one real machine so far, a friend's, and worked)
+- **VST3 + CLAP hosting** — since v0.8.2, third-party plugins run in a separate process with their own windows and parameters, on Linux and Windows (plugin windows on Windows have been tested on one real machine so far, a friend's, and worked)
 - **Eleven built-in effects** — EQ, compressor, reverb, delay, limiter, filter, saturation and more, free with the DAW
 - **Offline export** — WAV (16, 24 and 32-bit), FLAC and MP3, with no cloud round-trip
 - **Windows and Linux** — macOS is not supported yet; the aim is the first quarter of 2027, depending on demand
