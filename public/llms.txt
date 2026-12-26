@@ -21,18 +21,18 @@ Aestra is not a clone of FL Studio, Ableton, Logic, or any other DAW. It is a ne
 - **Platforms:** Linux (built and tested most) and Windows (the app builds and runs; alpha builds there are newer). macOS is not supported yet; the aim is the first quarter of 2027, depending on demand
 - **Availability:** Public beta. Source-available; free downloads for Windows and Linux at https://www.aestra.studio/download
 - **License:** ASSAL v1.2 (Aestra Studios Source-Available License) — source available, not OSI open source
-- **Pricing:** Core free (the whole DAW and every Aestra plugin); Supporter $5/month, $50/year or KES 300/month by M-Pesa; the first 500 Supporters are Founding Supporters
+- **Pricing:** Core free (the whole DAW and every Aestra plugin); Supporter $5/month, $50/year or KES 300/month by M-Pesa; the first 500 people to back Aestra, by a one-time donation or as Supporters, are Founding Supporters
 - **Account required:** No — the core DAW runs without an account
 
 ## Primary Pages
 
 - [Homepage](https://www.aestra.studio/) — The public beta's downloads for Windows and Linux.
 - [Features](https://www.aestra.studio/features) — Deep feature tour: native performance, instant startup, pattern workflow, visual routing, audition mode, version control.
-- [Pricing](https://www.aestra.studio/pricing) — Core (free: the whole DAW and every Aestra plugin), Supporter ($5/month, $50/year or KES 300/month by M-Pesa), and Founding Supporters (the first 500 Supporters).
+- [Pricing](https://www.aestra.studio/pricing) — Core (free: the whole DAW and every Aestra plugin), Supporter ($5/month, $50/year or KES 300/month by M-Pesa), and Founding Supporters (the first 500 people to back Aestra, by donation or as Supporters).
 - [Plugins](https://www.aestra.studio/plugins) — The eleven built-in effects, free with the DAW.
 - [Roadmap](https://www.aestra.studio/roadmap) — What has shipped, what is being built, and what comes after the beta.
 - [Download](https://www.aestra.studio/download) — The public beta's installers for Windows and Linux, free. A page to donate, if you want to, follows the download.
-- [Donate](https://www.aestra.studio/donate) — Donate any amount through Paystack to help keep Aestra going. Optional; nothing is locked.
+- [Donate](https://www.aestra.studio/donate) — Donate any amount through Paystack to help keep Aestra going. Optional; nothing is locked. A donation counts toward the first 500 Founding Supporters.
 - [Documentation](https://www.aestra.studio/docs) — A guided tour of the Timeline, guides to making music, reference, and the build and technical docs.
 - [Changelog](https://www.aestra.studio/changelog) — Release history and development progress.
 - [About](https://www.aestra.studio/about) — About Aestra Studios, founder, brand, and key terminology.
@@ -121,14 +121,14 @@ Aestra is positioned as a native DAW for producers who value:
 - **Versions** — a project's history as a branch timeline: name, branch, bounce and go back.
 - **Signal Flow Graph** — visual representation of routing.
 - **Command Palette** — keyboard-driven action launcher (Ctrl/Cmd + K).
-- **Founding Supporter badge** — a numbered digital badge for the first 500 Supporters.
+- **Founding Supporter badge** — a numbered digital badge for the first 500 people to back Aestra, by a one-time donation or as Supporters.
 - **ASSAL** — Aestra Studios Source-Available License v1.2.
 
 ## Pricing Tiers
 
 - **Core ($0)** — the whole DAW, with no export or time limits. You do not need to pay to make music.
 - **Supporter ($5/month, $50/year, or KES 300/month by M-Pesa)** — pays for services that cost money every month while you use them: online backups, AI features and hosted collaboration (not built yet). Includes a quota of AI use and storage; extra is bought on the side (AI per token, storage by use). Supporters get priority when voting on features, but it doesn't skip the line.
-- **Founding Supporters** — the first 500 Supporters get a numbered badge, their name on the release page or in a hall of fame if they want it, first go at testing new features, and their first year at the annual price.
+- **Founding Supporters** — the first 500 people to back Aestra, by a one-time donation or as Supporters, get a numbered badge, their name on the release page or in a hall of fame if they want it, and first go at testing new features. Supporters also get their first year at the annual price.
 
 ## Technical Details
 

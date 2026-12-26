@@ -375,7 +375,7 @@ const Cost = memo(({ setPage }: PageProps) => (
       {[
         ["Core", "$0", "The whole DAW, and every future update."],
         ["Supporter", "$5/mo", "Online backups, AI features and hosted collaboration as they arrive, plus priority when voting on features. KES 300 by M-Pesa."],
-        ["Founding", "500", "The first 500 Supporters get a numbered badge, a place in the hall of fame if they want it, and first go at testing new features."],
+        ["Founding", "500", "The first 500 people to back Aestra, by donating once or as Supporters, get a numbered badge, a place in the hall of fame if they want it, and first go at testing new features."],
       ].map(([tier, price, desc], i) => (
         <div key={tier} className={`py-5 sm:pr-5 grid gap-2 content-start border-b sm:border-b-0 border-border ${i > 0 ? "sm:pl-5 sm:border-l" : ""}`}>
           <span className="readout">{tier}</span>
@@ -546,8 +546,8 @@ const FounderCountdown = () => {
     <Section n="7" id="founder-section" title="Founding Supporters.">
       <div>
         <p className="m-0 text-muted text-base sm:text-[17px] leading-relaxed max-w-xl">
-          The first 500 Supporters get a numbered Founding Supporter badge and their first
-          year at the annual price. This list only emails you when Supporter opens. It doesn't
+          The first 500 people to back Aestra, by donating once or as Supporters, get a numbered
+          Founding Supporter badge. Supporters also get their first year at the annual price. This list only emails you when Supporter opens. It doesn't
           hold a number for you.
         </p>
         {!submitted ? (
