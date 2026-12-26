@@ -101,7 +101,7 @@ const FOUNDING_POINTS = [
   "A numbered Founding Supporter badge, yours permanently",
   "Your name on the release page or in the hall of fame, if you want it",
   "First go at testing new features, while they're still early",
-  "Your first year at the annual price",
+  "Your first year at the annual price, when you become a Supporter",
 ];
 
 const Mark = ({ on }: { on: boolean }) =>
@@ -213,7 +213,7 @@ export const Pricing = ({ setPage, onEarlyAccess }: PageProps) => {
         <div className="grid lg:grid-cols-12 gap-5 lg:gap-6 lg:items-start">
           <h2 id="pressing" className="display-2 lg:col-span-5 text-[clamp(1.8rem,1.2rem+1.8vw,2.6rem)] m-0">Founding Supporters.</h2>
           <p className="lg:col-span-6 lg:col-start-7 m-0 text-muted text-[15px] leading-relaxed">
-            You get a numbered badge. If you want, your name goes on the release page or a hall of fame, so it's on record that you were there when Aestra was starting out and trying to get on its feet. You'll also get to test new features first, while they're still early, before they go out to everyone.
+            You get a numbered badge. If you want, your name goes on the release page or a hall of fame, so it's on record that you were there when Aestra was starting out and trying to get on its feet. You'll also get to test new features first, while they're still early, before they go out to everyone. The first 500 people to back Aestra get it, whether they donate once or become Supporters.
           </p>
         </div>
         <div className="mt-10 grid lg:grid-cols-12 gap-x-6 gap-y-10">
@@ -248,7 +248,7 @@ export const Pricing = ({ setPage, onEarlyAccess }: PageProps) => {
             Join the waitlist
           </Button>
           <p className="m-0 text-muted text-[13.5px] leading-relaxed max-w-xs">
-            Badges go out when Supporter opens. The waitlist only emails you when it does. It doesn't hold a number for you.
+            Donations are open now and count toward the 500. Badges go out when Supporter opens. The waitlist only emails you when it does. It doesn't hold a number for you.
           </p>
         </div>
       </section>

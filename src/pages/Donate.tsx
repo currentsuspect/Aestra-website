@@ -14,7 +14,7 @@ const params = () => (typeof window === "undefined" ? new URLSearchParams() : ne
 const QUESTIONS: [string, string][] = [
   [
     "Do I have to donate?",
-    "No. Aestra is free with no limits, and a donation doesn't unlock anything. The download is yours either way.",
+    "No. Aestra is free with no limits, and a donation doesn't unlock any feature. The download is yours either way.",
   ],
   [
     "How does paying work?",
@@ -22,7 +22,7 @@ const QUESTIONS: [string, string][] = [
   ],
   [
     "Is this the Supporter plan?",
-    "No. Supporter isn't open yet. This is a one-off donation toward building Aestra.",
+    "No. Supporter isn't open yet. This is a one-off donation toward building Aestra. It still counts: the first 500 people to back Aestra, by donating or as Supporters, get a numbered Founding Supporter badge.",
   ],
 ];
 
