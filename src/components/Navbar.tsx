@@ -5,7 +5,6 @@ import { cn } from "../lib";
 import { ThemePicker } from "./ThemePicker";
 import { Mark } from "./Mark";
 import type { NavbarProps } from "../types";
-import { usePhase } from "../launch/clock";
 
 const MENU_ID = "mobile-menu";
 
@@ -55,10 +54,7 @@ const SegNav = ({ links, activePage, setPage }: { links: { name: string; id: str
   );
 };
 
-export const Navbar = memo(({ activePage, setPage, onEarlyAccess, earlyAccessLabel: labelProp, hideEarlyAccess }: NavbarProps) => {
-  // Pages that pass no label still follow the launch: once early access closed, the button leads to the note, then the download.
-  const phase = usePhase();
-  const earlyAccessLabel = labelProp ?? (phase === "out" ? "Download" : phase === "countdown" ? "Notify me" : undefined);
+export const Navbar = memo(({ activePage, setPage, hideDownload }: NavbarProps) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -158,13 +154,13 @@ export const Navbar = memo(({ activePage, setPage, onEarlyAccess, earlyAccessLab
   return (
     <header
       className={cn(
-        "fixed left-0 right-0 z-50 transition-[background-color,box-shadow] duration-200",
+        "fixed left-0 right-0 z-50 px-4 sm:px-6 transition-[background-color,box-shadow] duration-200",
         isScrolled || mobileOpen
           ? "bg-bg shadow-[inset_0_-1px_0_var(--color-border)]"
           : "bg-bg/0"
       )}
     >
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 h-14 sm:h-16 grid grid-cols-[1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center gap-4">
+      <div className="max-w-[1320px] mx-auto h-14 sm:h-16 grid grid-cols-[1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center gap-4">
         <a
           href="/"
           onClick={(e) => spaNavigate(e, () => setPage("home"))}
@@ -200,24 +196,24 @@ export const Navbar = memo(({ activePage, setPage, onEarlyAccess, earlyAccessLab
           </a>
           <ThemePicker showName={false} />
           <span
-            aria-hidden={hideEarlyAccess || undefined}
+            aria-hidden={hideDownload || undefined}
             className={cn(
               "hidden md:inline-grid transition-[grid-template-columns,opacity,visibility] duration-200 ease-out",
-              hideEarlyAccess ? "grid-cols-[0fr] opacity-0 invisible -ml-1.5 overflow-hidden" : "grid-cols-[1fr] opacity-100 visible overflow-visible"
+              hideDownload ? "grid-cols-[0fr] opacity-0 invisible -ml-1.5 overflow-hidden" : "grid-cols-[1fr] opacity-100 visible overflow-visible"
             )}
           >
-            <span className={cn("min-w-0", hideEarlyAccess ? "overflow-hidden" : "overflow-visible")}>
-              <button
-                type="button"
-                tabIndex={hideEarlyAccess ? -1 : undefined}
-                onClick={() => onEarlyAccess?.()}
+            <span className={cn("min-w-0", hideDownload ? "overflow-hidden" : "overflow-visible")}>
+              <a
+                href="/download"
+                tabIndex={hideDownload ? -1 : undefined}
+                onClick={(e) => spaNavigate(e, () => setPage("download"))}
                 className={cn(
                   "btn btn-accent h-8 px-3.5 text-[12.5px] inline-flex whitespace-nowrap transition-transform duration-200 ease-out",
-                  hideEarlyAccess ? "scale-75" : "scale-100"
+                  hideDownload ? "scale-75" : "scale-100"
                 )}
               >
-                {earlyAccessLabel ?? "Early access"}
-              </button>
+                Download
+              </a>
             </span>
           </span>
           <button
@@ -246,7 +242,7 @@ export const Navbar = memo(({ activePage, setPage, onEarlyAccess, earlyAccessLab
         aria-label="Mobile navigation"
         aria-hidden={!mobileOpen}
       >
-        <div className="px-5 py-3 space-y-1">
+        <div className="py-3 space-y-1">
           {navLinks.map((link) => (
             <a
               key={link.id}
@@ -274,9 +270,9 @@ export const Navbar = memo(({ activePage, setPage, onEarlyAccess, earlyAccessLab
             <GitHubIcon className="w-4 h-4" aria-hidden="true" /> GitHub
           </a>
           <div className="flex pt-3 pb-2">
-            <button type="button" tabIndex={mobileOpen ? undefined : -1} onClick={() => { onEarlyAccess?.(); closeMobile(false); }} className="btn btn-accent w-full h-11 text-[15px]">
-              {earlyAccessLabel ?? "Request early access"}
-            </button>
+            <a href="/download" tabIndex={mobileOpen ? undefined : -1} onClick={(e) => spaNavigate(e, () => { setPage("download"); closeMobile(false); })} className="btn btn-accent w-full h-11 text-[15px]">
+              Download
+            </a>
           </div>
         </div>
       </div>

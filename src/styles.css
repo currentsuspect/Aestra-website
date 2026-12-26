@@ -63,7 +63,11 @@
 /* Wrapping is part of the design: headings break evenly, paragraphs avoid a lone last word. */
 h1, h2, h3, h4 { text-wrap: balance; }
 p, li, figcaption, dd { text-wrap: pretty; }
-p { text-align: justify; hyphens: auto; }
+/* Justified only where a line is long enough to carry it: on a phone, in the small capitals and in
+   large quotes it opened gaps between the words. */
+@media (min-width: 640px) {
+  p:where(:not(.readout, .lead-quote)) { text-align: justify; hyphens: auto; }
+}
 p.text-center, :where(.text-center) p { text-align: center; }
 p.text-left { text-align: left; hyphens: manual; }
 
@@ -113,12 +117,6 @@ body {
 .fade-in-delay-4 { transition-delay: 0.16s; }
 .fade-in-delay-5 { transition-delay: 0.20s; }
 .fade-in-delay-6 { transition-delay: 0.24s; }
-
-.page-enter { animation: pageIn 0.24s ease forwards; }
-@keyframes pageIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
 
 @keyframes toastIn {
   from { opacity: 0; transform: translateY(-8px) scale(0.98); }
@@ -335,7 +333,18 @@ body {
 .cells {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  grid-template-columns: repeat(6, 1fr);
+}
+/* Five facts, no empty cell at any width: 2 + 2 + 1 on a phone, 3 + 2 on a tablet, one row on a desktop. */
+.cell { grid-column: span 3; }
+.cell:last-child { grid-column: span 6; }
+@media (min-width: 640px) {
+  .cell:nth-child(-n + 3) { grid-column: span 2; }
+  .cell:last-child { grid-column: span 3; }
+}
+@media (min-width: 1024px) {
+  .cells { grid-template-columns: repeat(5, 1fr); }
+  .cells > .cell { grid-column: auto; }
 }
 .cells::before,
 .cells::after {
@@ -876,22 +885,3 @@ body {
 .sec-body > ol > li:last-child,
 .sec-body > dl > div:last-child,
 .sec-body > div > details:last-child { border-bottom: 0; }
-
-/* ── Launch countdown (src/launch) ─────────────────────────────── */
-.launch-figure { display: block; pointer-events: none; }
-.launch-cycle { opacity: 0; }
-.launch-cycle-lead { opacity: 0.28; }
-.launch-reveal { transition: opacity 600ms cubic-bezier(0.33, 1, 0.68, 1), transform 600ms cubic-bezier(0.33, 1, 0.68, 1); }
-.launch-star { transition: transform 900ms cubic-bezier(0.34, 1.36, 0.64, 1), opacity 500ms ease-out; }
-.launch-sweep { transition: left 900ms cubic-bezier(0.65, 0, 0.35, 1); }
-.launch-lit { transition: opacity 450ms cubic-bezier(0.33, 1, 0.68, 1); }
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes launch-seed { from { opacity: 0; } to { opacity: 1; } }
-  /* 48 s loop per geometry: full for 8 s, 4 s fade out while the next fades in over the same 4 s, dark for 32 s. */
-  @keyframes launch-cycle { 0%, 16.6667% { opacity: 1; } 25%, 91.6667% { opacity: 0; } 100% { opacity: 1; } }
-  .launch-cycle { animation: launch-cycle 48s ease-in-out infinite both; will-change: opacity; }
-  .launch-dot { animation: launch-seed 0.32s cubic-bezier(0.33, 1, 0.68, 1) both; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .launch-reveal, .launch-star, .launch-sweep, .launch-lit { transition: none; }
-}

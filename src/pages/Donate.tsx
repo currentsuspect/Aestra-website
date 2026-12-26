@@ -1,9 +1,9 @@
 import { ArrowRight, Heart } from "lucide-react";
 
-import { useLaunchClock } from "../launch/clock";
+import { useDownloads } from "../downloads";
 import type { PageProps } from "../types";
 
-/* /donate: the one thing that opens with the beta besides the download. The home page sends people here right after
+/* /donate: the one thing that opens with the beta besides the download. The download page sends people here right after
    they press a download button (?from=windows or ?from=linux), and the Paystack Payment Page can send them back here
    after paying (Paystack adds ?reference=...). The donate link itself comes from /api/launch (shared/donate.ts), so
    until PAYSTACK_DONATE_URL is set in Vercel the page says donations aren't open yet. A return from Paystack is only
@@ -27,12 +27,11 @@ const QUESTIONS: [string, string][] = [
 ];
 
 export const Donate = ({ setPage }: PageProps) => {
-  const clock = useLaunchClock(60_000);
+  const { downloads, donate } = useDownloads();
   const q = params();
   const from = q.get("from") === "windows" ? "windows" : q.get("from") === "linux" ? "linux" : null;
   const returned = q.has("reference") || q.has("trxref");
-  const donate = clock.donate;
-  const again = from && clock.downloads ? clock.downloads[from] : null;
+  const again = from ? downloads[from] : null;
 
   const heading = returned ? "Thank you." : from ? "Your download is starting." : "Keep Aestra free.";
 

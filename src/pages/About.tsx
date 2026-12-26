@@ -73,7 +73,7 @@ const CHAPTERS: {
     body: (
       <>
         The first commit dropped on 8 October 2025. More than 1,900 commits later,
-        Aestra is in alpha, built and tested on Linux, and the whole DAW is free.
+        Aestra is in beta, built and tested on Linux, and the whole DAW is free.
         Nobody should have to download something shady to make music.
       </>
     ),

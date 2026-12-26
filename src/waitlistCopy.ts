@@ -1,4 +1,4 @@
-// What the sign-up forms say when something goes wrong. One place, so the early-access
+// What the sign-up forms say when something goes wrong. One place, so the sign-up
 // dialog and the Founding Supporter form never drift apart. Each message says what
 // happened, whether anything was saved, and what to do next.
 export const FORM_ERRORS = {

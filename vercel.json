@@ -202,11 +202,5 @@
         }
       ]
     }
-  ],
-  "crons": [
-    {
-      "path": "/api/rebuild",
-      "schedule": "5 21 * * *"
-    }
   ]
 }

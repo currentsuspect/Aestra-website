@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { Navbar } from "../components/Navbar";
-import { usePhase } from "../launch/clock";
 import { Footer } from "../components/Footer";
 import { FadeIn } from "../components/ui";
 import { SessionProvider } from "../features/session";
@@ -14,6 +13,7 @@ import { AuditionDemo } from "../features/demos/AuditionDemo";
 import { HistoryDemo } from "../features/demos/HistoryDemo";
 import { EngineDemo } from "../features/demos/EngineDemo";
 import { ReopenDemo } from "../features/demos/ReopenDemo";
+import { BUILD_DOCS } from "../lib";
 import type { PageProps } from "../types";
 
 /* ─────────────────────────────────────────────────────────────────
@@ -179,30 +179,32 @@ const TrackSection = ({ t, first }: { t: Track; first: boolean }) => (
 );
 
 /* The closing row under the pulled-back turntable: what to do next, and a way to play it again. */
-const OutroControls = ({ setPage, onEarlyAccess }: Pick<PageProps, "setPage" | "onEarlyAccess">) => {
+const OutroControls = ({ setPage }: Pick<PageProps, "setPage">) => {
   const { toggle, playing } = useSession();
-  const phase = usePhase();
   return (
     <>
-      <button type="button" className="dbtn pri" style={{ minHeight: 44, padding: "0 20px", fontSize: 14 }} onClick={() => onEarlyAccess?.()}>{phase === "out" ? "Download Aestra" : phase === "countdown" ? "Get a note when it opens" : "Request early access"}</button>
       <a
         href="/download"
         onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; e.preventDefault(); setPage("download"); }}
+        className="dbtn pri" style={{ minHeight: 44, padding: "0 20px", fontSize: 14, textDecoration: "none" }}
+      >Download Aestra</a>
+      <a
+        href={BUILD_DOCS} target="_blank" rel="noopener noreferrer"
         className="dbtn" style={{ minHeight: 44, padding: "0 20px", fontSize: 14, textDecoration: "none" }}
       >Build it from source</a>
       <button type="button" className="dbtn" style={{ minHeight: 44, padding: "0 16px", fontSize: 14 }} aria-pressed={playing} onClick={() => { void toggle(); }}>
         {playing ? "Lift the needle" : "Play it again"}
       </button>
-      <p className="m-0 text-[13px] text-muted max-w-[28ch]">Free, in alpha, on Windows and Linux.</p>
+      <p className="m-0 text-[13px] text-muted max-w-[28ch]">Free, in beta, on Windows and Linux.</p>
     </>
   );
 };
 
-export const Features = ({ setPage, topOffset = 0, onEarlyAccess }: PageProps) => {
+export const Features = ({ setPage, topOffset = 0 }: PageProps) => {
   const active = useActiveTrack();
   return (
     <>
-      <Navbar activePage="features" setPage={setPage} topOffset={topOffset} onEarlyAccess={onEarlyAccess} />
+      <Navbar activePage="features" setPage={setPage} topOffset={topOffset} />
       <SessionProvider>
         <Turntable>
           <p className="readout m-0 mb-2">Features · 3 sides, 6 tracks</p>
@@ -222,7 +224,7 @@ export const Features = ({ setPage, topOffset = 0, onEarlyAccess }: PageProps) =
           <NowPlaying />
         </div>
 
-        <Turntable mode="out" controls={<OutroControls setPage={setPage} onEarlyAccess={onEarlyAccess} />}>
+        <Turntable mode="out" controls={<OutroControls setPage={setPage} />}>
           <p className="readout m-0 mb-2">End of side C</p>
           <h2 className="display tt-h1">Lift the needle.</h2>
         </Turntable>
@@ -264,7 +266,7 @@ const COMPARISON_ROWS: { label: string; aestra: Cell; ableton: Cell; logic: Cell
 
 const ComparisonTable = () => {
   const columns: { key: keyof typeof COMPARISON_ROWS[0]; label: string; sub: string; highlight: boolean }[] = [
-    { key: "aestra",  label: "Aestra",    sub: "Alpha",  highlight: true  },
+    { key: "aestra",  label: "Aestra",    sub: "Beta",  highlight: true  },
     { key: "ableton", label: "Live",      sub: "Win · Mac", highlight: false },
     { key: "logic",   label: "Logic Pro", sub: "macOS",  highlight: false },
     { key: "fl",      label: "FL Studio", sub: "Win · Mac", highlight: false },
@@ -277,7 +279,7 @@ const ComparisonTable = () => {
           Different bets. Same job.
         </h2>
         <p className="text-muted text-base sm:text-lg leading-relaxed max-w-2xl mb-10">
-          Ableton, Logic and FL Studio have a twenty-year head start, and Aestra is an alpha made by one person.
+          Ableton, Logic and FL Studio have a twenty-year head start, and Aestra is a beta made by one person.
           So it bets differently: free, loops first, light on your machine.
           Here's how that looks today.
         </p>
@@ -343,7 +345,7 @@ const ComparisonTable = () => {
 
         <p className="text-dim text-[12px] mt-4 leading-relaxed">
           Based on each product's own documentation, checked Oct 2026. "Limited" means partly there:
-          Aestra's plugin hosting is still alpha. If a row looks wrong, tell me: I'd rather fix the table than win it.
+          Aestra's plugin hosting is still beta. If a row looks wrong, tell me: I'd rather fix the table than win it.
         </p>
       </div>
     </section>

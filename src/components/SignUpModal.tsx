@@ -4,9 +4,9 @@ import { useToast } from "./Toast";
 import { FORM_ERRORS } from "../waitlistCopy";
 import { EMAIL_RE } from "../../shared/waitlist";
 
-export type EarlyAccessPurpose = "early-access" | "supporter-notify" | "founder-waitlist";
+export type SignUpPurpose = "supporter-notify" | "founder-waitlist";
 
-const COPY: Record<EarlyAccessPurpose, {
+const COPY: Record<SignUpPurpose, {
   title: string;
   desc: string;
   aria: string;
@@ -17,17 +17,6 @@ const COPY: Record<EarlyAccessPurpose, {
   successToastDesc: string;
   source: string;
 }> = {
-  "early-access": {
-    title: "Request early access",
-    desc: "Aestra is in a limited alpha for Windows and Linux. Leave your email and I'll send you a build in the next batch. No newsletter.",
-    aria: "Request early access",
-    cta: "Send",
-    successTitle: "You're on the list.",
-    successDesc: "I'll email you a build in the next batch.",
-    successToast: "You're on the list.",
-    successToastDesc: "I'll email you a build in the next batch.",
-    source: "early-access",
-  },
   "supporter-notify": {
     title: "Supporter updates",
     desc: "Supporter isn't on sale yet. Leave your email and I'll tell you the day it opens.",
@@ -53,14 +42,14 @@ const COPY: Record<EarlyAccessPurpose, {
   },
 };
 
-export const EarlyAccessModal = ({
+export const SignUpModal = ({
   open,
   onClose,
-  purpose = "early-access",
+  purpose,
 }: {
   open: boolean;
   onClose: () => void;
-  purpose?: EarlyAccessPurpose;
+  purpose: SignUpPurpose;
 }) => {
   const toast = useToast();
   const [name, setName] = useState("");

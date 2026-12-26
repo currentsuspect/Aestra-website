@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, memo } from "react";
 import { Check, ArrowRight } from "lucide-react";
-import { Button, FadeIn } from "../components/ui";
+import { FadeIn } from "../components/ui";
 import { useToast } from "../components/Toast";
 import { FORM_ERRORS } from "../waitlistCopy";
 import { EMAIL_RE } from "../../shared/waitlist";
@@ -10,7 +10,7 @@ import { previewKey, prefetchPreview } from "../components/previews";
 
 import type { PageProps } from "../types";
 import { useStructuredData } from "../seo";
-import { prefersReducedMotion } from "../lib";
+import { BUILD_DOCS, prefersReducedMotion } from "../lib";
 import { useTheme } from "../hooks/useTheme";
 
 /* ─────────────────────────────────────────────────────────────────
@@ -47,6 +47,26 @@ const PageLink = ({
   </a>
 );
 
+/* The one accent action on the page: a real link to the download page, which has the
+   installers and what to do with them. */
+const DownloadButton = ({ setPage, children }: { setPage: (p: string) => void; children: React.ReactNode }) => (
+  <a
+    href="/download"
+    onClick={(e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      setPage("download");
+    }}
+    className="btn btn-accent h-12 px-6 text-[15px]"
+  >
+    {children}
+  </a>
+);
+
+const BuildLink = ({ children }: { children: React.ReactNode }) => (
+  <a href={BUILD_DOCS} target="_blank" rel="noopener noreferrer" className="quiet-link">{children}</a>
+);
+
 const Wrap = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
   <div className={`max-w-[1320px] mx-auto ${className}`}>{children}</div>
 );
@@ -73,18 +93,17 @@ const Section = ({
 /* ── 1 · Hero + Fig. 1 ────────────────────────────────────────── */
 
 
-/* One fact per cell. Each is checkable: the version from the changelog, the beta date
-   from FD-56, the size from Aestra's tools/update/size_budget.txt (measured at
-   0.8.3-preview.24: Windows 6.3 MB, Linux 5.5 MB, packed). */
+/* One fact per cell. Each is checkable: the version from the changelog, the size from the
+   published installers (0.9.0-beta.1: Windows 7.4 MB, Linux 6.9 MB). */
 const FACTS: { cap: string; value: string; small?: string }[] = [
-  { cap: "Status", value: "Alpha", small: LATEST.version.replace("-alpha", "") },
-  { cap: "Public beta", value: "25 Dec 2026" },
+  { cap: "Status", value: "Beta", small: LATEST.version.replace(/-.*$/, "") },
+  { cap: "Public beta since", value: "25 Dec 2026" },
   { cap: "Runs on", value: "Windows · Linux" },
-  { cap: "Download", value: "About 6 MB" },
+  { cap: "Download", value: "About 7 MB" },
   { cap: "Price", value: "Free", small: "the whole DAW" },
 ];
 
-const Hero = ({ setPage, onEarlyAccess, onHeroCtaVisibility }: PageProps) => {
+const Hero = ({ setPage, onHeroCtaVisibility }: PageProps) => {
   const { resolved } = useTheme();
   const mode = resolved.endsWith("-light") ? "light" : resolved.endsWith("-hc") ? "hc" : "dark";
   const family = resolved.replace(/-(dark|light|hc)$/, "");
@@ -129,15 +148,13 @@ const Hero = ({ setPage, onEarlyAccess, onHeroCtaVisibility }: PageProps) => {
               <span className="block sm:ml-[3.5rem]">not excuses.</span>
             </h1>
             <div className="mt-9" ref={ctaRef}>
-              <Button size="lg" onClick={() => onEarlyAccess?.()}>Request early access <ArrowRight className="w-4 h-4" aria-hidden="true" /></Button>
+              <DownloadButton setPage={setPage}>Download Aestra <ArrowRight className="w-4 h-4" aria-hidden="true" /></DownloadButton>
             </div>
             <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
               <PageLink to="changelog" setPage={setPage} className="text-[14px]">
                 What changed in {LATEST.version}
               </PageLink>
-              <PageLink to="download" setPage={setPage} className="text-[14px]">
-                Or build it from source
-              </PageLink>
+              <span className="text-[14px]"><BuildLink>Or build it from source</BuildLink></span>
             </div>
             <p className="mt-10 text-[16px] leading-relaxed text-muted max-w-[34rem]">
               Aestra is a DAW built for the laptop you already have. I run it on 4GB of RAM, it's free,
@@ -279,11 +296,11 @@ const Details = memo(({ setPage }: PageProps) => {
 type State = "ready" | "partial" | "absent";
 const STATUS: { area: string; state: State; note: React.ReactNode }[] = [
   { area: "Linux", state: "ready", note: "Built and tested here. Use this one." },
-  { area: "Windows", state: "partial", note: "The app builds and runs. Alpha builds are newer here and have been on fewer machines." },
+  { area: "Windows", state: "partial", note: "The app builds and runs. Beta builds are newer here and have been on fewer machines." },
   { area: "macOS", state: "absent", note: "Not supported yet. I'm aiming for the first quarter of 2027, but we'll see how it goes: the ecosystem is bigger than I thought. If a lot of people need it, I'll put more focus there. For now, I'm focused on making what's already here work as well as it can." },
   { area: "VST3 · CLAP", state: "partial", note: "Since v0.8.2, your plugins run in a separate safe process with their own windows, on Linux and Windows. On Windows, plugin windows have been tested on one real machine so far, a friend's, and they worked." },
   { area: "Built-in effects", state: "ready", note: "Eleven effects, including reverb, EQ, compressor and delay. Free." },
-  { area: "Installers", state: "partial", note: "No public download yet. Alpha builds for Windows and Linux go out by email on request." },
+  { area: "Installers", state: "ready", note: "The public beta is a free download for Windows and Linux." },
   { area: "Collaboration", state: "absent", note: "Doesn't exist yet. No server, no accounts." },
 ];
 const STATE_TAG: Record<State, { label: string; cls: string }> = {
@@ -299,13 +316,13 @@ const Status = memo(({ setPage }: PageProps) => (
     aside={
       <div>
         <p className="text-[15px] text-fg leading-relaxed mb-5">
-          The beta on 25 December is the essential DAW: what any DAW should do, done with care. The connected
+          The beta is the essential DAW: what any DAW should do, done with care. The connected
           Aestra, where every part understands the others, is what comes after.
         </p>
         <p className="readout mb-2">Latest · {LATEST.version} · {LATEST.date}</p>
         <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[14px]">
           <PageLink to="roadmap" setPage={setPage}>Roadmap</PageLink>
-          <PageLink to="download" setPage={setPage}>Build from source</PageLink>
+          <BuildLink>Build from source</BuildLink>
         </div>
       </div>
     }
@@ -336,7 +353,7 @@ const PRINCIPLES = [
 const Principles = memo(() => (
   <Section n="4" title="Philosophy">
     <blockquote className="m-0">
-      <p className="text-fg text-[clamp(1.35rem,1rem+1.4vw,2.25rem)] leading-[1.22] text-balance max-w-[46rem]">
+      <p className="lead-quote text-fg text-[clamp(1.35rem,1rem+1.4vw,2.25rem)] leading-[1.22] text-balance max-w-[46rem]">
         There are plenty of free DAWs now, and that's a good thing.{" "}
         <span className="text-muted">I'm building this one to look after the people who use it, and the music they make.</span>
       </p>
@@ -426,11 +443,11 @@ const FAQ = memo(({ setPage }: PageProps) => {
     },
     {
       q: "What platforms does Aestra support?",
-      a: "Windows and Linux. Alpha builds for both go out by email in small batches: request one and I'll send it. You can also build Aestra from the source. Linux is where it's built and tested most; Windows builds are newer and have been on fewer machines. macOS isn't supported yet. I'm aiming for early 2027, but it depends on how many people need it.",
+      a: "Windows and Linux. The public beta is a free download for both. You can also build Aestra from the source. Linux is where it's built and tested most; Windows builds are newer and have been on fewer machines. macOS isn't supported yet. I'm aiming for early 2027, but it depends on how many people need it.",
     },
     {
       q: "Can I use my own VST3 and CLAP plugins?",
-      a: "Yes, since v0.8.2. VST3 and CLAP plugins load in a separate safe process on Linux and Windows, with their own windows, parameters and automation. It's still alpha: on Windows, plugin windows have been tested on one real machine so far, a friend's, and they worked. The built-in effects remain the safe choice.",
+      a: "Yes, since v0.8.2. VST3 and CLAP plugins load in a separate safe process on Linux and Windows, with their own windows, parameters and automation. It's still beta: on Windows, plugin windows have been tested on one real machine so far, a friend's, and they worked. The built-in effects remain the safe choice.",
     },
     {
       q: "Can I use Aestra commercially?",
@@ -460,7 +477,7 @@ const FAQ = memo(({ setPage }: PageProps) => {
     },
     {
       q: "When will Aestra be ready?",
-      a: "It's in alpha. You can make a track in it today, but expect rough edges. Request early access and I'll email you a build for Windows or Linux. The public beta is set for 25 December 2026, on Windows and Linux, once making a track from start to finish is solid.",
+      a: "It's in beta. You can make a track in it today, but expect rough edges. The public beta has been out since 25 December 2026, on Windows and Linux.",
     },
   ];
   // FAQ markup is read back from the rendered answers, so it always says
@@ -525,7 +542,7 @@ const FounderCountdown = () => {
       });
       if (res.ok) {
         setSubmitted(true);
-        toast.success("You're on the Founding Supporter list.", "We'll email you when Supporter opens.");
+        toast.success("You're on the Founding Supporter list.", "I'll email you when Supporter opens.");
       } else {
         setError(FORM_ERRORS.server.inline);
         toast.error(FORM_ERRORS.server.toastTitle, FORM_ERRORS.server.toastBody);
@@ -593,18 +610,18 @@ const FounderCountdown = () => {
 };
 
 /* ── Close ────────────────────────────────────────────────────────── */
-const ClosingCTA = memo(({ setPage, onEarlyAccess }: PageProps) => (
+const ClosingCTA = memo(({ setPage }: PageProps) => (
   <section className="px-4 sm:px-6 pt-28 sm:pt-36 pb-16">
     <Wrap className="pt-10">
       <FadeIn className="grid lg:grid-cols-12 gap-10 lg:gap-8 lg:items-center">
         <h2 className="display lg:col-span-7 text-[clamp(3rem,1.5rem+5vw,7rem)] max-w-[12ch]">Come break it before everyone else does.</h2>
         <div className="lg:col-span-4 lg:col-start-9">
           <p className="text-muted text-base sm:text-lg leading-relaxed">
-            Early access gets you an email when there are builds, and a direct line to tell me
-            what's wrong with them. I read all of it.
+            The beta is a free download for Windows and Linux. Tell me what's wrong with it.
+            I read all of it.
           </p>
           <div className="mt-8 flex flex-col items-start gap-4">
-            <Button size="lg" onClick={() => onEarlyAccess?.()}>Request early access</Button>
+            <DownloadButton setPage={setPage}>Download Aestra</DownloadButton>
             <PageLink to="recovery" setPage={setPage} className="text-[15px]">
               Found a bug already? Report it properly
             </PageLink>

@@ -325,7 +325,7 @@ const ReportBuilder = memo(() => {
 
         <div className="grid sm:grid-cols-2 gap-5 mb-6">
           <Field label="Aestra version">
-            <input className={inputCls} value={f.version} onChange={set("version")} placeholder="e.g. 0.8.3-alpha" />
+            <input className={inputCls} value={f.version} onChange={set("version")} placeholder="e.g. 0.9.0-beta.1" />
           </Field>
           <Field label="Operating system">
             <input className={inputCls} value={f.os} onChange={set("os")} placeholder="e.g. Arch Linux" />

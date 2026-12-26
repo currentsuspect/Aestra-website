@@ -1,8 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef, lazy, Suspense } from "react";
 import { Navbar } from "./components/Navbar";
-import { EarlyAccessModal } from "./components/EarlyAccessModal";
-import { LaunchPage } from "./launch/LaunchPage";
-import { usePhase } from "./launch/clock";
+import { SignUpModal } from "./components/SignUpModal";
 import { ToastProvider } from "./components/Toast";
 import { Footer } from "./components/Footer";
 import { LoadingFallback } from "./components/ui";
@@ -10,7 +8,7 @@ import { Hero, Details, Principles, Status, Cost, FAQ as HomeFAQ, FounderCountdo
 import { routeLoaders } from "./routes";
 import { resolvePage, prefersReducedMotion } from "./lib";
 import type { PageProps } from "./types";
-import type { EarlyAccessPurpose } from "./components/EarlyAccessModal";
+import type { SignUpPurpose } from "./components/SignUpModal";
 import {
   PAGE_TITLES,
   PAGE_DESCRIPTIONS,
@@ -216,32 +214,26 @@ export const App = () => {
     }, 400);
   }, []);
 
-  const [earlyAccessOpen, setEarlyAccessOpen] = useState(false);
-  const [earlyAccessPurpose, setEarlyAccessPurpose] = useState<EarlyAccessPurpose>("early-access");
-  // From 20 Dec early access is closed: the home page is the countdown, and every "early access" button leads to its
-  // launch-note form instead of the old dialog (shared/launch.ts).
-  const phase = usePhase();
-  const [heroCtaVisible, setHeroCtaVisible] = useState(false);
-  const handleEarlyAccess = useCallback((purpose?: EarlyAccessPurpose) => {
-    if (phase !== "site" && (purpose ?? "early-access") === "early-access") {
-      if (window.location.pathname !== "/") { window.history.pushState(null, "", "/"); setPage("home"); }
-      if (phase === "countdown") window.setTimeout(() => document.getElementById("launch-notify")?.scrollIntoView({ behavior: scrollOpts.behavior, block: "center" }), 60);
-      else window.scrollTo({ top: 0, behavior: scrollOpts.behavior }); // launched: the downloads are at the top of the home page
-      return;
-    }
-    setEarlyAccessPurpose(purpose ?? "early-access");
-    setEarlyAccessOpen(true);
-  }, [phase]);
+  const [signUpOpen, setSignUpOpen] = useState(false);
+  const [signUpPurpose, setSignUpPurpose] = useState<SignUpPurpose>("supporter-notify");
+  const [heroCtaVisible, setHeroCtaVisible] = useState(page === "home"); // the hero is on screen first; it corrects this once mounted
+  const handleSignUp = useCallback((purpose: SignUpPurpose) => {
+    setSignUpPurpose(purpose);
+    setSignUpOpen(true);
+  }, []);
 
-  // A shared link can open the request form directly: aestra.studio/?alpha (or #early-access).
+  // Links shared before the beta asked for early access (aestra.studio/?alpha, or #early-access). It is a download now.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    if (params.has("alpha") || window.location.hash === "#early-access") handleEarlyAccess();
-  }, [handleEarlyAccess]);
+    if (params.has("alpha") || window.location.hash === "#early-access") {
+      window.history.replaceState(null, "", "/download");
+      setPage("download");
+    }
+  }, []);
 
   const withShell = (content: React.ReactNode, navPage: string) => (
     <>
-      <Navbar activePage={navPage} setPage={handleSetPage} onEarlyAccess={handleEarlyAccess} hideEarlyAccess={heroCtaVisible} earlyAccessLabel={phase === "site" ? undefined : phase === "out" ? "Download" : "Notify me"} />
+      <Navbar activePage={navPage} setPage={handleSetPage} hideDownload={navPage === "download"} />
       {content}
       <Footer setPage={handleSetPage} />
     </>
@@ -250,42 +242,41 @@ export const App = () => {
   const renderPage = () => {
     switch (page) {
       case "home":
-        if (phase !== "site") return withShell(<LaunchPage phase={phase} onDownloaded={handleDownloaded} />, "home");
         return (
           <>
-            <Navbar activePage="home" setPage={handleSetPage} onEarlyAccess={handleEarlyAccess} hideEarlyAccess={heroCtaVisible} />
-            <Hero setPage={handleSetPage} onEarlyAccess={handleEarlyAccess} onHeroCtaVisibility={setHeroCtaVisible} />
+            <Navbar activePage="home" setPage={handleSetPage} hideDownload={heroCtaVisible} />
+            <Hero setPage={handleSetPage} onHeroCtaVisibility={setHeroCtaVisible} />
             <Details setPage={handleSetPage} />
             <Status setPage={handleSetPage} />
             <Principles />
             <Cost setPage={handleSetPage} />
             <HomeFAQ setPage={handleSetPage} />
             <FounderCountdown />
-            <ClosingCTA setPage={handleSetPage} onEarlyAccess={handleEarlyAccess} />
+            <ClosingCTA setPage={handleSetPage} />
             <Footer setPage={handleSetPage} />
           </>
         );
       case "features":
         return (
           <LazyPage>
-            <Features setPage={handleSetPage} onEarlyAccess={handleEarlyAccess} />
+            <Features setPage={handleSetPage} />
           </LazyPage>
         );
       case "pricing":
-        return withShell(<LazyPage><Pricing setPage={handleSetPage} onEarlyAccess={handleEarlyAccess} /></LazyPage>, "pricing");
+        return withShell(<LazyPage><Pricing setPage={handleSetPage} onSignUp={handleSignUp} /></LazyPage>, "pricing");
       case "changelog":
         return withShell(<LazyPage><Changelog setPage={handleSetPage} /></LazyPage>, "changelog");
       case "docs":
         return withShell(<LazyPage><Docs setPage={handleSetPage} /></LazyPage>, "docs");
       case "download":
-        return withShell(<LazyPage><Downloads setPage={handleSetPage} onEarlyAccess={handleEarlyAccess} onDownloaded={handleDownloaded} /></LazyPage>, "download");
+        return withShell(<LazyPage><Downloads setPage={handleSetPage} onDownloaded={handleDownloaded} /></LazyPage>, "download");
       case "login":
       case "account":
         return withShell(<LazyPage><Dashboard setPage={handleSetPage} /></LazyPage>, "home");
       case "privacy":
         return (
           <>
-            <Navbar activePage="" setPage={handleSetPage} onEarlyAccess={handleEarlyAccess} />
+            <Navbar activePage="" setPage={handleSetPage} />
             <LazyPage><Privacy setPage={handleSetPage} /></LazyPage>
             <Footer setPage={handleSetPage} />
           </>
@@ -293,7 +284,7 @@ export const App = () => {
       case "terms":
         return (
           <>
-            <Navbar activePage="" setPage={handleSetPage} onEarlyAccess={handleEarlyAccess} />
+            <Navbar activePage="" setPage={handleSetPage} />
             <LazyPage><Terms setPage={handleSetPage} /></LazyPage>
             <Footer setPage={handleSetPage} />
           </>
@@ -312,7 +303,7 @@ export const App = () => {
         return (
           <LazyPage>
             <div className="flex flex-col min-h-screen">
-              <Navbar activePage="" setPage={handleSetPage} onEarlyAccess={handleEarlyAccess} />
+              <Navbar activePage="" setPage={handleSetPage} />
               <div className="flex-1">
                 <NotFound setPage={handleSetPage} />
               </div>
@@ -326,8 +317,8 @@ export const App = () => {
   return (
     <ToastProvider>
       <div className="site-shell min-h-screen text-fg font-sans selection:bg-accent-soft">
-        <EarlyAccessModal open={earlyAccessOpen} onClose={() => setEarlyAccessOpen(false)} purpose={earlyAccessPurpose} />
-        <main className="page-enter outline-none" id="main-content" tabIndex={-1}>
+        <SignUpModal open={signUpOpen} onClose={() => setSignUpOpen(false)} purpose={signUpPurpose} />
+        <main className="outline-none" id="main-content" tabIndex={-1}>
           {renderPage()}
         </main>
       </div>

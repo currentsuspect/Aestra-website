@@ -107,3 +107,6 @@ export function useReducedMotion(): boolean {
   }, []);
   return reduced;
 }
+
+export const REPO = "https://github.com/currentsuspect/Aestra";
+export const BUILD_DOCS = `${REPO}/blob/main/docs/getting-started/building.md`;

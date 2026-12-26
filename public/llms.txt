@@ -18,7 +18,7 @@ Aestra is not a clone of FL Studio, Ableton, Logic, or any other DAW. It is a ne
 - **Public beta:** 25 December 2026, on Windows and Linux
 - **Engine:** Native C++17
 - **Plugin formats:** VST3, CLAP (built-in suite is VST3/CLAP native)
-- **Platforms:** Linux (built and tested most) and Windows (the app builds and runs; alpha builds there are newer). macOS is not supported yet; the aim is the first quarter of 2027, depending on demand
+- **Platforms:** Linux (built and tested most) and Windows (the app builds and runs; beta builds there are newer). macOS is not supported yet; the aim is the first quarter of 2027, depending on demand
 - **Availability:** Public beta. Source-available; free downloads for Windows and Linux at https://www.aestra.studio/download
 - **License:** ASSAL v1.2 (Aestra Studios Source-Available License) — source available, not OSI open source
 - **Pricing:** Core free (the whole DAW and every Aestra plugin); Supporter $5/month, $50/year or KES 300/month by M-Pesa; the first 500 people to back Aestra, by a one-time donation or as Supporters, are Founding Supporters
@@ -26,7 +26,7 @@ Aestra is not a clone of FL Studio, Ableton, Logic, or any other DAW. It is a ne
 
 ## Primary Pages
 
-- [Homepage](https://www.aestra.studio/) — The public beta's downloads for Windows and Linux.
+- [Homepage](https://www.aestra.studio/) — What Aestra is, what works today, what it costs, common questions, and the way to the download.
 - [Features](https://www.aestra.studio/features) — Deep feature tour: native performance, instant startup, pattern workflow, visual routing, audition mode, version control.
 - [Pricing](https://www.aestra.studio/pricing) — Core (free: the whole DAW and every Aestra plugin), Supporter ($5/month, $50/year or KES 300/month by M-Pesa), and Founding Supporters (the first 500 people to back Aestra, by donation or as Supporters).
 - [Plugins](https://www.aestra.studio/plugins) — The eleven built-in effects, free with the DAW.
@@ -133,7 +133,7 @@ Aestra is positioned as a native DAW for producers who value:
 ## Technical Details
 
 - Engine: C++17, no garbage collector, lock-free audio thread
-- Plugin hosting: VST3, CLAP — in a separate process, Linux and Windows, alpha
+- Plugin hosting: VST3, CLAP — in a separate process, Linux and Windows, beta
 - Audio backends: ALSA, PulseAudio, JACK, WASAPI, ASIO (CoreAudio is present in the tree but unreachable — macOS is unsupported)
 - Project format: `.aes` (JSON, human-readable)
 - Plugin suite format: VST3, CLAP
