@@ -10,7 +10,7 @@ export const SITE = {
   name: "Aestra",
   url: ORIGIN,
   description:
-    "Aestra is a free DAW for Windows and Linux: a 6 MB download that runs on old laptops with 4 GB of RAM, with a sampler, piano roll and 11 effects built in. The free beta is out now.",
+    "Aestra is a free DAW for Windows and Linux: a 7 MB download that runs on old laptops with 4 GB of RAM, with a sampler, piano roll and 11 effects built in. The free beta is out now.",
   twitter: "@aestrastudios",
   twitterUrl: "https://x.com/aestrastudios",
   github: "https://github.com/currentsuspect/Aestra",

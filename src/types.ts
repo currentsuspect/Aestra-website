@@ -118,7 +118,7 @@ export const PAGE_TITLES = asSEO({
 });
 
 export const PAGE_DESCRIPTIONS = asSEO({
-  home: "Make music, not excuses. A 6 MB download that runs on old laptops with 4 GB of RAM: sampler, piano roll and 11 effects built in. The free beta is out now.",
+  home: "Make music, not excuses. A 7 MB download that runs on old laptops with 4 GB of RAM: sampler, piano roll and 11 effects built in. The free beta is out now.",
   features: "Create, understand and finish in Aestra: loop-first workflow, an inspectable native engine, routing you can see, translation previews and mix history.",
   pricing: "Aestra pricing: the whole DAW and every Aestra plugin free; Supporter at $5/month, $50/year or KES 300/month by M-Pesa pays for hosted features like shared projects; the first 500 are Founding Supporters.",
   changelog: "Every Aestra release, newest first: what's new, fixed and faster in each version, with the screenshots that shipped with it.",
