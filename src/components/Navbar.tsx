@@ -5,6 +5,7 @@ import { cn } from "../lib";
 import { ThemePicker } from "./ThemePicker";
 import { Mark } from "./Mark";
 import type { NavbarProps } from "../types";
+import { usePhase } from "../launch/clock";
 
 const MENU_ID = "mobile-menu";
 
@@ -54,7 +55,10 @@ const SegNav = ({ links, activePage, setPage }: { links: { name: string; id: str
   );
 };
 
-export const Navbar = memo(({ activePage, setPage, onEarlyAccess, earlyAccessLabel, hideEarlyAccess }: NavbarProps) => {
+export const Navbar = memo(({ activePage, setPage, onEarlyAccess, earlyAccessLabel: labelProp, hideEarlyAccess }: NavbarProps) => {
+  // Pages that pass no label still follow the launch: once early access closed, the button leads to the note, then the download.
+  const phase = usePhase();
+  const earlyAccessLabel = labelProp ?? (phase === "out" ? "Download" : phase === "countdown" ? "Notify me" : undefined);
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
