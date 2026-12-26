@@ -68,7 +68,7 @@ export const Donate = ({ setPage }: PageProps) => {
                 <Heart className="w-4 h-4 mr-2" aria-hidden="true" /> Donate with Paystack
               </a>
             ) : (
-              <p className="m-0 text-muted text-[15px]">Donations open with the beta on 25 December.</p>
+              <p className="m-0 text-muted text-[15px]">Donations are open. The button shows here in a moment.</p>
             )}
             <a
               href="/"
