@@ -2,7 +2,7 @@ import React from "react";
 import {
   D, tone, type Scene, W, H, k, ek, keys, path2, lerp, clamp, within,
   Label, Panel, PluginWindow, Button, Keycap, Cursor, Menu, Toast, Ruler, Bed, Playhead, Clip, TrackHead,
-  Crop, Roll, rollX, grid, Unit, menuRowY, trackBtn, Caption, Knob, Meter, Fader, Strip, Check, Era, peaks, wavePath, type Note,
+  Crop, Roll, rollX, grid, Unit, menuRowY, trackBtn, Caption, Knob, Meter, Fader, Strip, Check, Era, type Note,
 } from "./kit";
 
 /* v0.7.1-alpha, the trust sprint. One scene per entry. */
@@ -291,46 +291,6 @@ const takeLanes: Scene = {
   },
 };
 
-const relink: Scene = {
-  title: "Relink missing files", dur: 5.4,
-  draw: (t) => {
-    const fixed = [t > 2.6, t > 3];
-    const done = t > 3.6;
-    const g = grid(6);
-    const c = path2(t, [[0, 300, 230], [1.6, 420, 164], [2.2, 420, 164], [3.8, 420, 230]]);
-    return (
-      <g>
-        <Panel title="Timeline">
-          <Bed x={TX} y={40} w={TW} h={180} bars={6} />
-          {[[1, 5, 6, "Vocal.wav", 60], [2, 4, 1, "Pad.wav", 110], [1.5, 6, 3, "Drums.wav", 160]].map(([s, e, slot, name, y], i) => (
-            (i === 2 || fixed[i]) ? (
-              <Clip key={i} x={g(s as number)} y={y as number} w={g(e as number) - g(s as number)} h={36} slot={slot as number} label={String(name).replace(".wav", "")} seed={i} shape={i === 2 ? "drum" : i === 1 ? "pad" : "vox"} />
-            ) : (
-              <g key={i}>
-                <rect x={g(s as number)} y={y as number} width={g(e as number) - g(s as number)} height={36} fill="#1a0c0b" stroke={D.error} strokeOpacity={0.5} strokeDasharray="4 3" />
-                <Label x={g(s as number) + 8} y={(y as number) + 22} size={10} color={D.error}>{name} · missing</Label>
-              </g>
-            )
-          ))}
-        </Panel>
-        <g opacity={done ? 1 - k(t, 3.6, 4) : k(t, 0.2, 0.5)}>
-          <rect x={150} y={60} width={300} height={130} rx={5} fill={D.panel} stroke={D.borderStrong} />
-          <Label x={166} y={84} size={12} color={D.t1} weight={600}>2 audio files moved</Label>
-          <Label x={166} y={100} size={10.5} color={D.t3}>Point Aestra at them and the clips come back.</Label>
-          {["Vocal.wav", "Pad.wav"].map((n, i) => (
-            <g key={n}>
-              <Label x={166} y={126 + i * 18} size={11} mono color={fixed[i] ? D.t1 : D.error}>{n}</Label>
-              {fixed[i] ? <Check x={286} y={120 + i * 18} p={k(t, 2.6 + i * 0.4, 2.9 + i * 0.4)} /> : <Label x={286} y={126 + i * 18} size={10} color={D.t3}>not found</Label>}
-            </g>
-          ))}
-          <Button x={370} y={160} w={66} h={22} label="Relink…" on color={D.primary} ink={D.onPrimary} pressed={within(t, 2, 2.3) ? 1 : 0} />
-        </g>
-        <Cursor x={c.x} y={c.y} down={within(t, 2, 2.3) ? k(t, 2, 2.3) : 0} />
-      </g>
-    );
-  },
-};
-
 const countIn: Scene = {
   title: "Count-in", dur: 5.6,
   draw: (t) => {
@@ -446,108 +406,6 @@ const rightClickDelete: Scene = {
 };
 
 /* ── fix ───────────────────────────────────────────────────────────── */
-
-const rescheduleLive: Scene = {
-  title: "Edits while playing", dur: 5.6,
-  draw: (t) => {
-    const g = grid(8, 150, 400);
-    const ph = 1 + ((t * 1.3) % 8);
-    const muted = t > 1.6;
-    const split = t > 3.4;
-    const lvl = (on: boolean, s: number) => (on ? 0.55 + 0.25 * Math.abs(Math.sin(t * 7 + s)) : 0);
-    const M = trackBtn(20, 108, 128, 44, "M");
-    // The cursor parks exactly on the split point (beat 3.5) before S cuts there — it used to sit at a
-    // hardcoded x=300, half a beat left of the cut (owner, 15 Dec 2026).
-    const c = path2(t, [[0, 300, 220], [1.3, M.x, M.y], [1.9, M.x, M.y], [2.8, g(3.5), 60], [3.4, g(3.5), 60]]);
-    return (
-      <Panel title="Timeline">
-        <Ruler x={150} y={38} w={400} bars={8} />
-        <Bed x={150} y={56} w={400} h={150} bars={8} />
-        {[["Drums", 3, "drum"], ["Bass", 4, "bass"], ["Keys", 1, "keys"]].map(([name, slot, shape], i) => {
-          const y = 60 + i * 48;
-          const isMuted = i === 1 && muted;
-          return (
-            <g key={i}>
-              <TrackHead x={20} y={y} w={128} h={44} n={i + 1} name={name as string} slot={slot as number} mute={isMuted} />
-              {i === 0 && split ? (
-                <g>
-                  <Clip x={g(1)} y={y + 4} w={g(3.5) - g(1) - 1} h={36} slot={3} shape="drum" seed={1} cols={120} to={0.31} />
-                  <Clip x={g(3.5) + 1} y={y + 4} w={g(9) - g(3.5) - 1} h={36} slot={3} shape="drum" seed={1} cols={120} from={0.31} />
-                </g>
-              ) : (
-                <Clip x={g(1)} y={y + 4} w={g(9) - g(1)} h={36} slot={slot as number} shape={shape as "drum"} seed={i + 1} cols={120} dim={isMuted ? 1 : 0} />
-              )}
-              <Meter x={560} y={y + 6} h={32} level={lvl(!isMuted, i)} w={6} />
-            </g>
-          );
-        })}
-        {split && <line x1={g(3.5)} x2={g(3.5)} y1={56} y2={110} stroke={D.t1} strokeOpacity={1 - k(t, 3.4, 4.2)} strokeWidth={2} />}
-        <Playhead x={g(ph)} y={38} h={168} />
-        <Keycap x={24} y={210} label="S" on={within(t, 3.3, 3.6)} />
-        <Label x={56} y={225} size={10} color={D.t3}>Heard on the very next beat, not the next loop.</Label>
-        <Cursor x={c.x} y={c.y} down={within(t, 1.6, 1.9) ? k(t, 1.6, 1.9) : 0} />
-      </Panel>
-    );
-  },
-};
-
-const stopOnce: Scene = {
-  title: "Stop returns to the top", dur: 4.4,
-  draw: (t) => {
-    const g = grid(8, 20, 560);
-    const stopAt = 2;
-    const ph = t < stopAt ? 5 + t * 0.9 : 1;
-    const bar = Math.floor(ph);
-    const beat = Math.floor((ph - bar) * 4) + 1;
-    return (
-      <Panel title="Timeline">
-        <g transform="translate(20 34)">
-          <Button x={0} y={0} w={30} h={26} label="▶" size={11} on={t < stopAt} color={D.meter} ink="var(--daw-chrome)" />
-          <Button x={34} y={0} w={30} h={26} label="■" size={11} pressed={within(t, stopAt, stopAt + 0.2) ? 1 : 0} />
-          <Label x={80} y={9} size={9} mono color={D.t3}>POSITION</Label>
-          <Label x={80} y={27} size={18} weight={600} mono color={D.t1}>{`${bar}.${beat}.1`}</Label>
-        </g>
-        <Keycap x={500} y={36} label="Stop" on={within(t, stopAt, stopAt + 0.25)} />
-        <Ruler x={20} y={72} w={560} bars={8} />
-        <Bed x={20} y={90} w={560} h={120} bars={8} />
-        <Clip x={g(1)} y={100} w={g(9) - g(1)} h={40} slot={4} label="Bass" shape="bass" seed={3} cols={200} />
-        <Clip x={g(3)} y={150} w={g(9) - g(3)} h={40} slot={1} label="Keys" shape="keys" seed={6} cols={160} />
-        <Playhead x={g(ph)} y={72} h={138} />
-        <Label x={300} y={228} size={10.5} anchor="middle" color={D.t3} opacity={k(t, stopAt, stopAt + 0.3)}>One press. Back to 1.1.1.</Label>
-      </Panel>
-    );
-  },
-};
-
-const takesOnGrid: Scene = {
-  title: "Takes land on the grid", dur: 5,
-  draw: (t) => {
-    const g = grid(4, 150, 420);
-    const late = 14 * (1 - ek(t, 2.2, 3));
-    const hits = (x0: number, y: number, h: number, color: string) =>
-      [0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
-        const x = x0 + g(1 + i * 0.5) - g(1);
-        return <path key={i} d={wavePath(peaks(24, i + 1, "hit"), x, y, 36, h)} fill={color} />;
-      });
-    return (
-      <Panel title="Timeline">
-        <Era now={t > 2.2} />
-        <Ruler x={150} y={38} w={420} bars={4} />
-        <Bed x={150} y={56} w={420} h={150} bars={4} />
-        {Array.from({ length: 8 }, (_, i) => <line key={i} x1={g(1 + i * 0.5)} x2={g(1 + i * 0.5)} y1={56} y2={206} stroke={D.violet} strokeOpacity={0.25} />)}
-        <TrackHead x={20} y={64} w={128} h={50} n={1} name="Click" slot={7} />
-        <TrackHead x={20} y={124} w={128} h={50} n={2} name="Drums" slot={3} arm />
-        <rect x={g(1)} y={68} width={420} height={42} fill={tone(7).body} />
-        {hits(g(1), 70, 38, tone(7).ink)}
-        <rect x={g(1) + late} y={128} width={420 - late} height={42} fill="#5c1a1d" />
-        {hits(g(1) + late, 130, 38, "var(--daw-error)")}
-        <Label x={150} y={225} size={10.5} color={t > 2.2 ? D.meter : D.warn}>
-          {t > 2.2 ? "Interface latency compensated: the take sits on the beat." : "The take lands late by your interface's latency."}
-        </Label>
-      </Panel>
-    );
-  },
-};
 
 const waveOnDrop: Scene = {
   title: "Waveforms on drop", dur: 5.4,
@@ -933,13 +791,9 @@ export const V071: Record<string, Scene> = {
   "v0.7.1-alpha:you-can-now-click-anywhere-on": arsenalJump,
   "v0.7.1-alpha:ctrlz-now-works-on-arsenal-step": arsenalUndo,
   "v0.7.1-alpha:takes-live-in-lanes-that-belong": takeLanes,
-  "v0.7.1-alpha:opening-a-project-with-moved-audio": relink,
   "v0.7.1-alpha:count-in-now-actually-counts-you": countIn,
   "v0.7.1-alpha:mixer-trim-now-remembers-where-you": trimRemembers,
   "v0.7.1-alpha:right-click-a-clip-to-delete": rightClickDelete,
-  "v0.7.1-alpha:splitting-clips-or-mutingunmuting-lanes-while": rescheduleLive,
-  "v0.7.1-alpha:pressing-stop-once-now-returns-the": stopOnce,
-  "v0.7.1-alpha:recorded-takes-now-land-on-the": takesOnGrid,
   "v0.7.1-alpha:clips-dropped-into-the-timeline-now": waveOnDrop,
   "v0.7.1-alpha:recording-inside-a-project-that-already": loopRecord,
   "v0.7.1-alpha:dragging-a-selection-box-on-the": marqueeSmooth,

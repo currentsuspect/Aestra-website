@@ -847,6 +847,11 @@ body {
 .pvs-progress i { display: block; height: 100%; background: var(--c, var(--daw-accent)); transform-origin: left; }
 .pvs-frame { max-width: min(680px, 100%); }
 .pvs-frame .pvs { margin: 0; }
+/* The app draws clip bodies stronger on its light themes; the redrawn Tinies follow it. */
+[data-theme$="-light"] { --daw-clip-strong: 100%; }
+/* Home, Tinies: the drawing and its note share the row; the Before/Now switch sits under the drawing. */
+.tiny .pvs { display: flex; flex-direction: column; }
+.tiny .pvs-era { order: 1; justify-content: flex-start; padding: 12px 0 0; }
 .tier-details summary::-webkit-details-marker { display: none; }
 .tier-details .tier-chevron { transition: transform var(--dur-normal) var(--ease-out); }
 .tier-details[open] .tier-chevron { transform: rotate(180deg); }
@@ -854,6 +859,7 @@ body {
   .pvs { margin-left: -16px; margin-right: -16px; }
   /* The scenes are 600 x 240 drawings; at phone width their labels shrink to ~6px, so the stage keeps a readable size and scrolls sideways. */
   .pvs-svg { min-width: 500px; }
+  .pvs[data-fit] .pvs-svg { min-width: 0; }
 }
 
 @layer components {

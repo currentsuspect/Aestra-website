@@ -24,6 +24,8 @@ export type Scene = {
   /** When set, the seconds where the Now half begins: the stage offers a
       Before/Now switch (opening on Now) and loops only the chosen half. */
   split?: number;
+  /** Drawn large enough to read at phone width, so the stage shrinks to fit instead of scrolling. */
+  fit?: boolean;
   draw: (t: number) => React.ReactNode;
 };
 
@@ -190,9 +192,9 @@ export const Cursor = ({ x, y, down = 0, hand = false }: { x: number; y: number;
     {down > 0 && <circle r={6 + down * 10} fill="none" stroke={D.t1} strokeOpacity={0.55 * (1 - down)} strokeWidth={1.5} />}
     {hand ? (
       <path d="M-1 -2v-7a2 2 0 0 1 4 0v6h1v-3a2 2 0 0 1 4 0v3h1v-2a2 2 0 0 1 4 0v8c0 5-3 8-7 8h-2c-3 0-5-2-7-5l-3-5a2 2 0 0 1 3-2l2 2z"
-        fill="#fff" stroke="var(--daw-bed)" strokeWidth={1} />
+        fill="#fff" stroke="#12100e" strokeWidth={1} />
     ) : (
-      <path d="M0 0v16l4.2-4 2.8 6.4 2.6-1.1-2.8-6.3 5.8-.2z" fill="#fff" stroke="var(--daw-bed)" strokeWidth={1} strokeLinejoin="round" />
+      <path d="M0 0v16l4.2-4 2.8 6.4 2.6-1.1-2.8-6.3 5.8-.2z" fill="#fff" stroke="#12100e" strokeWidth={1} strokeLinejoin="round" />
     )}
   </g>
 );

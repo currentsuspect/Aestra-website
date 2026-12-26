@@ -28,7 +28,7 @@ const ACCEPT = [
 const accepted = (key, txt) => ACCEPT.some(([k, re]) => key.startsWith(k) && re.test(txt));
 
 const sheetsDir = process.argv.includes("--sheets") ? resolve(process.argv[process.argv.indexOf("--sheets") + 1]) : null;
-const files = { scenesNext: "NEXT", scenes070: "V070", scenes071: "V071", scenes080: "V080" };
+const files = { scenesNext: "NEXT", scenes070: "V070", scenes071: "V071", scenes080: "V080", scenesTinies: "TINIES" };
 
 const vite = await createServer({ server: { middlewareMode: true }, appType: "custom", logLevel: "silent" });
 const scenes = [];

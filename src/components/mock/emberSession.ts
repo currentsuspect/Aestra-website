@@ -39,6 +39,8 @@ export const D = {
   meterBg: "var(--daw-meter-bg)",
   warn: "var(--daw-warn)",
   error: "var(--daw-error)",
+  errorSolid: "var(--daw-error-solid)",
+  onError: "var(--daw-on-error)",
   success: "var(--daw-success)",
   onStatus: "var(--daw-on-status)",
   gridMajor: "var(--daw-grid-major)",
@@ -85,6 +87,8 @@ export const tone = (slot: number) => {
     band: toCss(identity),
     /** The body: a deep tint of the hue, so the band finds the clip and the body recedes. */
     body: toCss(body),
+    /** The body on light themes: a strong shade that light ink still reads on (4.8:1 or better). */
+    strong: toCss(capClip(identity, 0.165)),
     edge: toCss(lift(body, 0.3)),
     /** Waveform and note ink: a light tint of the track's own hue. */
     ink: toCss(lift(identity, 0.42)),

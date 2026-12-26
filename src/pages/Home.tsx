@@ -122,23 +122,6 @@ const Hero = ({ setPage, onHeroCtaVisibility }: PageProps) => {
     <section className="px-4 sm:px-6 pt-24 sm:pt-28 lg:pt-32">
       <Wrap>
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center pb-10 sm:pb-12">
-          <FadeIn delay={0.1} className="lg:col-span-7 lg:order-first min-w-0">
-            <figure className="app-shot">
-              <picture className="app-shot-window block">
-                <source srcSet={`/sessions/timeline-beta1-${variant}.webp`} type="image/webp" />
-                <img
-                  src={`/sessions/timeline-beta1-${variant}.png`}
-                  alt="Aestra's Timeline holding a whole song, Red Sunflower: keys, bass, pad, strings, harp, music box, kick, knock and hat across 71 bars, with the song's sounds in the browser on the left"
-                  width={1366}
-                  height={738}
-                  className="block w-full h-auto"
-                />
-              </picture>
-              <figcaption className="flex items-center justify-between gap-x-8">
-                <span className="readout leading-none">Fig 1: The Timeline.</span>
-              </figcaption>
-            </figure>
-          </FadeIn>
           <FadeIn className="lg:col-span-5">
             <p className="readout max-w-[30rem] leading-relaxed">
               A lightweight DAW that respects your time, hardware, and the way you want to create.
@@ -161,7 +144,25 @@ const Hero = ({ setPage, onHeroCtaVisibility }: PageProps) => {
               and it skips the feature bloat so your time goes to making music. Where it doesn't do
               something yet, you can always bend it to fit how you work.
             </p>
-          </FadeIn>        </div>
+          </FadeIn>
+          <FadeIn delay={0.1} className="lg:col-span-7 lg:order-first min-w-0">
+            <figure className="app-shot">
+              <picture className="app-shot-window block">
+                <source srcSet={`/sessions/timeline-beta1-${variant}.webp`} type="image/webp" />
+                <img
+                  src={`/sessions/timeline-beta1-${variant}.png`}
+                  alt="Aestra's Timeline holding a whole song, Red Sunflower: keys, bass, pad, strings, harp, music box, kick, knock and hat across 71 bars, with the song's sounds in the browser on the left"
+                  width={1366}
+                  height={738}
+                  className="block w-full h-auto"
+                />
+              </picture>
+              <figcaption className="flex items-center justify-between gap-x-8">
+                <span className="readout leading-none">Fig 1: The Timeline.</span>
+              </figcaption>
+            </figure>
+          </FadeIn>
+        </div>
 
         <FadeIn delay={0.15}>
           <dl className="cells m-0">
@@ -247,7 +248,7 @@ const Details = memo(({ setPage }: PageProps) => {
       aside={
         <p className="text-muted text-[15px] leading-relaxed">
           These are small fixes for when you’re deep in a project, in flow state.
-          On their own, tiny, but together they are what makes what Aestra is today.
+          On their own, tiny, but together they make Aestra what it is today.
         </p>
       }
     >
@@ -270,15 +271,19 @@ const Details = memo(({ setPage }: PageProps) => {
                 <span className="text-fg text-[16px] sm:text-[18px] leading-snug group-hover:text-accent transition-colors">{d.line}</span>
                 <span className="readout pt-[5px] whitespace-nowrap">{d.shortVersion} · {isOpen ? "Hide" : "Watch"}</span>
               </button>
-              <div id={`small-${i}`} hidden={!isOpen} className="pb-6">
-                {isOpen && near && (<div className="pvs-frame"><EntryPreview version={d.version} text={d.entry.text} id={`small-scene-${i}`} /></div>)}
-                <p className="m-0 mt-3 text-[13.5px] leading-relaxed text-muted max-w-2xl">
-                  <span className="readout mr-2">Changelog · {d.shortVersion} · {d.entry.type}</span>
-                  {d.entry.text.split(/(?<=\.)\s/)[0]}
-                </p>
-                <button type="button" className="quiet-link mt-3 text-[14px]" onClick={() => toChangelog(d.version, d.entry.type)}>
-                  See it in the changelog
-                </button>
+              <div id={`small-${i}`} hidden={!isOpen} className="pb-7">
+                <div className="tiny grid gap-x-10 gap-y-4 items-center lg:grid-cols-[minmax(0,680px)_minmax(0,1fr)]">
+                  {isOpen && near && (<div className="pvs-frame"><EntryPreview version={d.version} text={d.entry.text} id={`small-scene-${i}`} /></div>)}
+                  <div className="lg:col-start-2">
+                    <p className="m-0 text-[15px] leading-relaxed text-muted max-w-2xl">
+                      <span className="readout block mb-2.5">Changelog · {d.shortVersion} · {d.entry.type}</span>
+                      {d.entry.text.split(/(?<=\.)\s/)[0]}
+                    </p>
+                    <button type="button" className="quiet-link mt-3 text-[14px]" onClick={() => toChangelog(d.version, d.entry.type)}>
+                      See it in the changelog
+                    </button>
+                  </div>
+                </div>
               </div>
             </li>
           );
@@ -298,7 +303,7 @@ const STATUS: { area: string; state: State; note: React.ReactNode }[] = [
   { area: "Linux", state: "ready", note: "Built and tested here. Use this one." },
   { area: "Windows", state: "partial", note: "The app builds and runs. Beta builds are newer here and have been on fewer machines." },
   { area: "macOS", state: "absent", note: "Not supported yet. I'm aiming for the first quarter of 2027, but we'll see how it goes: the ecosystem is bigger than I thought. If a lot of people need it, I'll put more focus there. For now, I'm focused on making what's already here work as well as it can." },
-  { area: "VST3 · CLAP", state: "partial", note: "Since v0.8.2, your plugins run in a separate safe process with their own windows, on Linux and Windows. On Windows, plugin windows have been tested on one real machine so far, a friend's, and they worked." },
+  { area: "VST3 · CLAP", state: "partial", note: "Since v0.8.2, your plugins run in a separate safe process with their own windows, on Linux and Windows. On Windows this is still new, and some plugins can fail." },
   { area: "Built-in effects", state: "ready", note: "Eleven effects, including reverb, EQ, compressor and delay. Free." },
   { area: "Installers", state: "ready", note: "The public beta is a free download for Windows and Linux." },
   { area: "Collaboration", state: "absent", note: "Doesn't exist yet. No server, no accounts." },
@@ -447,7 +452,7 @@ const FAQ = memo(({ setPage }: PageProps) => {
     },
     {
       q: "Can I use my own VST3 and CLAP plugins?",
-      a: "Yes, since v0.8.2. VST3 and CLAP plugins load in a separate safe process on Linux and Windows, with their own windows, parameters and automation. It's still beta: on Windows, plugin windows have been tested on one real machine so far, a friend's, and they worked. The built-in effects remain the safe choice.",
+      a: "Yes, since v0.8.2. VST3 and CLAP plugins load in a separate safe process on Linux and Windows, with their own windows, parameters and automation. It's still beta: on Windows this is still new, and some plugins can fail. The built-in effects remain the safe choice.",
     },
     {
       q: "Can I use Aestra commercially?",

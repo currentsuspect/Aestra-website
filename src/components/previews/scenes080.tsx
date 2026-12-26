@@ -1,9 +1,8 @@
 import React from "react";
 import {
-  D, tone, type Scene, k, ek, keys, path2, lerp, clamp, within,
+  D, tone, type Scene, k, ek, keys, path2, lerp, within,
   Label, Panel, Keycap, Cursor, Menu, Ruler, Bed, Clip, TrackHead, grid, menuRowY, Meter, Check, Era, Caption,
-  Roll, rollX, Playhead, type Note,
-} from "./kit";
+  } from "./kit";
 
 /* v0.8.0-alpha: automation, clips and export. One scene per entry. These are drawn from the shipped
    behaviour in the release notes, not recorded from the app. */
@@ -53,45 +52,6 @@ const editCurve: Scene = {
         <Keycap x={76} y={202} label="Z" on={undo} />
         <Label x={116} y={217} size={10.5} color={D.t3}>Every edit is one undo step</Label>
         <Cursor x={c.x} y={c.y} down={within(t, 0.8, 1.2) ? k(t, 0.8, 1.2) : 0} hand={within(t, 1.2, 2.0)} />
-      </Panel>
-    );
-  },
-};
-
-const automationClips: Scene = {
-  title: "Automation clips", dur: 7.4, still: 6.6,
-  draw: (t) => {
-    const bars = 6, x = TX, w = TW, y = 62, h = 100;
-    const g = grid(bars, x, w);
-    const move = ek(t, 1.0, 2.2);
-    const off = move * 1.0;
-    const split = t > 5.0;
-    const base: Pt[] = [{ b: 1, v: 0.3 }, { b: 1.6, v: 0.7 }, { b: 2.4, v: 0.4 }, { b: 3, v: 0.8 }];
-    const shifted = base.map((p) => ({ ...p, b: p.b + off + 0.4 }));
-    const a0 = shifted[0].b, a1 = shifted[shifted.length - 1].b;
-    const cut = (a0 + a1) / 2;
-    const menu = within(t, 3.4, 5.1);
-    // The right-click, the menu and the split all happen at the same place: the clip's midpoint.
-    // (They used to sit at three different x positions, so "Split Here" cut nowhere near the cursor.)
-    const c = path2(t, [[0, 520, 214], [0.6, g(a0 + 0.4) , 74], [1.0, g(a0 + 0.4), 74], [2.2, g(a0 + 1.4 + 0.0), 74], [3.0, g(cut), 90], [3.6, g(cut), 90], [4.4, g(cut), menuRowY(96, 1) ], [5.1, g(cut), menuRowY(96, 1)], [6.0, 520, 214]]);
-    return (
-      <Panel title="Automation · Filter cutoff">
-        <Ruler x={x} y={34} w={w} bars={bars} />
-        <Lane x={x} y={54} w={w} h={118} bars={bars} />
-        {[ [a0, split ? cut : a1, 0], ...(split ? [[cut, a1, 1]] : []) ].map(([s, e, i]) => (
-          <g key={i as number}>
-            <rect x={g(s as number)} y={56} width={g(e as number) - g(s as number) - (i ? -0 : split ? 3 : 0)} height={114} fill={ACCENT} opacity={0.13} />
-            <rect x={g(s as number)} y={56} width={g(e as number) - g(s as number) - (i ? 0 : split ? 3 : 0)} height={9} fill={ACCENT} opacity={0.5} />
-            <path d={`M${g(s as number) + 5} 59.5h14M${g(s as number) + 5} 62h14`} stroke="var(--daw-on-primary)" strokeWidth={1} />
-          </g>
-        ))}
-        <path d={polyline(shifted, bars, x, w, y + 4, h + 4)} stroke={ACCENT} strokeWidth={2} fill="none" />
-        {split && <line x1={g(cut)} x2={g(cut)} y1={56} y2={170} stroke={D.t1} strokeOpacity={0.9 * (1 - k(t, 5.0, 6.6))} strokeDasharray="3 3" />}
-        <Menu x={g(cut)} y={96} w={128} open={k(t, 3.4, 3.7) * (menu ? 1 : 0)} cursor={menu ? { x: c.x, y: c.y } : undefined}
-          items={["Duplicate", "Split Here", { label: "Delete", danger: true }]} />
-        <Caption x={300} y={206} w={290} opacity={k(t, 5.4, 6.0)}>Cutting a clip never changes how it sounds</Caption>
-        <Label x={30} y={217} size={10.5} color={D.t3} opacity={1 - k(t, 2.4, 2.8)}>Drag the grip to move it. Ctrl-drag copies.</Label>
-        <Cursor x={c.x} y={c.y} down={within(t, 0.6, 1.0) ? k(t, 0.6, 1.0) : within(t, 4.3, 4.7) ? k(t, 4.3, 4.7) : 0} hand={within(t, 1.0, 2.2)} />
       </Panel>
     );
   },
@@ -330,68 +290,6 @@ const fades: Scene = {
 
 /* ── fix ───────────────────────────────────────────────────────────── */
 
-const leftTrim: Scene = {
-  title: "Left-trimmed MIDI clips", dur: 7, still: 5.4, split: 3.5,
-  draw: (t) => {
-    const now = t >= 3.5;
-    const tt = now ? t - 3.5 : t;
-    const beats = 8;
-    const play = clamp(tt / 3.2) * beats;
-    // the clip's first note sits at beat 3 on screen; before the fix it sounded `trim` beats late
-    const trim = 1.5;
-    const notes: Note[] = [{ s: 3, l: 1, p: 6 }, { s: 4.5, l: 1, p: 4 }, { s: 6, l: 1.5, p: 7 }];
-    const sounding = (n: Note) => play >= n.s + (now ? 0 : trim) && play < n.s + (now ? 0 : trim) + n.l;
-    // No panel, no keys, no frame: two hairlines and the grid read as a piano roll on the page itself.
-    const x0 = 16, x1 = 584, y0 = 34, y1 = 196, rows = 10;
-    const rh = (y1 - y0) / rows;
-    const bx = (b: number) => x0 + (b / beats) * (x1 - x0);
-    return (
-      <g>
-        {Array.from({ length: rows + 1 }, (_, r) => (
-          <line key={`r${r}`} x1={x0} x2={x1} y1={y0 + r * rh} y2={y0 + r * rh}
-            stroke={D.border} strokeWidth={r === 0 || r === rows ? 1.4 : 0.7} />
-        ))}
-        {Array.from({ length: beats + 1 }, (_, b) => (
-          <line key={`b${b}`} x1={bx(b)} x2={bx(b)} y1={y0} y2={y1} stroke={D.border} strokeWidth={0.7} />
-        ))}
-        <rect x={bx(0)} y={y0} width={bx(trim) - bx(0)} height={y1 - y0} fill="#000000" opacity={0.22} />
-        {notes.map((n, i) => {
-          const nx = bx(n.s);
-          const ny = y0 + (rows - 1 - n.p) * rh + 1;
-          return (
-            <rect key={i} x={nx} y={ny} width={Math.max(3, bx(n.s + n.l) - nx - 1)} height={rh - 2} rx={1.5}
-              fill={ACCENT} opacity={sounding(n) ? 1 : 0.55} />
-          );
-        })}
-        <Playhead x={bx(play)} y={y0} h={y1 - y0} />
-        <Label x={x0} y={220} size={10.5} mono color={D.t3}>
-          {now ? "v0.8.0" : `Played ${trim} beats late`}
-        </Label>
-      </g>
-    );
-  },
-};
-
-const unityCurve: Scene = {
-  title: "An empty volume curve", dur: 6, still: 4.8,
-  draw: (t) => {
-    const now = t > 3;
-    const level = 0.55 + 0.2 * Math.sin(t * 8);
-    return (
-      <Panel title="Automation · Volume">
-        <Era now={now} />
-        <Lane x={30} y={48} w={420} h={120} bars={4} />
-        <line x1={30} x2={450} y1={now ? 78 : 168} y2={now ? 78 : 168} stroke={now ? ACCENT : D.error} strokeWidth={2} />
-        <Label x={36} y={now ? 72 : 162} size={10} mono color={now ? D.violet : D.error}>{now ? "no points = unity (0 dB)" : "no points = silence"}</Label>
-        <rect x={480} y={48} width={90} height={120} fill={D.panel} stroke={D.border} />
-        <Meter x={518} y={58} h={100} level={now ? level : 0} w={10} />
-        <Label x={525} y={186} size={10} anchor="middle" mono color={now ? D.t1 : D.t3}>{now ? "0.0 dB" : "-inf"}</Label>
-        <Label x={30} y={200} size={10.5} color={D.t3}>A track with an automation lane and no points in it plays at the fader's level.</Label>
-      </Panel>
-    );
-  },
-};
-
 const loudness: Scene = {
   title: "Loudness reading at 48 kHz", dur: 6, still: 4.8,
   draw: (t) => {
@@ -473,7 +371,6 @@ const memory: Scene = {
 
 export const V080: Record<string, Scene> = {
   "v0.8.0-alpha:edit-any-curve-and-undo-any": editCurve,
-  "v0.8.0-alpha:automation-clips-a-stretch-of-a": automationClips,
   "v0.8.0-alpha:fit-to-bars-now-suggests-the": fitSuggest,
   "v0.8.0-alpha:bounce-in-place-right-click-an": bounce,
   "v0.8.0-alpha:insert-slots-grow-past-ten-up": insertSlots,
@@ -481,8 +378,6 @@ export const V080: Record<string, Scene> = {
   "v0.8.0-alpha:stems-export-one-file-per-track": stems,
   "v0.8.0-alpha:the-plugin-browser-remembers-the-plugins": recentPlugins,
   "v0.8.0-alpha:fades-are-draggable-on-the-timeline": fades,
-  "v0.8.0-alpha:left-trimmed-midi-clips-now-play": leftTrim,
-  "v0.8.0-alpha:a-volume-curve-with-no-points": unityCurve,
   "v0.8.0-alpha:the-loudness-reading-was-about-1": loudness,
   "v0.8.0-alpha:curve-tension-is-audible-now-older": tension,
   "v0.8.0-alpha:audio-memory-on-a-4-gb": memory,
