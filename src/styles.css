@@ -851,6 +851,7 @@ body {
 [data-theme$="-light"] { --daw-clip-strong: 100%; }
 /* Home, Tinies: the drawing and its note share the row; the Before/Now switch sits under the drawing. */
 .tiny .pvs { display: flex; flex-direction: column; }
+.tiny .pvs[data-fit] > .pvs-era[aria-hidden] { display: none; }
 .tiny .pvs-era { order: 1; justify-content: flex-start; padding: 12px 0 0; }
 .tier-details summary::-webkit-details-marker { display: none; }
 .tier-details .tier-chevron { transition: transform var(--dur-normal) var(--ease-out); }

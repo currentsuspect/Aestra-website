@@ -275,7 +275,7 @@ const Details = memo(({ setPage }: PageProps) => {
                 <div className="tiny grid gap-x-10 gap-y-4 items-center lg:grid-cols-[minmax(0,680px)_minmax(0,1fr)]">
                   {isOpen && near && (<div className="pvs-frame"><EntryPreview version={d.version} text={d.entry.text} id={`small-scene-${i}`} /></div>)}
                   <div className="lg:col-start-2">
-                    <p className="m-0 text-[15px] leading-relaxed text-muted max-w-2xl">
+                    <p className="m-0 text-[15px] leading-relaxed text-muted max-w-2xl" style={{ textAlign: "left" }}>
                       <span className="readout block mb-2.5">Changelog · {d.shortVersion} · {d.entry.type}</span>
                       {d.entry.text.split(/(?<=\.)\s/)[0]}
                     </p>

@@ -71,7 +71,7 @@ const PlayScene = memo(({ scene, id }: { scene?: Scene; id: string }) => {
   return (
     <div ref={box} className="pvs" id={id} data-fit={scene?.fit || undefined} aria-busy={scene ? undefined : true}>
       {(!scene || !scene.split) && (
-        <div className="pvs-era" aria-hidden="true">
+        <div className="pvs-era" aria-hidden="true" style={{ visibility: "hidden" }}>
           <div className="seg">
             <button type="button" className="seg-item" tabIndex={-1} style={{ visibility: "hidden" }}>Before</button>
             <button type="button" className="seg-item" tabIndex={-1} style={{ visibility: "hidden" }}>Now</button>

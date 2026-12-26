@@ -39,7 +39,7 @@ const Grid = ({ at, y = TOP, h = BOTTOM - TOP, right = 536, numbers = true }: { 
         if (x > right) return null;
         return <line key={i} x1={x} x2={x} y1={i % 4 ? top + 6 : numbers ? y : top} y2={y + h} stroke={i % 4 ? "var(--daw-grid-minor)" : "var(--daw-grid-major)"} strokeWidth={i % 4 ? 1 : 1.5} />;
       })}
-      {numbers && Array.from({ length: n }, (_, i) => (
+      {numbers && Array.from({ length: n }, (_, i) => g(1 + i) + 24 < right && (
         <Label key={i} x={g(1 + i) + 6} y={y + 12} size={13} weight={600} color={D.t3}>{1 + i}</Label>
       ))}
     </g>
