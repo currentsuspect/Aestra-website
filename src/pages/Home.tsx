@@ -125,10 +125,10 @@ const Hero = ({ setPage, onHeroCtaVisibility }: PageProps) => {
           <FadeIn delay={0.1} className="lg:col-span-7 lg:order-first min-w-0">
             <figure className="app-shot">
               <picture className="app-shot-window block">
-                <source srcSet={`/sessions/timeline-ep01-${variant}.webp`} type="image/webp" />
+                <source srcSet={`/sessions/timeline-beta1-${variant}.webp`} type="image/webp" />
                 <img
-                  src={`/sessions/timeline-ep01-${variant}.png`}
-                  alt="Aestra's Timeline holding a full session: piano, violins, violas, cellos, basses and horn audio tracks above piano and string pattern lanes"
+                  src={`/sessions/timeline-beta1-${variant}.png`}
+                  alt="Aestra's Timeline holding a whole song, Red Sunflower: keys, bass, pad, strings, harp, music box, kick, knock and hat across 71 bars, with the song's sounds in the browser on the left"
                   width={1366}
                   height={738}
                   className="block w-full h-auto"
@@ -143,7 +143,7 @@ const Hero = ({ setPage, onHeroCtaVisibility }: PageProps) => {
             <p className="readout max-w-[30rem] leading-relaxed">
               A lightweight DAW that respects your time, hardware, and the way you want to create.
             </p>
-            <h1 className="display mt-6 text-[clamp(2.9rem,1.1rem+4.6vw,6.25rem)] leading-[0.98]">
+            <h1 className="display mt-6 text-[clamp(2.9rem,1.1rem+4.6vw,6.25rem)] !leading-[0.98]">
               <span className="block">Make music,</span>
               <span className="block sm:ml-[3.5rem]">not excuses.</span>
             </h1>

@@ -134,7 +134,7 @@ export const Downloads = ({ setPage, onDownloaded }: PageProps) => {
                       {isCurrent(build.id) && (
                         <Badge>Your platform</Badge>
                       )}
-                      <span className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg text-sm font-medium whitespace-nowrap ${!build.external && (isCurrent(build.id) || !currentOS) ? "btn-accent" : "bg-surface-2 text-fg border border-border"}`}>
+                      <span className={`btn h-9 px-4 text-sm ${!build.external && (isCurrent(build.id) || !currentOS) ? "btn-accent" : "btn-soft"}`}>
                         {build.cta} <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                       </span>
                     </div>
