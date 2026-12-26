@@ -4,7 +4,7 @@ import { useToast } from "./Toast";
 import { FORM_ERRORS } from "../waitlistCopy";
 import { EMAIL_RE } from "../../shared/waitlist";
 
-export type EarlyAccessPurpose = "early-access" | "supporter-notify";
+export type EarlyAccessPurpose = "early-access" | "supporter-notify" | "founder-waitlist";
 
 const COPY: Record<EarlyAccessPurpose, {
   title: string;
@@ -38,6 +38,18 @@ const COPY: Record<EarlyAccessPurpose, {
     successToast: "You're on the list.",
     successToastDesc: "I'll email you when Supporter opens.",
     source: "supporter-notify",
+  },
+  // The Founding Supporter list, from the Pricing page. Same list as the home page form had (source founder-waitlist).
+  "founder-waitlist": {
+    title: "Founding Supporters",
+    desc: "Leave your email and I'll tell you the day Supporter opens. It doesn't hold a number for you.",
+    aria: "Join the Founding Supporter waitlist",
+    cta: "Join",
+    successTitle: "You're on the list.",
+    successDesc: "I'll email you when Supporter opens.",
+    successToast: "You're on the Founding Supporter list.",
+    successToastDesc: "I'll email you when Supporter opens.",
+    source: "founder-waitlist",
   },
 };
 
