@@ -128,7 +128,7 @@ export const PAGE_DESCRIPTIONS = asSEO({
   login: "Aestra accounts aren't built yet. There is nothing to sign in to.",
   account: "Aestra accounts aren't built yet. There are no licenses or downloads to manage.",
   privacy: "Aestra privacy policy: how we handle your data, no cookies, transparent practices.",
-  terms: "Aestra terms of service: ASSAL v1.2 license, your music is yours, Supporter and Founding Supporter details.",
+  terms: "Aestra terms of service: the ASSAL v1.2 license, and your music is yours.",
   about: "About Aestra Studios: building a DAW that keeps up with producers instead of getting in their way.",
   roadmap: "Aestra's public roadmap. What works today, what's being built, what comes next, and what's still just an idea.",
   recovery: "Report a bug, investigate it with a coding agent, contribute a fix upstream, or recover a damaged project. Aestra's debugging protocol, published and versioned.",

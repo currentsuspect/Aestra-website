@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Navbar } from "../components/Navbar";
+import { usePhase } from "../launch/clock";
 import { Footer } from "../components/Footer";
 import { FadeIn } from "../components/ui";
 import { SessionProvider } from "../features/session";
@@ -180,9 +181,10 @@ const TrackSection = ({ t, first }: { t: Track; first: boolean }) => (
 /* The closing row under the pulled-back turntable: what to do next, and a way to play it again. */
 const OutroControls = ({ setPage, onEarlyAccess }: Pick<PageProps, "setPage" | "onEarlyAccess">) => {
   const { toggle, playing } = useSession();
+  const phase = usePhase();
   return (
     <>
-      <button type="button" className="dbtn pri" style={{ minHeight: 44, padding: "0 20px", fontSize: 14 }} onClick={() => onEarlyAccess?.()}>Request early access</button>
+      <button type="button" className="dbtn pri" style={{ minHeight: 44, padding: "0 20px", fontSize: 14 }} onClick={() => onEarlyAccess?.()}>{phase === "out" ? "Download Aestra" : phase === "countdown" ? "Get a note when it opens" : "Request early access"}</button>
       <a
         href="/download"
         onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; e.preventDefault(); setPage("download"); }}
