@@ -238,7 +238,8 @@ const assertHead = async (page, route) => {
     );
   }
 
-  if (route.path === "/" && head.title !== "Aestra") {
+  // The homepage title must lead with the name (it may go on to say what Aestra is: "Aestra: a free DAW for ...").
+  if (route.path === "/" && !head.title.startsWith("Aestra")) {
     throw new Error("/: homepage title lost the required \"Aestra\" title");
   }
 
