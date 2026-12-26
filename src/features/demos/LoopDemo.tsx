@@ -74,7 +74,7 @@ export const LoopDemo = () => {
                 </span>
                 <button
                   type="button"
-                  className="ml-auto"
+                  className="ml-auto demo-btn"
                   aria-pressed={muted.includes(row)}
                   aria-label={`Mute ${ROW_META[row].name}`}
                   onClick={() => change((s) => ({ ...s, muted: s.muted.includes(row) ? s.muted.filter((m) => m !== row) : [...s.muted, row] }), `${muted.includes(row) ? "Unmuted" : "Muted"} ${ROW_META[row].name.toLowerCase()}`)}

@@ -90,4 +90,6 @@
 }
 .dsel:hover { color: var(--daw-t1); border-bottom-color: var(--daw-accent); }
 .dsel:focus-visible { outline: 2px solid var(--daw-accent); outline-offset: 2px; }
+/* Reset buttons (inline all: unset) still need a visible focus ring; !important beats the inline reset. */
+.demo-btn:focus-visible, .hist-node:focus-visible { outline: 2px solid var(--daw-accent) !important; outline-offset: 2px; }
 .dsel option { background: var(--daw-control); color: var(--daw-t1); }

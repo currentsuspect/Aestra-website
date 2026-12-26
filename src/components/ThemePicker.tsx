@@ -141,20 +141,16 @@ export const ThemePicker = memo(({ showName = true }: { showName?: boolean }) =>
         aria-label={`Theme: ${family}, ${choice.mode === "hc" ? "high contrast" : choice.mode}. Change theme`}
         onClick={() => setOpen((v) => !v)}
       >
-        <Swatch id={resolved} />
+        <Swatch id={resolved} size={showName ? 14 : 18} />
         {showName && <span className="hidden lg:inline">{family}</span>}
         <ChevronDown className={`w-3.5 h-3.5 text-dim transition-transform duration-150 ${open ? "rotate-180" : ""}`} aria-hidden="true" />
       </button>
       <div
         ref={card}
         id={id}
-        role="dialog"
         aria-label="Theme"
         hidden={!open}
         className="tp-card absolute right-0 top-[calc(100%+8px)] z-[60] w-[19rem] p-2"
-        onKeyDown={(e) => {
-          if (e.key === "Enter") setOpen(false);
-        }}
       >
         <ThemeControls layout="menu" />
         <p className="m-0 mt-3 px-2 pb-1 text-[12px] leading-snug text-dim">

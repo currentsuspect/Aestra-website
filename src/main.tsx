@@ -18,7 +18,7 @@ if (typeof modelContext?.provideContext === "function") {
         inputSchema: {
           type: "object",
           properties: {
-            path: { type: "string", description: "Path to navigate to, e.g. /features, /pricing, /docs, /downloads" }
+            path: { type: "string", description: "Path to navigate to, e.g. /features, /pricing, /docs, /download" }
           },
           required: ["path"]
         },
@@ -32,7 +32,7 @@ if (typeof modelContext?.provideContext === "function") {
         inputSchema: { type: "object", properties: {} },
         execute: () => ({
           name: "Aestra",
-          description: "A next-generation DAW with AI-native features",
+          description: "A free, lightweight app for making music, built to run well on old laptops. Eleven effects come in the box. In alpha on Windows and Linux.",
           url: "https://www.aestra.studio",
           docs: "https://www.aestra.studio/docs",
           pricing: "https://www.aestra.studio/pricing",

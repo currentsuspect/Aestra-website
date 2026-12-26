@@ -1,0 +1,261 @@
+/* ── Blueprint (src/docs/blueprint/Blueprint.tsx) ──────────────────────
+   Linework is the theme's accent on the page's well, at low strength: a
+   drawing of the app, not an effect laid over it. One hairline weight,
+   one accent, no glows. */
+
+.bp { --bp-ease: var(--ease-out); --bp-dur: 420ms; }
+
+.bp-layout { position: relative; display: grid; gap: 2rem; }
+@media (min-width: 1024px) {
+  .bp-layout { grid-template-columns: minmax(0, 8.4fr) minmax(0, 3.6fr); gap: 3.5rem; align-items: start; }
+}
+
+.bp-frame { min-width: 0; }
+
+.bp-stage {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--color-well);
+  outline: 1px solid var(--color-border-2);
+  outline-offset: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Linework: the theme's accent, shown through the mask drawn from the capture. */
+.bp-lines {
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent);
+  opacity: 0;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  transition: opacity 400ms ease;
+  pointer-events: none;
+}
+.bp-lines[data-ready] { opacity: 0.52; }
+:root[data-theme$="-light"] .bp-lines[data-ready] { opacity: 0.66; }
+:root[data-theme$="-hc"] .bp-lines[data-ready] { opacity: 1; }
+/* If the pixels can't be read, a quiet monochrome capture stands in. */
+.bp-stage img.bp-lines-fallback { filter: grayscale(1); opacity: 0.35; }
+
+.bp-stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+.bp-real {
+  transition: clip-path var(--bp-dur) var(--bp-ease), opacity 260ms ease;
+  will-change: clip-path;
+}
+
+/* The chosen part's frame: one accent hairline, drawn just outside the real pixels. */
+.bp-sel {
+  position: absolute;
+  pointer-events: none;
+  outline: 1px solid var(--color-accent);
+  outline-offset: 0;
+  transition: left var(--bp-dur) var(--bp-ease), top var(--bp-dur) var(--bp-ease),
+              width var(--bp-dur) var(--bp-ease), height var(--bp-dur) var(--bp-ease);
+  animation: bpSelIn var(--bp-dur) var(--bp-ease);
+}
+@keyframes bpSelIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ── Parts: quiet corner marks at rest, a dashed outline on hover ── */
+.bp-part {
+  position: absolute;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 0;
+  transition: background-color var(--dur-fast) ease;
+}
+.bp-part::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px dashed transparent;
+  transition: border-color var(--dur-fast) ease;
+  pointer-events: none;
+}
+.bp-part:hover { background: color-mix(in srgb, var(--color-accent) 7%, transparent); }
+.bp-part:hover::after { border-color: color-mix(in srgb, var(--color-accent) 70%, transparent); }
+.bp-part:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; z-index: 2; }
+.bp-part[aria-pressed="true"],
+.bp-part[aria-pressed="true"]:hover { background: transparent; }
+.bp-part[aria-pressed="true"]::after { border-color: transparent; }
+
+.bp-tick {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-color: color-mix(in srgb, var(--color-accent) 55%, transparent);
+  border-style: solid;
+  border-width: 0;
+  pointer-events: none;
+  transition: border-color var(--dur-fast) ease, opacity var(--dur-fast) ease;
+}
+.bp-tick[data-c="tl"] { left: 0; top: 0; border-left-width: 1px; border-top-width: 1px; }
+.bp-tick[data-c="tr"] { right: 0; top: 0; border-right-width: 1px; border-top-width: 1px; }
+.bp-tick[data-c="bl"] { left: 0; bottom: 0; border-left-width: 1px; border-bottom-width: 1px; }
+.bp-tick[data-c="br"] { right: 0; bottom: 0; border-right-width: 1px; border-bottom-width: 1px; }
+.bp-part:hover .bp-tick { border-color: var(--color-accent); }
+.bp-part[aria-pressed="true"] .bp-tick { opacity: 0; }
+
+/* The part's number, shown on hover and focus: a dimension label, not a badge. */
+.bp-num {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  transform: translateY(-3px);
+  padding: 1px 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  color: var(--color-accent);
+  background: var(--color-well);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) ease;
+  white-space: nowrap;
+}
+.bp-part[data-edge="top"] .bp-num { bottom: auto; top: 100%; transform: translateY(3px); }
+.bp-part:hover .bp-num,
+.bp-part:focus-visible .bp-num { opacity: 1; }
+.bp-part[aria-pressed="true"] .bp-num { opacity: 0; }
+@media (max-width: 639px) { .bp-num, .bp-tick { display: none; } }
+
+.bp-caption {
+  margin-top: 0.85rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.bp-reset {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: var(--color-muted);
+  text-decoration: underline;
+  text-decoration-color: var(--color-border-3);
+  text-underline-offset: 4px;
+}
+.bp-reset:hover { color: var(--color-fg); }
+
+/* ── The hairline from the part to its note (wide screens) ── */
+.bp-leader {
+  position: absolute;
+  height: 1px;
+  /* Quieter while it crosses the drawing, so it never sits on top of other parts. */
+  background: linear-gradient(to right,
+    color-mix(in srgb, var(--color-accent) 22%, transparent) 0 var(--bp-inside, 0px),
+    color-mix(in srgb, var(--color-accent) 55%, transparent) var(--bp-inside, 0px));
+  pointer-events: none;
+  transition: top var(--bp-dur) var(--bp-ease), left var(--bp-dur) var(--bp-ease), width var(--bp-dur) var(--bp-ease);
+  z-index: 1;
+}
+.bp-leader::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  background: var(--color-accent);
+}
+
+/* ── The note ── */
+.bp-note {
+  min-width: 0;
+  transition: transform var(--dur-spring) var(--ease-spring);
+}
+.bp-note-in { animation: bpNoteIn 320ms var(--ease-out); }
+@keyframes bpNoteIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.bp-ident { margin: 0 0 0.9rem; color: var(--color-accent); }
+.bp-title {
+  margin: 0 0 1rem;
+  font-stretch: 62%;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.92;
+  font-size: clamp(1.9rem, 1.4rem + 1.2vw, 2.6rem);
+  color: var(--color-fg);
+}
+.bp-body {
+  margin: 0 0 0.85rem;
+  color: var(--color-fg-muted);
+  font-size: 15.5px;
+  line-height: 1.62;
+  text-align: left;
+  hyphens: manual;
+}
+
+.bp-meta { margin: 1.5rem 0 0; padding: 0; border-top: 1px solid var(--color-border); }
+.bp-meta > div {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--color-border);
+  align-items: baseline;
+}
+.bp-meta dt { margin: 0; }
+.bp-meta dd { margin: 0; font-size: 14px; line-height: 1.6; color: var(--color-fg-muted); }
+.bp-item { white-space: nowrap; }
+.bp-dot { color: var(--color-dim); margin: 0 0.45rem; }
+.bp-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--color-fg);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--color-border-3);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color var(--dur-fast) ease, text-decoration-color var(--dur-fast) ease;
+}
+.bp-link:hover { color: var(--color-accent); text-decoration-color: currentColor; }
+.bp-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.bp-soon { color: var(--color-dim); }
+
+/* The intro's list of parts: a ledger, numbered like the drawing. */
+.bp-index { list-style: none; margin: 1.6rem 0 0; padding: 0; border-top: 1px solid var(--color-border); columns: 2; column-gap: 1.5rem; }
+.bp-index li { break-inside: avoid; border-bottom: 1px solid var(--color-border); }
+.bp-index-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+  width: 100%;
+  padding: 0.5rem 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 14px;
+  color: var(--color-fg-muted);
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--dur-fast) ease;
+}
+.bp-index-row:hover { color: var(--color-fg); }
+.bp-index-row:hover .readout { color: var(--color-accent); }
+.bp-index-row:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bp-real, .bp-sel, .bp-leader, .bp-note { transition: none; }
+  .bp-note-in, .bp-sel { animation: none; }
+}

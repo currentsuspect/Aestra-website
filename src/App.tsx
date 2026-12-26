@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useCallback, useRef, lazy, Suspense } from "react";
 import { Navbar } from "./components/Navbar";
 import { EarlyAccessModal } from "./components/EarlyAccessModal";
+import { LaunchPage } from "./launch/LaunchPage";
+import { usePhase } from "./launch/clock";
 import { ToastProvider } from "./components/Toast";
 import { Footer } from "./components/Footer";
 import { LoadingFallback } from "./components/ui";
@@ -34,6 +36,7 @@ const About = lazy(() => routeLoaders.about().then(m => ({ default: m.About })))
 const Roadmap = lazy(() => routeLoaders.roadmap().then(m => ({ default: m.Roadmap })));
 const PluginsPage = lazy(() => routeLoaders.plugins().then(m => ({ default: m.Plugins })));
 const Recovery = lazy(() => routeLoaders.recovery().then(m => ({ default: m.Recovery })));
+const Donate = lazy(() => routeLoaders.donate().then(m => ({ default: m.Donate })));
 const NotFound = lazy(() => import("./pages/NotFound").then(m => ({ default: m.NotFound })));
 
 const PageLoader = () => <LoadingFallback />;
@@ -44,6 +47,14 @@ const LazyPage = ({ children }: { children: React.ReactNode }) => (
 
 const scrollOpts: ScrollIntoViewOptions = prefersReducedMotion() ? { behavior: "auto" } : { behavior: "smooth" };
 
+const queryHash = (hash: string) => {
+  try {
+    return document.querySelector(hash);
+  } catch {
+    return null;
+  }
+};
+
 export const App = () => {
   const [page, setPage] = useState(() => resolvePage(window.location.pathname));
   useTheme();
@@ -53,7 +64,7 @@ export const App = () => {
   // should restore the user's previous scroll position automatically.
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
-      window.history.scrollRestoration = 'manual';
+      window.history.scrollRestoration = 'auto';
     }
   }, []);
 
@@ -66,7 +77,7 @@ export const App = () => {
     const path = PAGE_PATHS[pageId] || "/";
     const url = `https://www.aestra.studio${path === "/" ? "/" : path}`;
     const ogType = PAGE_OG_TYPES[pageId] || "website";
-    const ogImage = PAGE_OG_IMAGES[pageId] || "/og-image.png";
+    const ogImage = PAGE_OG_IMAGES[pageId] || "/og-image-2026-12.png";
     const ogImageAbs = `https://www.aestra.studio${ogImage}`;
     const robots = PAGE_ROBOTS[pageId] || "index, follow";
     const sectionTitle = PAGE_SECTION_TITLES[pageId] || "Home";
@@ -154,7 +165,7 @@ export const App = () => {
       // Retry until the lazy-loaded target exists.
       let attempts = 0;
       const tryScroll = () => {
-        const target = document.querySelector(hash);
+        const target = queryHash(hash);
         if (target) {
           target.scrollIntoView(scrollOpts);
           (target as HTMLElement).focus?.({ preventScroll: true });
@@ -174,10 +185,11 @@ export const App = () => {
     const handleClick = (e: MouseEvent) => {
       const target = (e.target as HTMLElement).closest("a[href^='#']");
       if (!target) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
       const hash = target.getAttribute("href");
       if (!hash || hash === "#") return;
       e.preventDefault();
-      const dest = document.querySelector(hash);
+      const dest = queryHash(hash);
       if (dest) {
         dest.scrollIntoView(scrollOpts);
         (dest as HTMLElement).focus?.({ preventScroll: true });
@@ -194,12 +206,32 @@ export const App = () => {
     window.history.pushState(null, "", path);
   }, []);
 
+  // Right after a download button is pressed, the donate page takes over (the download carries on in the background).
+  // The short wait lets the browser start the download before the page changes.
+  const handleDownloaded = useCallback((os: "windows" | "linux") => {
+    window.setTimeout(() => {
+      window.history.pushState(null, "", `/donate?from=${os}`);
+      setPage("donate");
+      window.scrollTo(0, 0);
+    }, 400);
+  }, []);
+
   const [earlyAccessOpen, setEarlyAccessOpen] = useState(false);
   const [earlyAccessPurpose, setEarlyAccessPurpose] = useState<EarlyAccessPurpose>("early-access");
+  // From 20 Dec early access is closed: the home page is the countdown, and every "early access" button leads to its
+  // launch-note form instead of the old dialog (shared/launch.ts).
+  const phase = usePhase();
+  const [heroCtaVisible, setHeroCtaVisible] = useState(false);
   const handleEarlyAccess = useCallback((purpose?: EarlyAccessPurpose) => {
+    if (phase !== "site" && (purpose ?? "early-access") === "early-access") {
+      if (window.location.pathname !== "/") { window.history.pushState(null, "", "/"); setPage("home"); }
+      if (phase === "countdown") window.setTimeout(() => document.getElementById("launch-notify")?.scrollIntoView({ behavior: scrollOpts.behavior, block: "center" }), 60);
+      else window.scrollTo({ top: 0, behavior: scrollOpts.behavior }); // launched: the downloads are at the top of the home page
+      return;
+    }
     setEarlyAccessPurpose(purpose ?? "early-access");
     setEarlyAccessOpen(true);
-  }, []);
+  }, [phase]);
 
   // A shared link can open the request form directly: aestra.studio/?alpha (or #early-access).
   useEffect(() => {
@@ -209,7 +241,7 @@ export const App = () => {
 
   const withShell = (content: React.ReactNode, navPage: string) => (
     <>
-      <Navbar activePage={navPage} setPage={handleSetPage} onEarlyAccess={handleEarlyAccess} />
+      <Navbar activePage={navPage} setPage={handleSetPage} onEarlyAccess={handleEarlyAccess} hideEarlyAccess={heroCtaVisible} earlyAccessLabel={phase === "site" ? undefined : phase === "out" ? "Download" : "Notify me"} />
       {content}
       <Footer setPage={handleSetPage} />
     </>
@@ -218,10 +250,11 @@ export const App = () => {
   const renderPage = () => {
     switch (page) {
       case "home":
+        if (phase !== "site") return withShell(<LaunchPage phase={phase} onDownloaded={handleDownloaded} />, "home");
         return (
           <>
-            <Navbar activePage="home" setPage={handleSetPage} onEarlyAccess={handleEarlyAccess} />
-            <Hero setPage={handleSetPage} onEarlyAccess={handleEarlyAccess} />
+            <Navbar activePage="home" setPage={handleSetPage} onEarlyAccess={handleEarlyAccess} hideEarlyAccess={heroCtaVisible} />
+            <Hero setPage={handleSetPage} onEarlyAccess={handleEarlyAccess} onHeroCtaVisibility={setHeroCtaVisible} />
             <Details setPage={handleSetPage} />
             <Status setPage={handleSetPage} />
             <Principles />
@@ -245,7 +278,7 @@ export const App = () => {
       case "docs":
         return withShell(<LazyPage><Docs setPage={handleSetPage} /></LazyPage>, "docs");
       case "download":
-        return withShell(<LazyPage><Downloads setPage={handleSetPage} /></LazyPage>, "download");
+        return withShell(<LazyPage><Downloads setPage={handleSetPage} onEarlyAccess={handleEarlyAccess} onDownloaded={handleDownloaded} /></LazyPage>, "download");
       case "login":
       case "account":
         return withShell(<LazyPage><Dashboard setPage={handleSetPage} /></LazyPage>, "home");
@@ -273,6 +306,8 @@ export const App = () => {
         return withShell(<LazyPage><PluginsPage setPage={handleSetPage} /></LazyPage>, "plugins");
       case "recovery":
         return withShell(<LazyPage><Recovery setPage={handleSetPage} /></LazyPage>, "");
+      case "donate":
+        return withShell(<LazyPage><Donate setPage={handleSetPage} /></LazyPage>, "");
       default:
         return (
           <LazyPage>
@@ -292,7 +327,7 @@ export const App = () => {
     <ToastProvider>
       <div className="site-shell min-h-screen text-fg font-sans selection:bg-accent-soft">
         <EarlyAccessModal open={earlyAccessOpen} onClose={() => setEarlyAccessOpen(false)} purpose={earlyAccessPurpose} />
-        <main className="page-enter" id="main-content">
+        <main className="page-enter outline-none" id="main-content" tabIndex={-1}>
           {renderPage()}
         </main>
       </div>

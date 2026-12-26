@@ -110,11 +110,11 @@ export const AuditionDemo = () => {
     <Panel title="Audition · listen on" tag="Design preview">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3 px-3 sm:px-4 py-3" style={{ background: "var(--daw-chrome)", borderBottom: "1px solid var(--daw-border)" }}>
         <div className="flex overflow-hidden" style={{ border: "1px solid var(--daw-border)", borderRadius: 2 }} role="group" aria-label="Compare your mix with a reference">
-          <button type="button" aria-pressed={ab === "mix"} onClick={() => setAB("mix")}
+          <button type="button" className="demo-btn" aria-pressed={ab === "mix"} onClick={() => setAB("mix")}
             style={{ all: "unset", cursor: "pointer", padding: "7px 14px", fontSize: 11, fontWeight: 700, background: ab === "mix" ? "var(--daw-primary)" : "transparent", color: ab === "mix" ? "var(--daw-on-primary)" : "var(--daw-t3)" }}>
             A · Mix
           </button>
-          <button type="button" aria-pressed={ab === "ref"} onClick={() => setAB("ref")}
+          <button type="button" className="demo-btn" aria-pressed={ab === "ref"} onClick={() => setAB("ref")}
             style={{ all: "unset", cursor: "pointer", padding: "7px 14px", fontSize: 11, fontWeight: 700, background: ab === "ref" ? "var(--daw-warn)" : "transparent", color: ab === "ref" ? "var(--daw-chrome)" : "var(--daw-t3)" }}>
             B · Ref
           </button>
@@ -144,6 +144,7 @@ export const AuditionDemo = () => {
               <button
                 key={p}
                 type="button"
+                className="demo-btn"
                 aria-pressed={active}
                 onClick={() => pick(p)}
                 style={{ all: "unset", boxSizing: "border-box", width: "100%", display: "grid", gridTemplateColumns: "34px 1fr auto", gap: 12, alignItems: "center", padding: "10px 12px", borderRadius: 2, cursor: "pointer", background: active ? "var(--daw-raised)" : "transparent" }}

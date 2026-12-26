@@ -66,7 +66,7 @@ export function useInView(options?: IntersectionObserverInit) {
 // Resolve page from URL path
 const VALID_PAGES = new Set([
   "features", "pricing", "changelog", "docs", "download", "plugins",
-  "login", "account", "privacy", "terms", "about", "roadmap", "recovery",
+  "login", "account", "privacy", "terms", "about", "roadmap", "recovery", "donate",
 ]);
 
 export const resolvePage = (path: string): string => {
@@ -79,10 +79,10 @@ export const detectOS = (): string => {
   if (typeof navigator === "undefined") return "";
   const ua = navigator.userAgent;
   if (ua.includes("Windows")) return "Windows";
-  if (ua.includes("Mac OS X") || ua.includes("macOS")) return "macOS";
-  if (ua.includes("Linux") && !ua.includes("Android")) return "Linux";
   if (/iPad|iPhone|iPod/.test(ua)) return "iOS";
   if (ua.includes("Android")) return "Android";
+  if (ua.includes("Mac OS X") || ua.includes("macOS")) return "macOS";
+  if (ua.includes("Linux")) return "Linux";
   return "";
 };
 

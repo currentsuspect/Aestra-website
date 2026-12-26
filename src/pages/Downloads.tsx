@@ -1,10 +1,12 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
+import { DOWNLOAD_HOST } from "../../shared/launch";
 import { ArrowRight } from "lucide-react";
 import type { SVGProps } from "react";
 
 import { Badge } from "../components/ui";
 import { GitHubIcon } from "../components/Icons";
 import { detectOS } from "../lib";
+import { clockState, isPreview, syncWithServer, useLaunchClock, usePhase } from "../launch/clock";
 import type { PageProps } from "../types";
 
 const WinIcon = (props: SVGProps<SVGSVGElement>) => (
@@ -22,29 +24,62 @@ const LinuxIcon = (props: SVGProps<SVGSVGElement>) => (
 );
 
 const REPO = "https://github.com/currentsuspect/Aestra";
-const BUILD_DOCS = `${REPO}#build`;
+const BUILD_DOCS = `${REPO}/blob/main/docs/getting-started/building.md`;
 
-export const Downloads = ({ setPage }: PageProps) => {
+/*
+ * Until it is 25 December where the visitor is, the Windows and Linux rows point at building from source, as before.
+ * From then on they are the beta's installers, served from Cloudflare (update.aestra.studio, see api/launch.ts).
+ * A row becomes a download only once the server sends its link, so the device clock alone never opens a download,
+ * and a platform whose build isn't up yet keeps the build-from-source link and says the installer is on its way.
+ * Preview links (not on www) use the real addresses so the page can be tried before launch.
+ */
+export const Downloads = ({ setPage, onEarlyAccess, onDownloaded }: PageProps) => {
   const currentOS = useMemo(() => detectOS(), []);
+  const phase = usePhase();
+  const { downloads } = useLaunchClock(60_000);
+  const out = phase === "out";
+
+  // The clock asks the server once; from the 25th, ask again until both links are here (as the home page does).
+  useEffect(() => {
+    if (!out) return;
+    let tries = 0;
+    void syncWithServer();
+    const id = window.setInterval(() => {
+      const d = clockState().downloads;
+      if ((d?.windows && d?.linux) || ++tries > 60) window.clearInterval(id); else void syncWithServer();
+    }, 5000);
+    return () => window.clearInterval(id);
+  }, [out]);
+
+  const winUrl = out ? downloads?.windows ?? (isPreview ? `${DOWNLOAD_HOST}/download/windows` : null) : null;
+  const linuxUrl = out ? downloads?.linux ?? (isPreview ? `${DOWNLOAD_HOST}/download/linux` : null) : null;
+  const waiting = "The installer is going up now; check back in a few minutes. Until then you can build it from source.";
+  const meta = downloads ? [downloads.version, downloads.sizeMb && `${downloads.sizeMb} MB`].filter(Boolean).join(" · ") : "";
 
   const builds = [
     {
-      id: "Linux",
-      os: "Linux",
-      arch: "x86_64",
-      icon: LinuxIcon,
-      status: "The app builds, and its tests run automatically on every change. Built and tested most here.",
-      href: BUILD_DOCS,
-      cta: "Build from source",
-    },
-    {
       id: "Windows",
       os: "Windows",
-      arch: "x64",
+      arch: winUrl ? "x64 · Setup" : "x64",
       icon: WinIcon,
-      status: "The app builds with MSVC. Alpha builds are newer here and have been on fewer machines.",
-      href: BUILD_DOCS,
-      cta: "Build from source",
+      status: winUrl
+        ? "Installs just for you, no admin prompt. Windows 10 and 11."
+        : out ? waiting : "The installer opens here on 25 December. Until then you can build it with MSVC.",
+      href: winUrl ?? BUILD_DOCS,
+      cta: winUrl ? "Download for Windows" : "Build from source",
+      external: !winUrl,
+    },
+    {
+      id: "Linux",
+      os: "Linux",
+      arch: linuxUrl ? "x86_64 · AppImage" : "x86_64",
+      icon: LinuxIcon,
+      status: linuxUrl
+        ? "One file. Make it executable, then double-click it."
+        : out ? waiting : "The AppImage opens here on 25 December. Until then you can build it; it's built and tested most here.",
+      href: linuxUrl ?? BUILD_DOCS,
+      cta: linuxUrl ? "Download for Linux" : "Build from source",
+      external: !linuxUrl,
     },
     {
       id: "Source",
@@ -54,9 +89,12 @@ export const Downloads = ({ setPage }: PageProps) => {
       status: "Read the code, build it, and check this site's claims against it.",
       href: REPO,
       cta: "View source",
+      external: true,
     },
   ] as const;
 
+  // Your own platform first, once it is something to download.
+  const ordered = out && currentOS === "Linux" ? [builds[1], builds[0], builds[2]] : builds;
   const isCurrent = (id: string) => id === currentOS;
 
   return (
@@ -72,32 +110,45 @@ export const Downloads = ({ setPage }: PageProps) => {
         <div className="mb-12">
           <p className="kicker mb-4">Downloads</p>
           <h1 className="display text-4xl sm:text-5xl md:text-6xl text-fg mb-4">
-            Build Aestra.
+            {out ? "Download Aestra." : "Aestra opens on 25 December."}
           </h1>
           <p className="text-muted text-base sm:text-lg max-w-xl leading-relaxed">
-            Aestra is in alpha. There&rsquo;s no public download yet: builds for
-            Windows and Linux go out by email in small batches. Request one with
-            the Early access button and I&rsquo;ll send it. You can also build it
-            yourself from the source.
+            {out
+              ? "The public beta. Free, for Windows and Linux."
+              : "The public beta is free, for Windows and Linux. The download buttons appear on this page at midnight on 25 December, your time."}
           </p>
+          {out && meta && <p className="mt-3 text-dim text-xs tabular-nums">{meta}</p>}
+          {out && !downloads && isPreview && (
+            <p className="mt-3 text-dim text-xs">Preview: the buttons below use the real download addresses.</p>
+          )}
+          {!out && onEarlyAccess && (
+            <button type="button" onClick={() => onEarlyAccess()} className="btn btn-accent h-10 px-5 text-sm mt-6">
+              Get a note when it opens
+            </button>
+          )}
           {currentOS === "macOS" && (
             <p className="mt-4 text-[13px] text-muted leading-relaxed max-w-xl">
               You&rsquo;re on macOS. Aestra doesn&rsquo;t run on macOS: the app can&rsquo;t
               open a window there yet, and macOS is planned for 2027. I&rsquo;d rather
-              tell you now than have you find out after a build.
+              tell you now than have you find out after a download.
             </p>
           )}
         </div>
 
         <ul className="bg-surface overflow-hidden">
-          {builds.map((build, i) => {
+          {ordered.map((build) => {
             const Icon = build.icon;
             return (
-              <li key={i} className="border-b border-border/80 last:border-b-0">
+              <li key={build.id} className="border-b border-border/80 last:border-b-0">
                 <a
                   href={build.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...(build.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  onClick={(e) => {
+                    // A plain click on an installer starts the download, then the donate page follows.
+                    if (build.external || build.id === "Source" || !onDownloaded) return;
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                    onDownloaded(build.id === "Windows" ? "windows" : "linux");
+                  }}
                   className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-5 sm:p-6 hover:bg-surface-2/40 transition-colors"
                 >
                   <div className="flex items-center gap-4 min-w-0">
@@ -114,7 +165,7 @@ export const Downloads = ({ setPage }: PageProps) => {
                       {isCurrent(build.id) && (
                         <Badge>Your platform</Badge>
                       )}
-                      <span className="inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg text-sm font-medium bg-surface-2 text-fg border border-border whitespace-nowrap">
+                      <span className={`inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg text-sm font-medium whitespace-nowrap ${out && !build.external && (isCurrent(build.id) || !currentOS) ? "btn-accent" : "bg-surface-2 text-fg border border-border"}`}>
                         {build.cta} <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                       </span>
                     </div>
@@ -124,11 +175,25 @@ export const Downloads = ({ setPage }: PageProps) => {
           })}
         </ul>
 
-        <div className="mt-12 text-[13px] text-muted leading-relaxed max-w-2xl">
-          Every change is built and tested automatically, but nothing gets packaged
-          into an installer, so there's nothing to download on any platform yet.
-          To build it you need CMake and a C++17 compiler. The README on GitHub has
-          the steps for Linux and Windows.
+        <div className="mt-12 text-[13px] text-muted leading-relaxed max-w-2xl space-y-3">
+          {out ? (
+            <>
+              <p>
+                On Windows, if a blue &ldquo;Windows protected your PC&rdquo; box appears, choose More info, then Run
+                anyway. The beta isn&rsquo;t signed yet, so Windows hasn&rsquo;t seen it before.
+              </p>
+              <p>
+                On Linux, right-click the AppImage, open Properties and allow it to run as a program, or run
+                <code className="font-mono text-fg mx-1">chmod +x Aestra-*.AppImage</code>in a terminal. Then double-click it.
+              </p>
+              <p>On Windows, Aestra updates itself from Settings. The AppImage can&rsquo;t change itself, so get the next one from this page.</p>
+            </>
+          ) : (
+            <p>
+              Every change is built and tested automatically. To build it yourself you need CMake and a C++17
+              compiler. The README on GitHub has the steps for Linux and Windows.
+            </p>
+          )}
         </div>
       </div>
     </div>

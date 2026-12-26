@@ -27,3 +27,10 @@ export const loadPreview = async (version: string, text: string): Promise<Scene 
   const file = (SCENE_FILE as Record<string, SceneFile>)[key];
   return file ? (await FILES[file]())[key] : undefined;
 };
+
+/** Warms the scene chunk for one entry without awaiting it: called on hover/focus intent and when the
+    section nears the viewport, so the click that opens a row renders its preview at once instead of
+    fetching (production) or transforming (dev) the scene module on the spot. */
+export const prefetchPreview = (version: string, text: string): void => {
+  void loadPreview(version, text).catch(() => {});
+};

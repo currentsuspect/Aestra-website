@@ -1,14 +1,14 @@
 import React from "react";
-import { ArrowRight } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { Button, FadeIn } from "../components/ui";
-import { SleeveArt } from "../components/SleeveArt";
 import type { PageProps } from "../types";
+import { usePhase } from "../launch/clock";
 
-/* Pricing, set as a record: the sleeve up top, Side A (Core), Side B
-   (Supporter), a numbered first pressing (Founding Supporters) and the
-   credits (what each side includes). FD-57: Aestra and its plugins are
+/* Pricing: the whole DAW is free :), then Free (Core) and Supporter
+   side by side, the row-by-row credits, and Founding Supporters last.
+   FD-57: Aestra and its plugins are
    free; Supporter pays only for what costs money to run. FD-58: Founding
-   Supporters, KES 300 by M-Pesa, hosted Muse priced separately. The tiers
+   Supporters, KES 300 by M-Pesa. Dec 2026: Supporter includes an AI + storage quota; heavier use is bought on the side. The tiers
    and comparison data below are the single source; the layout is only
    dressing. */
 
@@ -35,20 +35,19 @@ const tiers = [
     name: "Supporter",
     price: "$5",
     sub: "/ month",
-    annual: "or $50 / year · KES 300 / month by M-Pesa",
-    tagline: "Pays for what costs us money to run, and the work that keeps Aestra going.",
+    annual: "$50/yr",
+    tagline: "For services that cost money every month while you use them.",
     cta: "Notify me when Supporter launches",
     features: [
       "Everything in Core",
-      "Development updates and a feedback channel",
-      "Your name in the app credits, if you want it",
+      "Priority when voting on features",
     ],
     planned: [
-      "Host shared projects: everyone you invite joins free",
-      "A copy of your projects and versions kept online",
-      "Listen links for a version, with timed comments",
-      "Your library and settings on every computer you use",
+      "Hosting and storage for your online backups",
+      "AI features, once I start offering them",
+      "Hosted collaboration: hosting a session costs money, so that part is paid",
     ],
+    note: "This might include, but isn't limited to, the above. Supporters also get priority when voting on features, because they're directly helping fund Aestra. That doesn't mean you skip the line. If someone on the free tier asks for something genuinely new, it can still win. It means I'll look at yours first. What gets built is still decided by how much the feature is worth, and I think that's a fair trade.",
   },
 ];
 
@@ -85,25 +84,24 @@ const compareGroups: { label: string; rows: [string, boolean, boolean][] }[] = [
     rows: [
       ["Muse, help on your computer",       true, true],
       ["Join an invited shared project",    true, true],
-      ["Host a shared project",             false, true],
-      ["Projects and versions kept online", false, true],
-      ["Listen links with timed comments",  false, true],
-      ["Sync across computers",             false, true],
+      ["Online backups (hosting and storage)", false, true],
+      ["AI features on the servers, with a quota", false, true],
+      ["Hosted collaboration",              false, true],
     ],
   },
   {
     label: "Support",
     rows: [
-      ["Development updates and feedback channel", false, true],
-      ["Name in app credits (opt-in)",     false, true],
+      ["Priority when voting on features",  false, true],
     ],
   },
 ];
 
 const FOUNDING_POINTS = [
   "A numbered Founding Supporter badge, yours permanently",
-  "A one-time chip-in or a Supporter plan both count. Supporters also get their first year at the annual price",
-  "Your name in the app credits, if you want it",
+  "Your name on the release page or in the hall of fame, if you want it",
+  "First go at testing new features, while they're still early",
+  "Your first year at the annual price, when you become a Supporter",
 ];
 
 const Mark = ({ on }: { on: boolean }) =>
@@ -112,114 +110,115 @@ const Mark = ({ on }: { on: boolean }) =>
     : <span className="font-mono text-[13px] text-faint" aria-label="Not included">—</span>;
 
 const GRID = "grid grid-cols-[minmax(0,1fr)_72px_88px] sm:grid-cols-[minmax(0,1fr)_130px_150px]";
+const GRID_SM = "grid grid-cols-[minmax(0,1fr)_64px_80px] sm:grid-cols-[minmax(0,1fr)_76px_92px]";
 
-const SIDE = { Core: "A", Supporter: "B" } as const;
-
-/* A record sliding out of the sleeve: grooves, and a label with the two sides. */
-const Record = () => (
-  <div
-    aria-hidden="true"
-    className="hidden lg:block absolute z-0 top-[4%] -right-[50%] w-[92%] aspect-square rounded-full"
-    style={{ background: "repeating-radial-gradient(circle at center, var(--daw-bed) 0 2px, var(--daw-control) 2px 3px)" }}
-  >
-    <div className="absolute left-[34%] top-[34%] w-[32%] h-[32%] rounded-full bg-accent-fill font-mono text-[10px] font-semibold leading-[1.6] uppercase tracking-[0.1em] text-on-accent">
-      <span className="hidden xl:block absolute left-1/2 top-1/2 -translate-y-1/2 pl-2.5 whitespace-nowrap">Side A<br />Side B</span>
-    </div>
-    <span className="absolute left-1/2 top-1/2 w-[6px] h-[6px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--daw-bed)] ring-1 ring-[var(--daw-t3)]" />
-  </div>
-);
-
-export const Pricing = ({ setPage, onEarlyAccess }: PageProps) => (
+export const Pricing = ({ setPage, onEarlyAccess }: PageProps) => {
+  const phase = usePhase();
+  return (
   <div className="pt-28 sm:pt-32 pb-24 sm:pb-32 min-h-screen px-5 sm:px-6">
     <div className="max-w-[1320px] mx-auto">
-      {/* Sleeve */}
-      <div className="grid lg:grid-cols-12 gap-10 lg:gap-6 items-end">
-        <FadeIn className="lg:col-span-4 relative">
-          <Record />
-          <div className="relative z-10">
-            <SleeveArt label="Pricing · 2 sides" />
-          </div>
-        </FadeIn>
-        <FadeIn delay={0.08} className="lg:col-span-6 lg:col-start-7 grid gap-6 pb-2">
-          <p className="readout m-0">Pricing</p>
-          <h1 className="display text-[clamp(3rem,1.6rem+5vw,7rem)] m-0">The whole DAW is free.</h1>
-          <p className="m-0 text-muted text-[17px] leading-relaxed max-w-[46ch]">
-            No export limit, no time limit, no watermark, and every plugin Aestra makes comes
-            with it. Side A is the app. Side B pays for the things that cost us money each time
-            they're used, like hosting a project you share.
-          </p>
-        </FadeIn>
-      </div>
+      <FadeIn className="text-center">
+        <p className="readout m-0">Pricing</p>
+        <h1 className="display text-[clamp(3rem,1.6rem+5vw,7rem)] m-0 mt-4">The whole DAW is free :)</h1>
+      </FadeIn>
 
-      {/* Sides */}
-      {tiers.map((t) => {
-        const side = SIDE[t.name as keyof typeof SIDE];
-        return (
-          <section key={t.name} className="pt-20 sm:pt-24" aria-labelledby={`side-${side}`}>
-            <div className="border-t border-border-2 grid lg:grid-cols-12 gap-3 lg:gap-6 py-5 border-b border-border items-baseline">
-              <span className="readout lg:col-span-2 !text-accent">Side {side}</span>
-              <h2 id={`side-${side}`} className="display-2 lg:col-span-4 text-[clamp(1.8rem,1.2rem+1.8vw,2.6rem)] m-0">{t.name}</h2>
-              <p className="lg:col-span-6 m-0 text-muted text-[15px] leading-relaxed">{t.tagline}</p>
+      {/* Free and Supporter, side by side */}
+      <div className="mt-14 mx-auto grid w-full max-w-[1100px] lg:grid-cols-2 gap-8 items-start">
+        {tiers.map((t) => (
+          <article
+            key={t.name}
+            aria-labelledby={`tier-${t.name}`}
+            className={
+              t.name === "Supporter"
+                ? "flex flex-col border border-[var(--color-accent)] bg-[var(--color-accent-soft)] p-6 sm:p-8"
+                : "flex flex-col border border-border-2 bg-surface p-6 sm:p-8"
+            }
+          >
+            <p className="readout m-0">{t.name}</p>
+            <div className="mt-4 flex items-baseline gap-3">
+              <strong className="display text-[5rem] leading-none">{t.price}</strong>
+              <span className="text-muted text-[15px]">{t.sub}</span>
+              {t.annual && <span className="font-mono text-[13px] tracking-[0.06em] text-accent">{t.annual}</span>}
             </div>
-
-            <FadeIn className="grid lg:grid-cols-12 gap-x-6 gap-y-8 py-8">
-              <div className="lg:col-span-5">
-                <div className="flex items-baseline gap-3">
-                  <strong className="display text-[5.5rem] leading-none">{t.price}</strong>
-                  <span className="text-muted text-[15px]">{t.sub}</span>
-                </div>
-                {t.annual && <p className="readout mt-2 !text-accent">{t.annual}</p>}
-                <div className="mt-7">
-                  <Button
-                    size="lg"
-                    variant={t.name === "Supporter" ? "primary" : "secondary"}
-                    onClick={() => onEarlyAccess?.(t.name === "Supporter" ? "supporter-notify" : "early-access")}
-                    className="justify-between w-full sm:w-auto sm:min-w-[19rem]"
-                  >
-                    {t.cta} <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </Button>
-                </div>
+            <p className="mt-4 mb-0 text-muted text-[15px] leading-relaxed">{t.tagline}</p>
+            <div className="mt-7">
+              <Button
+                size="lg"
+                variant={t.name === "Supporter" ? "primary" : "secondary"}
+                onClick={() => onEarlyAccess?.(t.name === "Supporter" ? "supporter-notify" : "early-access")}
+                className="justify-center w-full text-center"
+              >
+                {t.name === "Supporter" || phase === "site" ? t.cta : phase === "out" ? "Download Aestra" : "Get a note when it opens"}
+              </Button>
+            </div>
+            <details className="tier-details mt-8 border-t border-border">
+              <summary className="flex cursor-pointer list-none items-center justify-between py-4">
+                <span className="text-fg text-[15px] font-medium">What you get</span>
+                <ChevronDown className="tier-chevron w-4 h-4 text-muted" aria-hidden="true" />
+              </summary>
+            <ol className="m-0 p-0 list-none border-t border-border">
+              {t.features.map((f) => (
+                <li key={f} className="py-3.5 border-b border-border">
+                  <span className="text-fg text-[16px] leading-snug">{f}</span>
+                </li>
+              ))}
+              {t.planned.map((f) => (
+                <li key={f} className="flex items-baseline justify-between gap-4 py-3.5 border-b border-border">
+                  <span className="text-muted text-[16px] leading-snug">{f}</span>
+                  <span className="readout !text-faint whitespace-nowrap">Not built yet</span>
+                </li>
+              ))}
+            </ol>
+            {"note" in t && t.note && (
+              <p className="mt-6 mb-0 text-muted text-[15px] leading-relaxed">{t.note}</p>
+            )}
+            </details>
+          </article>
+        ))}
+      </div>
+      {/* Credits */}
+      <section className="mt-24 sm:mt-32">
+        <div className="border-t border-border-2 py-5">
+          <h2 className="display-2 text-[clamp(1.8rem,1.2rem+1.8vw,2.6rem)] m-0">Who gets what</h2>
+        </div>
+        <div className="border-t border-b border-[var(--color-border-2)]">
+          <div className={`${GRID} border-b border-border py-3 items-baseline`}>
+            <span className="readout">Feature</span>
+            <span className="text-center"><span className="block text-fg text-[14px] font-semibold">Core</span><span className="readout !text-[10px]">$0</span></span>
+            <span className="text-center"><span className="block text-fg text-[14px] font-semibold">Supporter</span><span className="readout !text-[10px]">$5/mo</span></span>
+          </div>
+          <div className="grid lg:grid-cols-2 gap-x-12 items-start">
+            {[compareGroups.slice(0, 2), compareGroups.slice(2)].map((cols, ci) => (
+              <div key={ci}>
+                {cols.map((group) => (
+                  <div key={group.label}>
+                    <div className="readout !text-accent pt-5 pb-2 border-b border-border">{group.label}</div>
+                    {group.rows.map(([feat, core, sup]) => (
+                      <div key={feat} className={`${GRID_SM} py-2 border-b border-border items-baseline`}>
+                        <span className="text-fg text-[14px] leading-snug pr-3">{feat}</span>
+                        <span className="text-center"><Mark on={core} /></span>
+                        <span className="text-center"><Mark on={sup} /></span>
+                      </div>
+                    ))}
+                  </div>
+                ))}
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-              <ol className="lg:col-span-7 m-0 p-0 list-none border-t border-border">
-                {t.features.map((f, i) => (
-                  <li key={f} className="grid grid-cols-[44px_1fr_auto] gap-3 py-3.5 border-b border-border items-baseline">
-                    <span className="font-mono text-[11px] font-semibold text-dim">{side}{i + 1}</span>
-                    <span className="text-fg text-[16px] leading-snug">{f}</span>
-                    <span className="readout">On the record</span>
-                  </li>
-                ))}
-                {t.planned.map((f, i) => (
-                  <li key={f} className="grid grid-cols-[44px_1fr_auto] gap-3 py-3.5 border-b border-border items-baseline">
-                    <span className="font-mono text-[11px] font-semibold text-faint">{side}{t.features.length + i + 1}</span>
-                    <span className="text-muted text-[16px] leading-snug">{f}</span>
-                    <span className="readout !text-faint">Not built yet</span>
-                  </li>
-                ))}
-              </ol>
-            </FadeIn>
-          </section>
-        );
-      })}
-      <p className="mt-2 mb-0 text-muted text-[13.5px] leading-relaxed max-w-2xl">
-        Core needs no card. Supporter isn't on sale yet, and its online features aren't built, so there's no
-        storage amount to promise yet. Nothing online will ever touch the projects on your own computer. Muse
-        running on our servers will be priced on its own, because what it costs us depends on how much it's used.
-      </p>
-
-      {/* First pressing */}
-      <section className="mt-24 sm:mt-32" id="founding" aria-labelledby="pressing">
-        <div className="border-t border-border-2 grid lg:grid-cols-12 gap-3 lg:gap-6 py-5 border-b border-border items-baseline">
-          <span className="readout lg:col-span-2 !text-accent">First pressing</span>
-          <h2 id="pressing" className="display-2 lg:col-span-4 text-[clamp(1.8rem,1.2rem+1.8vw,2.6rem)] m-0">Founding Supporters.</h2>
-          <p className="lg:col-span-6 m-0 text-muted text-[15px] leading-relaxed">
-            The first 500 people to back Aestra get a numbered badge, with a one-time chip-in or as Supporters. Nothing is on sale yet.
+      {/* Founding — its own sunk block, last on the page */}
+      <section className="mt-24 sm:mt-32 border border-border-2 bg-[var(--color-well)] p-6 sm:p-10" id="founding" aria-labelledby="pressing">
+        <div className="grid lg:grid-cols-12 gap-5 lg:gap-6 lg:items-start">
+          <h2 id="pressing" className="display-2 lg:col-span-5 text-[clamp(1.8rem,1.2rem+1.8vw,2.6rem)] m-0">Founding Supporters.</h2>
+          <p className="lg:col-span-6 lg:col-start-7 m-0 text-muted text-[15px] leading-relaxed">
+            You get a numbered badge. If you want, your name goes on the release page or a hall of fame, so it's on record that you were there when Aestra was starting out and trying to get on its feet. You'll also get to test new features first, while they're still early, before they go out to everyone. The first 500 people to back Aestra get it, whether they donate once or become Supporters.
           </p>
         </div>
-        <FadeIn className="grid lg:grid-cols-12 gap-x-6 gap-y-8 py-8">
-          <div className="lg:col-span-5">
-            {/* The badge itself: a numbered sleeve sticker. */}
-            <div className="bg-well text-fg p-6 sm:p-7 max-w-[26rem] shadow-[inset_0_1px_3px_var(--color-shadow)]" role="img" aria-label="A Founding Supporter badge, numbered out of 500">
+        <div className="mt-10 grid lg:grid-cols-12 gap-x-6 gap-y-10">
+          <div className="lg:col-span-4">
+            <div className="bg-surface text-fg p-6 sm:p-7 max-w-[26rem] border border-border-2" role="img" aria-label="A Founding Supporter badge, numbered out of 500">
               <div className="flex items-start justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.12em] text-dim">
                 <span>aestra · founding supporter</span>
                 <span>digital</span>
@@ -228,67 +227,32 @@ export const Pricing = ({ setPage, onEarlyAccess }: PageProps) => (
                 No. <span className="text-accent">001</span><span className="text-dim"> / 500</span>
               </div>
               <div className="mt-10 flex items-end justify-between gap-4">
-                <strong className="display text-[3.2rem] leading-none" >$50</strong>
+                <strong className="display text-[3.2rem] leading-none">$50</strong>
                 <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-dim pb-1">first year</span>
               </div>
             </div>
-            <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-4">
-              <Button
-                size="lg"
-                onClick={() => { setPage("home"); setTimeout(() => { document.getElementById("founder-section")?.scrollIntoView({ behavior: "smooth" }); }, 100); }}
-                className="justify-between"
-              >
-                Join the waitlist <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Button>
-              <p className="m-0 text-muted text-[13.5px] leading-relaxed max-w-xs">
-                Badges go out when chip-ins and Supporter open. The waitlist only emails you when they do. It doesn't hold a number for you.
-              </p>
-            </div>
           </div>
-          <ol className="lg:col-span-7 m-0 p-0 list-none border-t border-border self-start">
-            {FOUNDING_POINTS.map((f, i) => (
-              <li key={f} className="grid grid-cols-[44px_1fr] gap-3 py-3.5 border-b border-border items-baseline">
-                <span className="font-mono text-[11px] font-semibold text-dim">F{i + 1}</span>
+          <ol className="lg:col-span-8 m-0 p-0 list-none grid sm:grid-cols-2 gap-x-8 self-start">
+            {FOUNDING_POINTS.map((f) => (
+              <li key={f} className="py-4 border-t border-border">
                 <span className="text-fg text-[16px] leading-snug">{f}</span>
               </li>
             ))}
           </ol>
-        </FadeIn>
-      </section>
-
-      {/* Credits */}
-      <section className="mt-24 sm:mt-32">
-        <div className="border-t border-border-2 grid lg:grid-cols-12 gap-3 lg:gap-6 py-5 items-baseline">
-          <span className="readout lg:col-span-2 !text-accent">Credits</span>
-          <h2 className="display-2 lg:col-span-4 text-[clamp(1.8rem,1.2rem+1.8vw,2.6rem)] m-0">Who gets what</h2>
-          <p className="lg:col-span-6 m-0 text-muted text-[15px] leading-relaxed">Both sides, row by row.</p>
         </div>
-        <div className="border-t border-border">
-          <div className={`${GRID} border-b border-border py-3 items-baseline`}>
-            <span className="readout">Feature</span>
-            <span className="text-center"><span className="block text-fg text-[14px] font-semibold">Core</span><span className="readout !text-[10px]">$0</span></span>
-            <span className="text-center"><span className="block text-fg text-[14px] font-semibold">Supporter</span><span className="readout !text-[10px]">$5/mo</span></span>
-          </div>
-          {compareGroups.map((group) => (
-            <div key={group.label}>
-              <div className="readout !text-accent pt-6 pb-2 border-b border-border">{group.label}</div>
-              {group.rows.map(([feat, core, sup]) => (
-                <div key={feat} className={`${GRID} py-3 border-b border-border items-baseline`}>
-                  <span className="text-fg text-[14.5px] leading-snug pr-3">{feat}</span>
-                  <span className="text-center"><Mark on={core} /></span>
-                  <span className="text-center"><Mark on={sup} /></span>
-                </div>
-              ))}
-            </div>
-          ))}
+        <div className="mt-10 flex flex-col sm:flex-row sm:items-center gap-4">
+          <Button
+            size="lg"
+            onClick={() => { setPage("home"); setTimeout(() => { document.getElementById("founder-section")?.scrollIntoView({ behavior: "smooth" }); }, 100); }}
+          >
+            Join the waitlist
+          </Button>
+          <p className="m-0 text-muted text-[13.5px] leading-relaxed max-w-xs">
+            Donations are open now and count toward the 500. Badges go out when Supporter opens. The waitlist only emails you when it does. It doesn't hold a number for you.
+          </p>
         </div>
-        <p className="text-muted text-[13px] mt-5 leading-relaxed max-w-3xl">
-          When Supporter opens, this page will show where each $5 goes: servers, storage, payment fees and
-          the work on Aestra. When something needs Supporter, Aestra tells you what it costs us to run. If
-          Supporter ends, what you kept online becomes read-only and you can download all of it; projects on
-          your computer stay yours, editable and exportable.
-        </p>
       </section>
     </div>
   </div>
-);
+  );
+};

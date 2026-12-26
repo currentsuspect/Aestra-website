@@ -38,9 +38,10 @@ export const Terms = memo(({ setPage }: PageProps) => (
         <section>
           <h2 className="text-[15px] font-medium text-fg mb-3">License</h2>
           <p className="text-muted">
-            Aestra is licensed under the Aestra Studios Source-Available License (ASSAL) v1.1.
-            The license covers the Aestra software and its source code. You may use, modify and share the
-            software for personal and educational purposes. Using the software itself commercially, such as
+            Aestra is licensed under the Aestra Studios Source-Available License (ASSAL) v1.2.
+            The license covers the Aestra software and its source code. You may use the software, and modify
+            your own private copy, for personal and educational purposes. Sharing modified versions
+            publicly needs permission. Using the software itself commercially, such as
             building it into a product or making a competing DAW, needs a separate agreement. Making
             and selling music with Aestra is not commercial use of the software. See the full license text in the{" "}
             <a href="https://github.com/currentsuspect/Aestra/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" className="text-fg underline underline-offset-4 hover:text-fg">
@@ -66,7 +67,7 @@ export const Terms = memo(({ setPage }: PageProps) => (
             <li><span className="text-fg-muted">Collaboration, when available:</span> Collaboration begins as asynchronous, versioned project sharing through Takes. No collaboration service exists today, and no storage allowance is offered or implied until one does. The intended shape: Supporters create and own shared workspaces, invited Core users join as editors or viewers without subscribing, and storage and deletion controls belong to the workspace owner. Any included allowance and the price of additional storage are published before the service launches.</li>
             <li><span className="text-fg-muted">After Supporter ends:</span> Only the cloud workspace becomes read-only: no uploads, new invitations, or cloud-history changes. Existing members can inspect history and download or export for at least 30 days, with warnings and an ownership-transfer option before later deletion.</li>
             <li><span className="text-fg-muted">Your local projects remain yours:</span> Lapsing never prevents anyone from opening or editing a downloaded project locally, exporting audio or stems, duplicating it as a local-only project, or using any free-Core functionality.</li>
-            <li><span className="text-fg-muted">Founding Supporters:</span> The first 500 people to back Aestra, either with a one-time chip-in or as Supporters, receive a numbered digital Founding Supporter badge. Founding Supporters who subscribe also get their first year at the annual price. The badge is recognition only; it does not include lifetime cloud storage or any benefit beyond an active Supporter plan. A one-time chip-in does not create a subscription.</li>
+            <li><span className="text-fg-muted">Founding Supporters:</span> The first 500 people to back Aestra, either with a one-time donation or as Supporters, receive a numbered digital Founding Supporter badge. Founding Supporters who subscribe also get their first year at the annual price. The badge is recognition only; it does not include lifetime cloud storage or any benefit beyond an active Supporter plan. A one-time donation does not create a subscription.</li>
             <li><span className="text-fg-muted">What is never paid:</span> Aestra itself, every plugin Aestra makes, and features that run on your own computer, including Muse running locally. Muse running on Aestra's servers will be priced separately, and its price published before it launches.</li>
             <li><span className="text-fg-muted">Refunds:</span> Refund eligibility is shown at checkout and remains subject to applicable consumer protection law.</li>
           </ul>
@@ -86,8 +87,8 @@ export const Terms = memo(({ setPage }: PageProps) => (
           <h2 className="text-[15px] font-medium text-fg mb-3">Third-party plugins</h2>
           <p className="text-muted">
             Aestra's VST3 and CLAP hosting is in alpha: since v0.8.2 it runs plugins in a separate
-            process on Linux and Windows, and plugin windows on Windows have not yet been tested on a
-            real machine.
+            process on Linux and Windows, and plugin windows on Windows have been tested on only one
+            real machine so far.
             We are not responsible for third-party plugin behavior,
             stability, or licensing. Plugin crashes are sandboxed where possible, but we cannot
             guarantee isolation for all plugin formats. You install third-party plugins at your own risk;
