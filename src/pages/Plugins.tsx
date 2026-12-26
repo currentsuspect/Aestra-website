@@ -15,9 +15,10 @@ import { ORIGIN, SOFTWARE_ID, useStructuredData } from "../seo";
      the effect (v0.4.0-alpha is the oldest tag that has the file).
    - Descriptions and facts: each effect's header comment in
      AestraAudio/include/Plugin/Aestra*.h plus what its editor shows.
-   - Screenshots: captured from the running app (Sep 2026), cropped to
-     the editor window's exact border and masked to its 14px corners
-     (AestraPanelWindow::kRadius) so the page adds no frame of its own.
+   - Screenshots: recaptured from the running app (Dec 2026), cropped to
+     the editor window's bounds (kWinW × kWinH in each Aestra*Editor.h;
+     AestraPanelWindow corners are sharp now, kRadius = 0) so the page
+     adds no frame of its own.
      Files live in public/plugins/; w/h below are their pixel sizes.
    A plugin with no `shot` renders as text until it's captured.
    ───────────────────────────────────────────────────────────────── */
@@ -44,7 +45,7 @@ const PLUGINS: Plugin[] = [
     since: "v0.4.0",
     desc: "A parametric EQ with a live analyzer behind the curve. Add bands where you need them, drag them on the graph, and compare two settings with A/B.",
     facts: [["Compare", "A / B"], ["Analyzer", "Live"], ["Polarity", "Flip"]],
-    shot: shot("aestra-eq", 820, 500),
+    shot: shot("aestra-eq", 820, 518),
   },
   {
     id: "comp",
@@ -53,7 +54,7 @@ const PLUGINS: Plugin[] = [
     since: "v0.4.0",
     desc: "Feed-forward compression drawn as a transfer curve over the live spectrum, with input, output and gain-reduction meters alongside.",
     facts: [["Modes", "Clean · Classic · Optical"], ["Latency", "Zero, oversampling off"], ["Detector", "High-pass filter"]],
-    shot: shot("aestra-comp", 680, 555),
+    shot: shot("aestra-comp", 640, 396),
   },
   {
     id: "verb",
@@ -62,7 +63,7 @@ const PLUGINS: Plugin[] = [
     since: "v0.4.0",
     desc: "A modulated stereo reverb with predelay and pre-diffusion. Start from the preset library, then shape decay, size, tone and motion.",
     facts: [["Spaces", "Room · Hall · Plate"], ["Engine", "Modulated FDN"], ["Freeze", "Yes"]],
-    shot: shot("aestra-verb", 880, 600),
+    shot: shot("aestra-verb", 760, 532),
   },
   {
     id: "delay",
@@ -71,7 +72,7 @@ const PLUGINS: Plugin[] = [
     since: "v0.4.0",
     desc: "Echoes in stereo or ping-pong, free or locked to tempo, with damping, low cut and gentle modulation on the repeats.",
     facts: [["Time", "Free · Sync"], ["Routing", "Stereo · Ping-pong"], ["Divisions", "Straight · Dotted · Triplet"]],
-    shot: shot("aestra-delay", 760, 480),
+    shot: shot("aestra-delay", 680, 402),
   },
   {
     id: "limit",
@@ -80,7 +81,7 @@ const PLUGINS: Plugin[] = [
     since: "v0.7.0",
     desc: "A brickwall limiter for the end of the chain. Its automatic release follows how dense the material is, or you can set it yourself.",
     facts: [["Release", "Auto · Manual"], ["Ceiling", "Adjustable"], ["Meters", "In · Out · GR"]],
-    shot: shot("aestra-limit", 520, 400),
+    shot: shot("aestra-limit", 520, 398),
   },
   {
     id: "ott",
@@ -89,7 +90,7 @@ const PLUGINS: Plugin[] = [
     since: "v0.7.0",
     desc: "Upward and downward compression across three bands at once. Loud parts come down, quiet parts come up, and everything gets denser.",
     facts: [["Bands", "3"], ["Crossovers", "Adjustable"], ["Depth", "0–100%"]],
-    shot: shot("aestra-ott", 560, 340),
+    shot: shot("aestra-ott", 664, 358),
   },
   {
     id: "transient",
@@ -98,7 +99,7 @@ const PLUGINS: Plugin[] = [
     since: "v0.7.1",
     desc: "Turn the attack of a hit up or down, and the body after it, independently. The sketch between the knobs shows the envelope you're making.",
     facts: [["Controls", "Attack · Sustain"], ["Latency", "Zero"], ["Mix", "0–100%"]],
-    shot: shot("aestra-transient", 560, 360),
+    shot: shot("aestra-transient", 520, 362),
   },
   {
     id: "sat",
@@ -107,7 +108,7 @@ const PLUGINS: Plugin[] = [
     since: "v0.7.0",
     desc: "Drive a sound into tape, tube or hard clipping. The distortion runs oversampled, and the dry signal is time-aligned so the mix control stays clean.",
     facts: [["Modes", "Tape · Tube · Hard"], ["Oversampling", "4×"], ["Mix", "Latency-aligned dry"]],
-    shot: shot("aestra-sat", 480, 300),
+    shot: shot("aestra-sat", 520, 320),
   },
   {
     id: "filter",
@@ -116,7 +117,7 @@ const PLUGINS: Plugin[] = [
     since: "v0.7.0",
     desc: "A resonant low, band or high pass whose cutoff can follow the audio, for auto-wah sweeps, ducking filters and brightness that moves with the performance.",
     facts: [["Types", "Low · Band · High pass"], ["Envelope", "Up to ±4 octaves"], ["Latency", "Zero"]],
-    shot: shot("aestra-filter", 700, 420),
+    shot: shot("aestra-filter", 600, 398),
   },
   {
     id: "drift",
@@ -125,7 +126,7 @@ const PLUGINS: Plugin[] = [
     since: "v0.4.0",
     desc: "Real-time pitch shifting by semitone or cent, with grain, texture and spread controls for anything from clean shifts to wide, moving layers.",
     facts: [["Intervals", "−12 to +12"], ["Fine", "Cents"], ["Blend", "0–100%"]],
-    shot: shot("aestra-drift", 720, 440),
+    shot: shot("aestra-drift", 612, 374),
   },
   {
     id: "lfo",
@@ -134,7 +135,7 @@ const PLUGINS: Plugin[] = [
     since: "v0.7.0",
     desc: "Tempo-synced movement for the audio passing through: rhythmic volume, auto-pan, or a filter that opens and closes in time.",
     facts: [["Targets", "Volume · Pan · Cutoff"], ["Shapes", "Sine · Tri · Saw · Ramp · Square · S&H"], ["Rate", "Free · Sync"]],
-    shot: shot("aestra-lfo", 560, 320),
+    shot: shot("aestra-lfo", 560, 362),
   },
 ];
 
@@ -155,7 +156,7 @@ const PLUGINS_LD = {
       name: p.name,
       applicationCategory: "MultimediaApplication",
       applicationSubCategory: p.kind,
-      operatingSystem: "Linux",
+      operatingSystem: "Linux, Windows",
       description: p.desc,
       isPartOf: { "@id": SOFTWARE_ID },
       ...(p.shot ? { image: `${ORIGIN}${p.shot.src}.png` } : {}),
@@ -186,6 +187,12 @@ const PluginShot = ({ plugin }: { plugin: Plugin }) => {
     </figure>
   );
 };
+
+/* The wall plaque under the print. Numbering continues from the home
+   page's Fig 1 (the Timeline), so the first plugin here is Fig 2. */
+const PluginPlaque = ({ index, name }: { index: number; name: string }) => (
+  <p className="readout m-0 mt-5 text-center">Fig {index + 2}: The {name.replace("Aestra ", "")}.</p>
+);
 
 export const Plugins = ({ setPage }: PageProps) => {
   useStructuredData("plugins-structured-data", PLUGINS_LD);
@@ -224,14 +231,17 @@ export const Plugins = ({ setPage }: PageProps) => {
         </div>
 
         <div className="mt-14 sm:mt-16 grid lg:grid-cols-12 gap-10 lg:gap-6 items-start">
-          {/* The sleeve: the open plugin's editor on black (desktop). */}
+          {/* The sleeve: the open plugin's editor matted on a lit wall (desktop). */}
           <div className="hidden lg:block lg:col-span-6 lg:sticky lg:top-24">
-            <div className="aspect-square bg-[var(--daw-bed)] grid place-items-center p-[7%]">
-              {current.shot ? <PluginShot plugin={current} key={current.id} /> : <span className="readout">Screenshot coming</span>}
-            </div>
-            <div className="readout flex justify-between gap-4 py-3 border-b border-border">
-              <span>Fig. {String(openIndex + 1).padStart(2, "0")} — {current.name} · {current.kind}</span>
-              <span>Captured from the running alpha</span>
+            <div className="plugin-wall px-[7%] pt-[7%] pb-[10%]">
+              {current.shot ? (
+                <>
+                  <PluginShot plugin={current} key={current.id} />
+                  <PluginPlaque index={openIndex} name={current.name} />
+                </>
+              ) : (
+                <span className="readout">Screenshot coming</span>
+              )}
             </div>
           </div>
 
@@ -259,7 +269,10 @@ export const Plugins = ({ setPage }: PageProps) => {
                     <span className="readout">{p.since}</span>
                   </button>
                   <div id={`${p.id}-notes`} hidden={!open} className="pb-6 pl-[44px]">
-                    <div className="lg:hidden mb-5 bg-[var(--daw-bed)] p-4">{p.shot && <PluginShot plugin={p} />}</div>
+                    <div className="plugin-wall lg:hidden mb-5 px-5 pt-5 pb-7">
+                      {p.shot && <PluginShot plugin={p} />}
+                      {p.shot && <PluginPlaque index={i} name={p.name} />}
+                    </div>
                     <p className="m-0 mb-4 text-muted text-[15px] leading-relaxed">{p.desc}</p>
                     <dl className="m-0 grid grid-cols-2 sm:grid-cols-3 gap-3">
                       {p.facts.map(([k, v]) => (

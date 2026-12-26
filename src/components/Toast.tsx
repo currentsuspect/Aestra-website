@@ -78,8 +78,6 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     <ToastContext.Provider value={value}>
       {children}
       <div
-        aria-live="polite"
-        aria-atomic="true"
         className="fixed top-4 right-4 z-[60] flex flex-col gap-2 w-[min(360px,calc(100vw-2rem))] pointer-events-none"
       >
         {toasts.map((t) => {

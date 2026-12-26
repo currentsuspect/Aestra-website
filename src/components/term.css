@@ -1,0 +1,57 @@
+/* ── Term (src/components/Term.tsx): a word with its meaning one hover or tap away ── */
+.term {
+  display: inline;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  cursor: help;
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color var(--dur-fast, 120ms) ease, color var(--dur-fast, 120ms) ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.term:hover,
+.term[data-open] { text-decoration-color: var(--color-accent); color: var(--color-fg); }
+.term:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: 2px; }
+
+.term-tip {
+  position: fixed;
+  z-index: 1000;
+  display: block;
+  max-width: min(18.5rem, calc(100vw - 24px));
+  padding: 0.65rem 0.8rem 0.7rem;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border-2);
+  border-radius: var(--radius-md, 3px);
+  animation: termIn 140ms var(--ease-out, ease);
+  text-align: left;
+}
+.term-tip-name {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+.term-tip-meaning {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--color-fg);
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 400;
+}
+@keyframes termIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .term-tip { animation: none; } }

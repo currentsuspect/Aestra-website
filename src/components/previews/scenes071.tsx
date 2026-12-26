@@ -456,7 +456,9 @@ const rescheduleLive: Scene = {
     const split = t > 3.4;
     const lvl = (on: boolean, s: number) => (on ? 0.55 + 0.25 * Math.abs(Math.sin(t * 7 + s)) : 0);
     const M = trackBtn(20, 108, 128, 44, "M");
-    const c = path2(t, [[0, 300, 220], [1.3, M.x, M.y], [1.9, M.x, M.y], [2.8, 300, 60], [3.4, 300, 60]]);
+    // The cursor parks exactly on the split point (beat 3.5) before S cuts there — it used to sit at a
+    // hardcoded x=300, half a beat left of the cut (owner, 15 Dec 2026).
+    const c = path2(t, [[0, 300, 220], [1.3, M.x, M.y], [1.9, M.x, M.y], [2.8, g(3.5), 60], [3.4, g(3.5), 60]]);
     return (
       <Panel title="Timeline">
         <Ruler x={150} y={38} w={400} bars={8} />

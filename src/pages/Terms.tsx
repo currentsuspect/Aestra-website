@@ -38,9 +38,10 @@ export const Terms = memo(({ setPage }: PageProps) => (
         <section>
           <h2 className="text-[15px] font-medium text-fg mb-3">License</h2>
           <p className="text-muted">
-            Aestra is licensed under the Aestra Studios Source-Available License (ASSAL) v1.1.
-            The license covers the Aestra software and its source code. You may use, modify and share the
-            software for personal and educational purposes. Using the software itself commercially, such as
+            Aestra is licensed under the Aestra Studios Source-Available License (ASSAL) v1.2.
+            The license covers the Aestra software and its source code. You may use the software, and modify
+            your own private copy, for personal and educational purposes. Sharing modified versions
+            publicly needs permission. Using the software itself commercially, such as
             building it into a product or making a competing DAW, needs a separate agreement. Making
             and selling music with Aestra is not commercial use of the software. See the full license text in the{" "}
             <a href="https://github.com/currentsuspect/Aestra/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" className="text-fg underline underline-offset-4 hover:text-fg">
@@ -86,8 +87,8 @@ export const Terms = memo(({ setPage }: PageProps) => (
           <h2 className="text-[15px] font-medium text-fg mb-3">Third-party plugins</h2>
           <p className="text-muted">
             Aestra's VST3 and CLAP hosting is in alpha: since v0.8.2 it runs plugins in a separate
-            process on Linux and Windows, and plugin windows on Windows have not yet been tested on a
-            real machine.
+            process on Linux and Windows, and plugin windows on Windows have been tested on only one
+            real machine so far.
             We are not responsible for third-party plugin behavior,
             stability, or licensing. Plugin crashes are sandboxed where possible, but we cannot
             guarantee isolation for all plugin formats. You install third-party plugins at your own risk;

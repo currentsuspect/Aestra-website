@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useLayoutEffect, useMemo, useRef, useCallback, memo } from "react";
 import { Menu, X } from "lucide-react";
-import { GitHubIcon } from "./Icons";
+import { DiscordIcon, GitHubIcon } from "./Icons";
 import { cn } from "../lib";
 import { ThemePicker } from "./ThemePicker";
 import { Mark } from "./Mark";
 import type { NavbarProps } from "../types";
+import { usePhase } from "../launch/clock";
 
 const MENU_ID = "mobile-menu";
 
@@ -33,7 +34,7 @@ const SegNav = ({ links, activePage, setPage }: { links: { name: string; id: str
     return () => ro.disconnect();
   }, [place]);
   return (
-    <div ref={track} className="seg" data-thumb={thumb ? "" : undefined}>
+    <div ref={track} className="seg seg-nav" data-thumb={thumb ? "" : undefined}>
       <span
         className="seg-thumb"
         aria-hidden="true"
@@ -54,7 +55,10 @@ const SegNav = ({ links, activePage, setPage }: { links: { name: string; id: str
   );
 };
 
-export const Navbar = memo(({ activePage, setPage, onEarlyAccess }: NavbarProps) => {
+export const Navbar = memo(({ activePage, setPage, onEarlyAccess, earlyAccessLabel: labelProp, hideEarlyAccess }: NavbarProps) => {
+  // Pages that pass no label still follow the launch: once early access closed, the button leads to the note, then the download.
+  const phase = usePhase();
+  const earlyAccessLabel = labelProp ?? (phase === "out" ? "Download" : phase === "countdown" ? "Notify me" : undefined);
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -168,7 +172,7 @@ export const Navbar = memo(({ activePage, setPage, onEarlyAccess }: NavbarProps)
           aria-label="Aestra — home"
         >
           <Mark className="w-6 h-6 text-accent-fill" />
-          <span className="text-[16px] font-extrabold text-fg lowercase tracking-[-0.01em] [font-stretch:125%]">aestra</span>
+          <span className="text-[16px] font-extrabold text-fg tracking-[-0.01em] [font-stretch:125%]">Aestra</span>
         </a>
 
         <nav aria-label="Main navigation" className="hidden md:block">
@@ -185,14 +189,37 @@ export const Navbar = memo(({ activePage, setPage, onEarlyAccess }: NavbarProps)
           >
             <GitHubIcon className="w-4 h-4" aria-hidden="true" />
           </a>
-          <ThemePicker />
-          <button
-            type="button"
-            onClick={() => onEarlyAccess?.()}
-            className="btn btn-accent h-8 px-3.5 text-[12.5px] hidden md:inline-flex"
+          <a
+            href="https://discord.gg/WW4JSNex4u"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-quiet h-8 w-8 hidden sm:inline-flex"
+            aria-label="Discord (opens in new tab)"
           >
-            Early access
-          </button>
+            <DiscordIcon className="w-4 h-4" aria-hidden="true" />
+          </a>
+          <ThemePicker showName={false} />
+          <span
+            aria-hidden={hideEarlyAccess || undefined}
+            className={cn(
+              "hidden md:inline-grid transition-[grid-template-columns,opacity,visibility] duration-200 ease-out",
+              hideEarlyAccess ? "grid-cols-[0fr] opacity-0 invisible -ml-1.5 overflow-hidden" : "grid-cols-[1fr] opacity-100 visible overflow-visible"
+            )}
+          >
+            <span className={cn("min-w-0", hideEarlyAccess ? "overflow-hidden" : "overflow-visible")}>
+              <button
+                type="button"
+                tabIndex={hideEarlyAccess ? -1 : undefined}
+                onClick={() => onEarlyAccess?.()}
+                className={cn(
+                  "btn btn-accent h-8 px-3.5 text-[12.5px] inline-flex whitespace-nowrap transition-transform duration-200 ease-out",
+                  hideEarlyAccess ? "scale-75" : "scale-100"
+                )}
+              >
+                {earlyAccessLabel ?? "Early access"}
+              </button>
+            </span>
+          </span>
           <button
             ref={toggleRef}
             type="button"
@@ -248,7 +275,7 @@ export const Navbar = memo(({ activePage, setPage, onEarlyAccess }: NavbarProps)
           </a>
           <div className="flex pt-3 pb-2">
             <button type="button" tabIndex={mobileOpen ? undefined : -1} onClick={() => { onEarlyAccess?.(); closeMobile(false); }} className="btn btn-accent w-full h-11 text-[15px]">
-              Request early access
+              {earlyAccessLabel ?? "Request early access"}
             </button>
           </div>
         </div>

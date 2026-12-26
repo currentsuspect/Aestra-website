@@ -72,10 +72,49 @@ const ensure = (c, grounds, toward, min, label, notes) => {
   throw new Error(`${CURRENT}: ${label}: cannot reach ${min}:1 (best ${out} against ${grounds.map((g) => `${g} ${ratio(out, g).toFixed(2)}`).join(", ")})`);
 };
 
+/* ── site grounds ─────────────────────────────────────────────────
+ * The page around the app is not the app. Owner, 19 Dec 2026, on a neutral grey review page
+ * that held warm app renders: "that is it ... the warm feel I was talking about". The warmth
+ * comes from warm app imagery sitting on a quiet neutral grey, so the site's own grounds,
+ * lines and text use that grey. The accent keeps the app's value. The interactive mock
+ * (--daw-*) deliberately follows these grounds too, so demos sit in the same grey: the kit
+ * snapshot's dark grounds are the older muddy ones the owner rejected. Only --color-daw-bed
+ * and --color-daw-panel (the screenshot window's backing) read the kit values. Keys are kit
+ * token names; every derived text colour is still checked for AA against these grounds below. */
+const SITE_GROUNDS = {
+  // The page grey itself under the orange theme. Violet (Ember) sits the same ladder lower (owner, 19 Dec 2026:
+  // lighter grounds "wash the purple"; it pops on depth).
+  "solace-dark": {
+    editorWell: "#171717", backgroundPrimary: "#1f1f1f", backgroundSecondary: "#2a2a2a", surfaceTertiary: "#333333",
+    surfaceRaised: "#3a3a3a", border: "#3a3a3a", borderStrong: "#4a4a4a", borderSubtle: "#2a2a2a",
+    textPrimary: "#ececec", textSecondary: "#a8a8a8", textMuted: "#8f8f8f", textDisabled: "#6a6a6a",
+  },
+  "ember-dark": {
+    editorWell: "#0a0a0a", backgroundPrimary: "#121212", backgroundSecondary: "#1d1d1d", surfaceTertiary: "#262626",
+    surfaceRaised: "#2d2d2d", border: "#2d2d2d", borderStrong: "#3d3d3d", borderSubtle: "#1d1d1d",
+    textPrimary: "#ececec", textSecondary: "#a8a8a8", textMuted: "#8f8f8f", textDisabled: "#6a6a6a",
+  },
+  // The same style taken toward black: same steps, each darker; one step below Ember's #121212 so the two
+  // themes keep their own depth (owner, 19 Dec 2026).
+  "monolith-dark": {
+    editorWell: "#060606", backgroundPrimary: "#0d0d0d", backgroundSecondary: "#161616", surfaceTertiary: "#1e1e1e",
+    surfaceRaised: "#272727", border: "#272727", borderStrong: "#373737", borderSubtle: "#161616",
+    textPrimary: "#ececec", textSecondary: "#a8a8a8", textMuted: "#8f8f8f", textDisabled: "#6a6a6a",
+  },
+  // The same lightness steps at a faint green (OKLCH h 152, C 0.012): grey that leans green.
+  "obsidian-moss-dark": {
+    editorWell: "#131914", backgroundPrimary: "#1b211c", backgroundSecondary: "#262c27", surfaceTertiary: "#2f3530",
+    surfaceRaised: "#363c37", border: "#363c37", borderStrong: "#464c47", borderSubtle: "#262c27",
+    textPrimary: "#e8eee9", textSecondary: "#a5aaa6", textMuted: "#8c918d", textDisabled: "#676b68",
+  },
+};
+
 /* ── the mapping ──────────────────────────────────────────────── */
 let CURRENT = "";
-const build = (id, v) => {
+const build = (id, appValues) => {
   CURRENT = id;
+  const app = appValues; // the DAW mock keeps these
+  const v = { ...appValues, ...(SITE_GROUNDS[id] || {}) };
   const notes = [];
   const bg = v.backgroundPrimary;
   const panel = v.backgroundSecondary;
@@ -117,6 +156,18 @@ const build = (id, v) => {
   const accentHover = ratio(v.textOnPrimary, v.primaryHover) >= AA ? v.primaryHover : v.primaryPressed;
   if (accentHover !== v.primaryHover) notes.push(`accent hover: primaryHover ${v.primaryHover} -> primaryPressed ${v.primaryPressed} (ink ${ratio(v.textOnPrimary, v.primaryHover).toFixed(2)}:1 on primaryHover)`);
   const dark = lum(parse(bg)) < 0.2;
+  // Depth ink: matches the app's per-mode neuHi / neuLo / neuEdge, with the
+  // high-contrast inner edge taken from the kit's borderSubtle.
+  const light = id.endsWith("-light");
+  const hc = id.endsWith("-hc");
+  // On a near-black ground the top-left shade has nothing left to darken, so the sunk-well illusion rests on the
+  // lit bottom-right lip: it strengthens as the ground darkens below the page grey (#1f1f1f keeps the app's 15%).
+  // Owner, 19 Dec 2026: at Monolith's #0d0d0d "the bed starts to lose the illusion". Up to +20% at black.
+  const PAGE_GREY_LUM = lum(parse("#1f1f1f"));
+  const hiAlpha = 0.15 + Math.max(0, Math.min(1, (PAGE_GREY_LUM - lum(parse(bg))) / PAGE_GREY_LUM)) * 0.20;
+  const neuHi = light ? "#ffffffe6" : hc ? "#ffffff26" : "#ffffff" + Math.round(hiAlpha * 255).toString(16).padStart(2, "0");
+  const neuLo = hc ? "#000000ff" : light ? "#0000002b" : "#000000d9";
+  const neuEdge = hc ? v.borderSubtle : "#00000000";
   const site = {
     // grounds, from sunk to raised
     "--color-well": v.editorWell,
@@ -149,13 +200,17 @@ const build = (id, v) => {
     "--color-pressed": v.pressed,
     "--color-overlay": v.overlay,
     "--color-shadow": v.shadow,
+    // depth: the DAW's sunken-well light and shade (NUIDepth.cpp; NUIThemeSystem.cpp:1489-1492)
+    "--color-neu-hi": neuHi,
+    "--color-neu-lo": neuLo,
+    "--color-neu-edge": neuEdge,
     // status only
     "--color-success": statusText(v.success, "success"),
     "--color-warn": statusText(v.warning, "warn"),
     "--color-error": statusText(v.error, "error"),
     // the DAW drawn on the page (hero mock, previews, demos)
-    "--color-daw-bed": v.timelineBed,
-    "--color-daw-panel": panel,
+    "--color-daw-bed": app.timelineBed,
+    "--color-daw-panel": app.backgroundSecondary,
     "--daw-bed": v.timelineBed,
     "--daw-chrome": bg,
     "--daw-panel": panel,

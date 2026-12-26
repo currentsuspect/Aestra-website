@@ -20,6 +20,9 @@ export type Release = {
   shots: Shot[];
 };
 
+/** Home hands its changelog selection to the changelog page through here. */
+export const CHANGELOG_SELECT_KEY = "aestra-changelog-select";
+
 const releaseFiles = import.meta.glob("./content/changelog/*.md", {
   eager: true,
   query: "?raw",

@@ -32,6 +32,6 @@ Design & brand:
 Asset attributions:
 - favicon.svg, logo-bimi.svg: © Aestra Studios
 - All brand marks and audio engine code: © Aestra Studios
-- ASSAL v1.1 license covers all source-available components
+- ASSAL v1.2 license covers all source-available components
 
 The humans behind Aestra are: one person who makes music and writes code.
