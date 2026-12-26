@@ -112,7 +112,7 @@ const Mark = ({ on }: { on: boolean }) =>
 const GRID = "grid grid-cols-[minmax(0,1fr)_72px_88px] sm:grid-cols-[minmax(0,1fr)_130px_150px]";
 const GRID_SM = "grid grid-cols-[minmax(0,1fr)_64px_80px] sm:grid-cols-[minmax(0,1fr)_76px_92px]";
 
-export const Pricing = ({ setPage, onEarlyAccess }: PageProps) => {
+export const Pricing = ({ onEarlyAccess }: PageProps) => {
   const phase = usePhase();
   return (
   <div className="pt-28 sm:pt-32 pb-24 sm:pb-32 min-h-screen px-5 sm:px-6">
@@ -243,7 +243,7 @@ export const Pricing = ({ setPage, onEarlyAccess }: PageProps) => {
         <div className="mt-10 flex flex-col sm:flex-row sm:items-center gap-4">
           <Button
             size="lg"
-            onClick={() => { setPage("home"); setTimeout(() => { document.getElementById("founder-section")?.scrollIntoView({ behavior: "smooth" }); }, 100); }}
+            onClick={() => onEarlyAccess?.("founder-waitlist")}
           >
             Join the waitlist
           </Button>
