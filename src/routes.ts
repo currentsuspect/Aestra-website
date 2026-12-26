@@ -13,6 +13,7 @@ export const routeLoaders = {
   roadmap: () => import("./pages/Roadmap"),
   plugins: () => import("./pages/Plugins"),
   recovery: () => import("./pages/Recovery"),
+  donate: () => import("./pages/Donate"),
 } as const;
 
 export type RoutePath = keyof typeof routeLoaders;

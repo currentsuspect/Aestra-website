@@ -104,15 +104,23 @@ const Notify = () => {
 };
 
 /* ── The downloads, once it is 25 December where the visitor is ─ */
-const Out = ({ downloads }: { downloads: Downloads | null }) => (
+type OnDownloaded = (os: "windows" | "linux") => void;
+
+/** A plain click on a download button starts the download, then the donate page follows (App.handleDownloaded). */
+const afterClick = (os: "windows" | "linux", onDownloaded?: OnDownloaded) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+  if (!onDownloaded || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+  onDownloaded(os);
+};
+
+const Out = ({ downloads, onDownloaded }: { downloads: Downloads | null; onDownloaded?: OnDownloaded }) => (
   <div className="flex flex-col items-center gap-4 text-center">
     <h1 className="display-2 m-0 text-[clamp(2.6rem,1.6rem+3vw,4rem)]">Aestra is out.</h1>
     <p className="m-0 text-muted text-base sm:text-lg">The public beta. Free, for Windows and Linux.</p>
     {downloads ? (
       <>
         <div className="mt-4 flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
-          {downloads.windows && <a href={downloads.windows} className="btn btn-accent h-12 px-6 text-base">Download for Windows</a>}
-          {downloads.linux && <a href={downloads.linux} className="btn btn-soft h-12 px-6 text-base">Download for Linux</a>}
+          {downloads.windows && <a href={downloads.windows} onClick={afterClick("windows", onDownloaded)} className="btn btn-accent h-12 px-6 text-base">Download for Windows</a>}
+          {downloads.linux && <a href={downloads.linux} onClick={afterClick("linux", onDownloaded)} className="btn btn-soft h-12 px-6 text-base">Download for Linux</a>}
         </div>
         <p className="m-0 text-dim text-xs tabular-nums">
           {[downloads.version, downloads.sizeMb && `${downloads.sizeMb} MB`, "25 December 2026"].filter(Boolean).join(" · ")}
@@ -126,7 +134,7 @@ const Out = ({ downloads }: { downloads: Downloads | null }) => (
   </div>
 );
 
-export const LaunchPage = ({ phase }: { phase: Phase }) => {
+export const LaunchPage = ({ phase, onDownloaded }: { phase: Phase; onDownloaded?: OnDownloaded }) => {
   const clock = useLaunchClock(1000);
   const changes = useChanges();
   const { lanes, clips } = useMemo(() => weekClips(changes), [changes]);
@@ -140,7 +148,8 @@ export const LaunchPage = ({ phase }: { phase: Phase }) => {
     let tries = 0;
     void syncWithServer();
     const id = window.setInterval(() => {
-      if (clockState().downloads || ++tries > 60) window.clearInterval(id); else void syncWithServer();
+      const d = clockState().downloads; // both platforms, since each is published on its own
+      if ((d?.windows && d?.linux) || ++tries > 60) window.clearInterval(id); else void syncWithServer();
     }, 5000);
     if (mountedPhase.current === "out") return () => window.clearInterval(id);
     const timers = [window.setTimeout(() => setStep(1), 0), window.setTimeout(() => setStep(2), 900),
@@ -259,7 +268,7 @@ export const LaunchPage = ({ phase }: { phase: Phase }) => {
         <div className={`launch-star text-[var(--color-accent)] ${step >= 3 ? "opacity-100 scale-100 rotate-0" : "opacity-0 scale-[0.2] -rotate-90"}`}>
           <Mark className="w-24 h-24 sm:w-28 sm:h-28" />
         </div>
-        {step >= 4 && <div className="mt-8"><Out downloads={clock.downloads} /></div>}
+        {step >= 4 && <div className="mt-8"><Out downloads={clock.downloads} onDownloaded={onDownloaded} /></div>}
       </div>
     </main>
   );

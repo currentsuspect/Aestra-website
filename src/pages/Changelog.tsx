@@ -121,8 +121,8 @@ export const Changelog = memo(({ setPage }: PageProps) => {
           </p>
           <h1 className="display text-[clamp(3rem,1.6rem+5vw,6.5rem)] m-0">Changelog</h1>
           <p className="mt-6 mb-0 max-w-[58ch] text-left text-[16px] leading-relaxed text-muted">
-            Every release since the first build, newest first. The in-progress cycle sits at the top;
-            everything below has shipped.
+            Every release since the first build, newest first.
+            {RELEASES.some((r) => r.status === "active") ? " The in-progress cycle sits at the top; everything below has shipped." : ""}
           </p>
           <p className="mt-3 mb-0 max-w-[58ch] text-left text-[13.5px] leading-relaxed text-dim">
             {TOTAL_CHANGES} notes across {RELEASES.length} releases, grouped by kind. Screenshots sit with

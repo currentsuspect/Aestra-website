@@ -6,6 +6,8 @@ export interface PageProps {
   onEarlyAccess?: (purpose?: EarlyAccessPurpose) => void;
   /** Home hero reports whether its CTA is on screen; the nav button hides while it is. */
   onHeroCtaVisibility?: (visible: boolean) => void;
+  /** A beta download button was pressed: the donate page follows once the download has started (App.handleDownloaded). */
+  onDownloaded?: (os: "windows" | "linux") => void;
 }
 
 export interface NavbarProps extends PageProps {
@@ -70,6 +72,7 @@ export type PageId =
   | "about"
   | "roadmap"
   | "recovery"
+  | "donate"
   | "404";
 
 type SEOConstants = Record<PageId, string>;
@@ -91,6 +94,7 @@ export const PAGE_PATHS = asSEO({
   about: "/about",
   roadmap: "/roadmap",
   recovery: "/recovery",
+  donate: "/donate",
   "404": "/404",
 });
 
@@ -109,11 +113,12 @@ export const PAGE_TITLES = asSEO({
   about: "About · Aestra",
   roadmap: "Roadmap · Aestra",
   recovery: "Recovery Center · Aestra",
+  donate: "Donate · Aestra",
   "404": "Not Found · Aestra",
 });
 
 export const PAGE_DESCRIPTIONS = asSEO({
-  home: "Make music, not excuses. A 6 MB download that runs on old laptops with 4 GB of RAM: sampler, piano roll and 11 effects built in. Free beta from 25 December.",
+  home: "Make music, not excuses. A 6 MB download that runs on old laptops with 4 GB of RAM: sampler, piano roll and 11 effects built in. The free beta is out now.",
   features: "Create, understand and finish in Aestra: loop-first workflow, an inspectable native engine, routing you can see, translation previews and mix history.",
   pricing: "Aestra pricing: the whole DAW and every Aestra plugin free; Supporter at $5/month, $50/year or KES 300/month by M-Pesa pays for hosted features like shared projects; the first 500 are Founding Supporters.",
   changelog: "Every Aestra release, newest first: what's new, fixed and faster in each version, with the screenshots that shipped with it.",
@@ -127,6 +132,7 @@ export const PAGE_DESCRIPTIONS = asSEO({
   about: "About Aestra Studios: building a DAW that keeps up with producers instead of getting in their way.",
   roadmap: "Aestra's public roadmap. What works today, what's being built, what comes next, and what's still just an idea.",
   recovery: "Report a bug, investigate it with a coding agent, contribute a fix upstream, or recover a damaged project. Aestra's debugging protocol, published and versioned.",
+  donate: "Aestra is free, with no limits. Donate any amount through Paystack to help keep it going.",
   "404": "Page not found — Aestra",
 });
 
@@ -145,6 +151,7 @@ export const PAGE_KEYWORDS = asSEO({
   about: "about Aestra Studios, Dylan Makori, founder, mission, Aestra team",
   roadmap: "Aestra roadmap, Aestra public roadmap, upcoming features, DAW development",
   recovery: "Aestra bug report, DAW crash, corrupted project recovery, agent debugging protocol, contribute fix, Aestra support, project won't open",
+  donate: "donate to Aestra, support Aestra, free DAW, Paystack",
   "404": "page not found, 404, Aestra",
 });
 
@@ -163,6 +170,7 @@ export const PAGE_OG_TYPES = asSEO({
   about: "profile",
   roadmap: "article",
   recovery: "article",
+  donate: "website",
   "404": "website",
 });
 
@@ -181,6 +189,7 @@ export const PAGE_OG_IMAGES = asSEO({
   about: "/og-image-2026-12.png",
   roadmap: "/og-image-2026-12.png",
   recovery: "/og-image-2026-12.png",
+  donate: "/og-image-2026-12.png",
   "404": "/og-image-2026-12.png",
 });
 
@@ -199,6 +208,7 @@ export const PAGE_ROBOTS = asSEO({
   about: "index, follow",
   roadmap: "index, follow, max-snippet:-1",
   recovery: "index, follow, max-snippet:-1",
+  donate: "index, follow",
   "404": "noindex, nofollow",
 });
 
@@ -217,5 +227,6 @@ export const PAGE_SECTION_TITLES = asSEO({
   about: "About",
   roadmap: "Roadmap",
   recovery: "Recovery Center",
+  donate: "Donate",
   "404": "Not Found",
 });

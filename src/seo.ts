@@ -10,7 +10,7 @@ export const SITE = {
   name: "Aestra",
   url: ORIGIN,
   description:
-    "Aestra is a free DAW for Windows and Linux: a 6 MB download that runs on old laptops with 4 GB of RAM, with a sampler, piano roll and 11 effects built in. Free beta from 25 December.",
+    "Aestra is a free DAW for Windows and Linux: a 6 MB download that runs on old laptops with 4 GB of RAM, with a sampler, piano roll and 11 effects built in. The free beta is out now.",
   twitter: "@aestrastudios",
   twitterUrl: "https://x.com/aestrastudios",
   github: "https://github.com/currentsuspect/Aestra",
@@ -46,7 +46,7 @@ export const softwareApplication = () => ({
   dateModified: isoDate(LATEST.date),
   downloadUrl: `${ORIGIN}/download`,
   softwareRequirements:
-    "Windows or Linux. Alpha builds by email on request, or built from source. macOS isn't supported yet; aiming for early 2027 if enough people need it.",
+    "Windows or Linux. A free beta download, or build it from source. macOS isn't supported yet; aiming for early 2027 if enough people need it.",
   screenshot: `${ORIGIN}/og-image-2026-12.png`,
   featureList: [
     "Runs light on modest hardware",
@@ -61,7 +61,7 @@ export const softwareApplication = () => ({
     priceCurrency: "USD",
     description: "The whole DAW and every Aestra plugin are free.",
     url: `${ORIGIN}/pricing`,
-    availability: "https://schema.org/PreOrder",
+    availability: "https://schema.org/InStock",
   },
   author: { "@id": `${ORIGIN}/#founder` },
   publisher: { "@id": ORG_ID },
@@ -161,7 +161,7 @@ export const buildPageStructuredData = (
           priceCurrency: "USD",
           description: "The whole DAW and every Aestra plugin, free.",
           url,
-          availability: "https://schema.org/PreOrder",
+          availability: "https://schema.org/InStock",
         },
         {
           "@type": "Offer",
