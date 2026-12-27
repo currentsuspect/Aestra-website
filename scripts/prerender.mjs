@@ -28,6 +28,13 @@ const routes = [
   { path: "/404", output: "404/index.html", threshold: 500 },
 ];
 
+/* The guide's pages, from the same list the site reads (src/docs/guide/pages.json). */
+const guide = JSON.parse(await readFile("src/docs/guide/pages.json", "utf8")).groups
+  .flatMap((group) => group.pages)
+  .filter((page) => page.written)
+  .map((page) => page.slug);
+routes.push(...guide.map((slug) => ({ path: `/docs/${slug}`, output: `docs/${slug}/index.html`, threshold: 1_500 })));
+
 const excludedRoutes = ["/login", "/account"];
 
 /* Where each indexable route's content comes from, for its sitemap lastmod. */
@@ -36,7 +43,8 @@ const ROUTE_SOURCES = {
   "/features": ["src/pages/Features.tsx", "src/features"],
   "/pricing": ["src/pages/Pricing.tsx"],
   "/changelog": ["src/pages/Changelog.tsx", "src/content/changelog"],
-  "/docs": ["src/pages/Docs.tsx"],
+  "/docs": ["src/pages/Docs.tsx", "src/docs/guide"],
+  ...Object.fromEntries(guide.map((slug) => [`/docs/${slug}`, [`src/docs/guide/content/${slug}.ts`]])),
   "/download": ["src/pages/Downloads.tsx"],
   "/plugins": ["src/pages/Plugins.tsx", "public/plugins"],
   "/privacy": ["src/pages/Privacy.tsx"],
@@ -408,6 +416,15 @@ const prerender = async () => {
     const descriptions = new Set(snapshots.map(({ head }) => head.description));
     if (titles.size !== snapshots.length || descriptions.size !== snapshots.length) {
       throw new Error("Route titles and descriptions must be unique");
+    }
+
+    // Every link into the docs has to land: on a page that was built, and on a section that is in it.
+    const built = new Map(snapshots.map(({ path, html }) => [path, html]));
+    for (const { path, html } of snapshots) {
+      for (const [, to, id] of html.matchAll(/href="(\/docs(?:\/[^"#]*)?)(?:#([^"]+))?"/g)) {
+        if (!built.has(to)) throw new Error(`${path}: links to ${to}, which is not a page`);
+        if (id && !built.get(to).includes(`id="${id}"`)) throw new Error(`${path}: links to ${to}#${id}, which is not there`);
+      }
     }
 
     for (const route of excludedRoutes) {

@@ -1,21 +1,21 @@
-import React, { memo } from "react";
+import React, { memo, useState } from "react";
 import { FadeIn } from "../components/ui";
 import { withTerms } from "../components/Term";
-import { Blueprint } from "../docs/blueprint/Blueprint";
-import { TIMELINE } from "../docs/blueprint/timeline";
+import { Article } from "../docs/guide/Article";
+import { GUIDE, GUIDE_VERSION, guidePageOf, guidePath } from "../docs/guide/pages";
+import { Num, Rich, Shot } from "../docs/guide/parts";
+import { GuideSearch } from "../docs/guide/search";
+import { TOUR, TOUR_SHOT } from "../docs/guide/tour";
 import type { PageProps } from "../types";
 
 /* ─────────────────────────────────────────────────────────────────
-   Docs: a welcome, the app as a blueprint, and a map.
+   Docs: a welcome, the app with its parts numbered, and the guide.
 
-   The top teaches the app to someone who has never used a DAW: the Timeline
-   drawn from the real capture, each part explained in everyday words, with
-   music terms explained where they appear (src/docs/glossary.ts). Below it,
-   the guides to come, then the technical documentation, which still lives in
-   the Aestra repository next to the code ("the website orchestrates, the repos
-   own truth"). Every repository link points at a file on main; when a file
-   moves, fix the link rather than copying its text onto the site.
-   See docs/docs-blueprint.md for how the blueprint works.
+   /docs is this page; /docs/<slug> is one page of the guide (src/docs/guide,
+   see docs/docs-guide.md). Below the guide is the technical documentation,
+   which still lives in the Aestra repository next to the code ("the website
+   orchestrates, the repos own truth"). Every repository link points at a file
+   on main; when a file moves, fix the link rather than copying its text.
    ───────────────────────────────────────────────────────────────── */
 
 const REPO = "https://github.com/currentsuspect/Aestra/blob/main";
@@ -23,49 +23,29 @@ const REPO = "https://github.com/currentsuspect/Aestra/blob/main";
 type Item = { title: string; note?: string; href?: string; page?: string; soon?: boolean };
 type Group = { n: string; title: string; lede: string; items?: Item[]; sub?: { title: string; items: Item[] }[] };
 
+/* The guide's own groups come from pages.json; the site's other pages join "Look things up". */
+const SITE_PAGES: Item[] = [
+  { title: "Recovery Center", note: "Recover a project, or write a bug report with the details filled in.", href: "/recovery", page: "recovery" },
+  { title: "Changelog", note: "Every release, with animated previews for many changes.", href: "/changelog", page: "changelog" },
+  { title: "Roadmap", note: "What works, what's being built, what's next.", href: "/roadmap", page: "roadmap" },
+];
+
 const GROUPS: Group[] = [
-  {
-    n: "01",
-    title: "Explore Aestra",
-    lede: "Each part of the app, what it's for, and how to find your way around it.",
+  ...GUIDE.map((g, i) => ({
+    n: String(i + 1).padStart(2, "0"),
+    title: g.title,
+    lede: g.lede,
     items: [
-      { title: "Timeline", note: "Where [[track|tracks]] and [[clip|clips]] become a song.", href: "#explore" },
-      { title: "Piano Roll", note: "Write melodies and chords note by note.", soon: true },
-      { title: "Arsenal", note: "A [[step sequencer]] you play, for beats and patterns.", soon: true },
-      { title: "Mixer", note: "Balance your tracks and decide where their sound goes, called [[routing]].", soon: true },
-      { title: "Automation", note: "Changes you draw over time, like a volume that rises in the chorus.", soon: true },
-      { title: "Effects and plugins", note: "Eleven [[effect|effects]] come with Aestra, and other [[plugin|plugins]] load beside them.", soon: true },
+      ...g.pages.map((p): Item => ({
+        title: p.title,
+        note: p.summary,
+        ...(p.written ? { href: guidePath(p.slug), page: guidePath(p.slug).slice(1) } : { soon: true }),
+      })),
+      ...(i === GUIDE.length - 1 ? SITE_PAGES : []),
     ],
-  },
+  })),
   {
-    n: "02",
-    title: "Learn to make music",
-    lede: "No experience needed. Start with an empty project and finish with a song you can share.",
-    items: [
-      { title: "Creating your first project", soon: true },
-      { title: "Working with samples", soon: true },
-      { title: "Making your first beat", soon: true },
-      { title: "Recording audio", soon: true },
-      { title: "Arranging a track", soon: true },
-      { title: "Mixing and exporting", soon: true },
-    ],
-  },
-  {
-    n: "03",
-    title: "Reference",
-    lede: "For when you know what you're looking for.",
-    items: [
-      { title: "Keyboard shortcuts", soon: true },
-      { title: "Audio configuration", soon: true },
-      { title: "Plugin compatibility", soon: true },
-      { title: "Project management", soon: true },
-      { title: "Troubleshooting", note: "The Recovery Center: recover a project, or write a bug report with the details filled in.", href: "/recovery", page: "recovery" },
-      { title: "Changelog", note: "Every release, with animated previews for many changes.", href: "/changelog", page: "changelog" },
-      { title: "Roadmap", note: "What works, what's being built, what's next.", href: "/roadmap", page: "roadmap" },
-    ],
-  },
-  {
-    n: "04",
+    n: String(GUIDE.length + 1).padStart(2, "0"),
     title: "Under the hood",
     lede: "How Aestra is built and how it works inside. These docs live in the repository, next to the code they describe, so the two change together.",
     sub: [
@@ -109,7 +89,7 @@ const GROUPS: Group[] = [
 ];
 
 const tag = (it: Item) =>
-  it.soon ? "Soon" : it.page ? "On this site" : it.href?.startsWith("#") ? "Above" : "GitHub";
+  it.soon ? "Soon" : it.page?.startsWith("docs/") ? "Read" : it.page ? "On this site" : "GitHub";
 
 // Title and tag share the first line on phones, with the note full width below; three columns from sm up.
 const rowCls =
@@ -156,7 +136,28 @@ const List = ({ items, setPage }: { items: Item[]; setPage: PageProps["setPage"]
   </ul>
 );
 
-export const Docs = memo(({ setPage }: PageProps) => (
+/* The whole window at once, with a number on each part. Pointing at a line lights its number in the picture. */
+const Tour = ({ setPage }: { setPage: PageProps["setPage"] }) => {
+  const [on, setOn] = useState<number | null>(null);
+  return (
+    <div className="guide">
+      <Shot shot={TOUR_SHOT} on={on} eager />
+      <ol className="g-tour m-0 mt-8 p-0 list-none grid sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-2 -mx-3" onPointerLeave={() => setOn(null)}>
+        {TOUR.map((t, i) => (
+          <li key={t.title} className="flex gap-3.5 p-3" onPointerEnter={() => setOn(i)}>
+            <span className="pt-px"><Num n={i + 1} /></span>
+            <span className="min-w-0">
+              <b className="block text-[16px] font-semibold text-fg">{t.title}</b>
+              <span className="block mt-1 text-[15px] leading-relaxed text-muted"><Rich text={t.body} setPage={setPage} /></span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+};
+
+const DocsIndex = ({ setPage }: PageProps) => (
   <div className="pt-32 sm:pt-40 pb-24 sm:pb-32 min-h-screen px-5 sm:px-6">
     <div className="max-w-[1320px] mx-auto">
       {/* Welcome: short, and in one voice. */}
@@ -164,30 +165,31 @@ export const Docs = memo(({ setPage }: PageProps) => (
         <p className="readout mb-5">Docs</p>
         <h1 className="display text-[clamp(3.4rem,1.8rem+5.4vw,7.5rem)]">Welcome.</h1>
         <div className="mt-8 max-w-[34rem] space-y-3 text-[17px] leading-relaxed text-fg-muted">
-          <p>Thanks for choosing Aestra, and for taking the time to understand how it works.</p>
+          <p className="text-left">Thanks for choosing Aestra, and for taking the time to understand how it works.</p>
           <p className="text-fg">Let's find our way around.</p>
         </div>
+        <div className="mt-8 max-w-[34rem]"><GuideSearch setPage={setPage} /></div>
       </FadeIn>
 
-      {/* The app, drawn. */}
-      <section id="explore" className="pt-20 sm:pt-28 scroll-mt-28" aria-labelledby="explore-title">
+      {/* The app, with its parts numbered. */}
+      <section id="explore" className="pt-16 sm:pt-20 scroll-mt-20" aria-labelledby="explore-title">
         <FadeIn>
-          <div className="flex items-baseline justify-between gap-6 border-t border-border-2 pt-4 mb-8 sm:mb-10">
-            <h2 id="explore-title" className="readout m-0">Explore Aestra / 01 · Timeline</h2>
-            <span className="readout text-dim hidden sm:inline">{TIMELINE.parts.length} parts</span>
+          <div className="flex items-baseline justify-between gap-6 border-t border-border-2 pt-4 mb-8">
+            <h2 id="explore-title" className="readout m-0">Explore Aestra</h2>
+            <span className="readout text-dim">{GUIDE_VERSION}</span>
           </div>
-          <Blueprint figure={TIMELINE} />
+          <Tour setPage={setPage} />
         </FadeIn>
       </section>
 
-      {/* Everything else, as a map. */}
+      {/* The guide, then everything else, as a map. */}
       <section className="pt-24 sm:pt-32" aria-label="Contents">
         {GROUPS.map((g) => (
           <div key={g.n} className="pt-12 sm:pt-16 first:pt-0 grid lg:grid-cols-12 gap-8 lg:gap-6">
             <FadeIn className="lg:col-span-4">
               <p className="readout mb-4">{g.n}</p>
               <h2 className="display-2 text-[clamp(2rem,1.2rem+2.6vw,3.2rem)]">{g.title}</h2>
-              <p className="mt-5 text-muted text-[15px] leading-relaxed max-w-sm">{g.lede}</p>
+              <p className="mt-5 text-left text-muted text-[15px] leading-relaxed max-w-sm">{g.lede}</p>
             </FadeIn>
             <FadeIn delay={0.05} className="lg:col-span-8">
               {g.items && <List items={g.items} setPage={setPage} />}
@@ -203,4 +205,9 @@ export const Docs = memo(({ setPage }: PageProps) => (
       </section>
     </div>
   </div>
-));
+);
+
+export const Docs = memo(({ page, setPage }: PageProps & { page: string }) => {
+  const guide = guidePageOf(page);
+  return guide ? <Article key={guide.slug} page={guide} setPage={setPage} /> : <DocsIndex setPage={setPage} />;
+});

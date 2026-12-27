@@ -24,6 +24,11 @@
       "statusCode": 301
     },
     {
+      "source": "/docs/:slug/index.html",
+      "destination": "/docs/:slug",
+      "statusCode": 301
+    },
+    {
       "source": "/image-sitemap.xml",
       "destination": "/sitemap.xml",
       "statusCode": 301
@@ -134,7 +139,7 @@
       ]
     },
     {
-      "source": "/(features|pricing|changelog|docs|download|plugins|privacy|terms|about|roadmap|recovery|donate|404)",
+      "source": "/(features|pricing|changelog|docs|docs/[^/.]+|download|plugins|privacy|terms|about|roadmap|recovery|donate|404)",
       "headers": [
         {
           "key": "Cache-Control",
