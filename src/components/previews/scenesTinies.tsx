@@ -306,7 +306,7 @@ const takesOnGrid: Scene = {
         {beats.map((i) => <line key={i} x1={x0 + i * step} x2={x0 + i * step} y1={46} y2={BOTTOM} stroke={now ? D.meter : D.t2} strokeWidth={2} opacity={rec > x0 + i * step ? 1 : 0.25} />)}
         <g>
           <rect x={x0} y={64} width={Math.max(0, rec - x0)} height={140} fill={red} />
-          <rect x={x0} y={64} width={Math.max(0, rec - x0)} height={BAND} fill={D.error} />
+          <rect x={x0} y={64} width={Math.max(0, rec - x0)} height={BAND} fill={D.errorSolid} />
           {rec > 110 && <Label x={x0 + 12} y={80} size={14} weight={650} color={D.onError}>Take 1</Label>}
           {beats.map((i) => {
             const x = x0 + i * step + late;
