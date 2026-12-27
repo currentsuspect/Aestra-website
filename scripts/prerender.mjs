@@ -250,12 +250,11 @@ const assertHead = async (page, route) => {
   return head;
 };
 
-/* Three rows — Windows, Linux, Source — since macOS was cut. Before the beta
-   (25 Dec, the visitor's time) Windows and Linux link to building from source;
-   from then on to their installers on update.aestra.studio. Either way a page
-   that silently loses its actions should still fail. */
+/* Three rows (Windows, Linux, Source) since macOS was cut. Windows and Linux
+   link to their installers on update.aestra.studio, also in the static HTML.
+   A page that silently loses its actions should fail the build. */
 const DOWNLOAD_ANCHOR_COUNT = 3;
-const DOWNLOAD_CTA_LABELS = ["Build from source", "Download for Windows", "Download for Linux", "View source"];
+const DOWNLOAD_CTA_LABELS = ["Download for Windows", "Download for Linux", "View source"];
 
 const assertDownloadAnchors = async (page) => {
   const actions = await page.evaluate((labels) =>

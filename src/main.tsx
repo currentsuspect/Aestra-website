@@ -32,7 +32,7 @@ if (typeof modelContext?.provideContext === "function") {
         inputSchema: { type: "object", properties: {} },
         execute: () => ({
           name: "Aestra",
-          description: "A free, lightweight app for making music, built to run well on old laptops. Eleven effects come in the box. In alpha on Windows and Linux.",
+          description: "A free, lightweight app for making music, built to run well on old laptops. Eleven effects come in the box. In public beta on Windows and Linux.",
           url: "https://www.aestra.studio",
           docs: "https://www.aestra.studio/docs",
           pricing: "https://www.aestra.studio/pricing",

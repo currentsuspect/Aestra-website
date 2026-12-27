@@ -2,7 +2,6 @@ import React from "react";
 import { ChevronDown } from "lucide-react";
 import { Button, FadeIn } from "../components/ui";
 import type { PageProps } from "../types";
-import { usePhase } from "../launch/clock";
 
 /* Pricing: the whole DAW is free :), then Free (Core) and Supporter
    side by side, the row-by-row credits, and Founding Supporters last.
@@ -19,7 +18,7 @@ const tiers = [
     sub: "forever",
     annual: "",
     tagline: "The whole DAW and every plugin Aestra makes. Nothing is locked.",
-    cta: "Request early access",
+    cta: "Download Aestra",
     features: [
       "Unlimited tracks and loops",
       "Loop-based sequencer and piano roll",
@@ -55,7 +54,7 @@ const compareGroups: { label: string; rows: [string, boolean, boolean][] }[] = [
   {
     label: "Engine",
     rows: [
-      ["Use your own VST3 and CLAP plugins (Linux and Windows, in alpha)", true, true],
+      ["Use your own VST3 and CLAP plugins (Linux and Windows, in beta)", true, true],
       ["Routing map",               true, true],
       ["Audition (hear your mix on phone, earbuds, car)",    true, true],
       ["Export to audio files",       true, true],
@@ -112,8 +111,7 @@ const Mark = ({ on }: { on: boolean }) =>
 const GRID = "grid grid-cols-[minmax(0,1fr)_72px_88px] sm:grid-cols-[minmax(0,1fr)_130px_150px]";
 const GRID_SM = "grid grid-cols-[minmax(0,1fr)_64px_80px] sm:grid-cols-[minmax(0,1fr)_76px_92px]";
 
-export const Pricing = ({ onEarlyAccess }: PageProps) => {
-  const phase = usePhase();
+export const Pricing = ({ setPage, onSignUp }: PageProps) => {
   return (
   <div className="pt-28 sm:pt-32 pb-24 sm:pb-32 min-h-screen px-5 sm:px-6">
     <div className="max-w-[1320px] mx-auto">
@@ -145,10 +143,10 @@ export const Pricing = ({ onEarlyAccess }: PageProps) => {
               <Button
                 size="lg"
                 variant={t.name === "Supporter" ? "primary" : "secondary"}
-                onClick={() => onEarlyAccess?.(t.name === "Supporter" ? "supporter-notify" : "early-access")}
+                onClick={() => t.name === "Supporter" ? onSignUp?.("supporter-notify") : setPage("download")}
                 className="justify-center w-full text-center"
               >
-                {t.name === "Supporter" || phase === "site" ? t.cta : phase === "out" ? "Download Aestra" : "Get a note when it opens"}
+                {t.cta}
               </Button>
             </div>
             <details className="tier-details mt-8 border-t border-border">
@@ -243,7 +241,7 @@ export const Pricing = ({ onEarlyAccess }: PageProps) => {
         <div className="mt-10 flex flex-col sm:flex-row sm:items-center gap-4">
           <Button
             size="lg"
-            onClick={() => onEarlyAccess?.("founder-waitlist")}
+            onClick={() => onSignUp?.("founder-waitlist")}
           >
             Join the waitlist
           </Button>

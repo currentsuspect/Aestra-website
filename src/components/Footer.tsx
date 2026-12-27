@@ -31,8 +31,8 @@ const InternalLink = ({
 
 export const Footer = memo(({ setPage }: PageProps) => {
   return (
-    <footer className="bg-surface">
-      <div className="max-w-[1320px] mx-auto px-5 sm:px-6 py-14">
+    <footer className="bg-surface px-4 sm:px-6">
+      <div className="max-w-[1320px] mx-auto py-14">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-8">
           <div className="col-span-2">
             <div className="flex items-center gap-2.5 mb-4">
@@ -42,7 +42,7 @@ export const Footer = memo(({ setPage }: PageProps) => {
             <p className="text-sm text-muted max-w-sm leading-relaxed mb-6">
               A free app for making music, for the person with something to say and the old laptop they have to say it on. In beta, on Windows and Linux.
             </p>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 -ml-2.5">
               <a
                 href="https://x.com/aestrastudios"
                 target="_blank"

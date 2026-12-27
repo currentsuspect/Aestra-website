@@ -53,7 +53,7 @@ export const softwareApplication = () => ({
     "Loop-first workflow with patterns and an Arsenal step sequencer",
     "Visual signal routing",
     "Eleven built-in effects: EQ, Compressor, Verb, Delay, Limit, OTT, Transient, Sat, Filter, Drift and LFO",
-    "VST3 and CLAP plugin hosting in a separate process, on Linux and Windows (alpha)",
+    "VST3 and CLAP plugin hosting in a separate process, on Linux and Windows (beta)",
   ],
   offers: {
     "@type": "Offer",

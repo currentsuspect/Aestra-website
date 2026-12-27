@@ -1,7 +1,6 @@
-// The launch clock: the server's time, the visitor's time zone (from Vercel's IP lookup), the phase, and, only once
-// it is 25 December where the visitor is, the beta downloads. The donate link (Paystack) comes with every answer,
-// so /donate can show it whenever it is set. Never cached: each answer is for one visitor, now.
-import { CLOSE_AT, DOWNLOAD_HOST, launchAt, phaseAt, validZone } from "../shared/launch.js";
+// The beta downloads (links, version, size) and the donate link (Paystack), for every page that shows them. The name is
+// from the launch; the address stays so nothing that asks it breaks. Never cached: a new build shows straight away.
+import { DOWNLOAD_HOST, downloadUrl, type Downloads } from "../shared/downloads.js";
 import { donateUrl } from "../shared/donate.js";
 
 // The beta's files live on update.aestra.studio (Cloudflare: the R2 bucket aestra-releases behind the aestra-update
@@ -41,13 +40,13 @@ async function published(): Promise<Published> {
   return pending;
 }
 
-async function downloads() {
+async function downloads(): Promise<Downloads | null> {
   const env = (name: string) => process.env[name]?.trim() || null;
   const found = await published();
   const overridden = Boolean(env("BETA_WINDOWS_URL") || env("BETA_LINUX_URL"));
-  const windows = env("BETA_WINDOWS_URL") ?? (found.windows ? `${DOWNLOAD_HOST}/download/windows` : null);
-  const linux = env("BETA_LINUX_URL") ?? (found.linux ? `${DOWNLOAD_HOST}/download/linux` : null);
-  if (!windows && !linux) return null; // launched, but nothing is up yet: the page says so
+  const windows = env("BETA_WINDOWS_URL") ?? (found.windows ? downloadUrl("windows") : null);
+  const linux = env("BETA_LINUX_URL") ?? (found.linux ? downloadUrl("linux") : null);
+  if (!windows && !linux) return null; // nothing is up: the page says so
   // When a link is overridden, the published files may not be what it serves, so their version and size are not
   // shown; BETA_VERSION / BETA_SIZE_MB still can be. Megabytes of a million bytes, as the trailer shows.
   const largest = overridden ? 0 : Math.max(found.windows?.size ?? 0, found.linux?.size ?? 0);
@@ -64,17 +63,8 @@ export default {
     if (request.method !== "GET") {
       return Response.json({ error: "Method not allowed" }, { status: 405, headers: { Allow: "GET" } });
     }
-    // Vercel sets this from the visitor's IP. Off Vercel (local dev) the page may say which zone it is in.
-    const header = validZone(request.headers.get("x-vercel-ip-timezone"));
-    const tz = header ?? validZone(new URL(request.url).searchParams.get("tz")) ?? "UTC";
-    const now = Date.now();
-    const phase = phaseAt(now, tz);
     return Response.json(
-      {
-        now, tz, phase, closeAt: CLOSE_AT, launchAt: launchAt(tz),
-        downloads: phase === "out" ? await downloads() : null,
-        donate: donateUrl(process.env.PAYSTACK_DONATE_URL),
-      },
+      { downloads: await downloads(), donate: donateUrl(process.env.PAYSTACK_DONATE_URL) },
       { headers: { "Cache-Control": "no-store" } },
     );
   },

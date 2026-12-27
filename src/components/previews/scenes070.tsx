@@ -1,8 +1,8 @@
 import React from "react";
 import {
-  D, tone, type Scene, W, k, ek, keys, path2, lerp, clamp, within,
+  D, tone, type Scene, W, k, ek, keys, path2, clamp, within,
   Label, Panel, PluginWindow, Button, Keycap, Cursor, Menu, Ruler, Bed, Playhead, Clip, TrackHead,
-  Crop, Roll, rollX, grid, menuRowY, Caption, Meter, Strip, Check, Era, peaks, wavePath, type Note,
+  Crop, Roll, rollX, grid, menuRowY, Caption, Meter, Check, Era, peaks, wavePath, type Note,
 } from "./kit";
 import { EQ_ACCENT, EqGrid, curvePath, eqGeom, type Band } from "./eq";
 
@@ -505,87 +505,6 @@ const soloMaster: Scene = {
   },
 };
 
-const masterEffects: Scene = {
-  title: "Master hosts effects; levels hold", dur: 5.4,
-  draw: (t) => {
-    const lvl = 0.7 + 0.12 * Math.sin(t * 9);
-    const inserts = ["EQ", "Comp", "Limit"].filter((_, i) => t > 1 + i * 0.7);
-    return (
-      <Panel title="Mixer">
-        <Strip x={40} y={36} h={192} name="Keys" slot={1} level={lvl} inserts={["EQ"]} />
-        <Strip x={116} y={36} h={192} name="Keys Bus" slot={1} level={lvl} inserts={[]} />
-        <Strip x={210} y={36} h={192} name="Master" slot={7} level={lvl} inserts={inserts} sel />
-        <g transform="translate(310 60)">
-          <Label x={0} y={0} size={11} color={D.t1}>Through the bus: same level as direct.</Label>
-          <Label x={0} y={22} size={11} color={D.t1}>Master takes effects like any channel.</Label>
-          <Label x={0} y={44} size={11} color={D.t1}>Automation lanes automate again.</Label>
-          <Label x={0} y={66} size={11} color={D.t1}>Remove and re-add: the insert area</Label>
-          <Label x={0} y={82} size={11} color={D.t1}>doesn't stick.</Label>
-        </g>
-      </Panel>
-    );
-  },
-};
-
-const routingUndo: Scene = {
-  title: "Undoable routing, loops blocked", dur: 6,
-  draw: (t) => {
-    const A = { x: 110, y: 120 };
-    const B = { x: 300, y: 120 };
-    const C = { x: 490, y: 120 };
-    const draw1 = k(t, 0.4, 1.2);
-    const undone = t > 1.8 && t < 2.6;
-    const loopTry = k(t, 3.2, 4);
-    const blocked = t > 4;
-    const node = (p: { x: number; y: number }, n: string) => (
-      <g>
-        <rect x={p.x - 50} y={p.y - 22} width={100} height={44} rx={4} fill={D.panel} stroke={D.border} />
-        <Label x={p.x} y={p.y + 4} size={11.5} anchor="middle" color={D.t1}>{n}</Label>
-      </g>
-    );
-    return (
-      <Panel title="Routing">
-        {node(A, "Drums")}
-        {node(B, "Bus A")}
-        {node(C, "Bus B")}
-        <path d={`M${B.x + 50} ${B.y}H${C.x - 50}`} stroke={D.t3} strokeWidth={1.5} />
-        {!undone && <path d={`M${A.x + 50} ${A.y}H${lerp(A.x + 50, B.x - 50, draw1)}`} stroke={D.violet} strokeWidth={2} />}
-        {t > 3.2 && (
-          <path d={`M${C.x} ${C.y + 22}V${C.y + 60}H${lerp(C.x, A.x, loopTry)}${loopTry > 0.99 ? `V${A.y + 22}` : ""}`} stroke={blocked ? D.error : D.t2} strokeWidth={2} fill="none" strokeDasharray={blocked ? "5 4" : undefined} />
-        )}
-        {blocked && <Label x={300} y={206} size={11} anchor="middle" color={D.error}>Bus B → Drums would loop. Blocked.</Label>}
-        <Keycap x={24} y={36} label="Ctrl+Z" on={within(t, 1.8, 2.1)} />
-        <Keycap x={84} y={36} label="Ctrl+Y" on={within(t, 2.6, 2.9)} />
-        <Label x={150} y={51} size={10.5} color={D.t3}>{t < 3.2 ? "Reroutes and sends undo like any edit" : ""}</Label>
-      </Panel>
-    );
-  },
-};
-
-const bounceSends: Scene = {
-  title: "Solo bounce with sends", dur: 5.4,
-  draw: (t) => {
-    const now = t > 2.7;
-    const len = k(now ? t - 2.7 : t, 0.3, 2);
-    const g = grid(6, 20, 560);
-    const dry = peaks(120, 5, "keys");
-    const tail = Array.from({ length: 60 }, (_, i) => 0.35 * Math.exp(-i / 18));
-    const p = now ? [...dry, ...tail] : [...dry, ...tail.map(() => 0)];
-    const shown = p.slice(0, Math.floor(p.length * len));
-    return (
-      <Panel title="Bounce · Keys (solo)">
-        <Era now={now} />
-        <Ruler x={20} y={38} w={560} bars={6} />
-        <Bed x={20} y={56} w={560} h={110} bars={6} />
-        <path d={wavePath(shown.length > 1 ? shown : [0, 0], 20, 70, (shown.length / p.length) * 560, 80)} fill={now ? D.meter : D.t2} opacity={0.8} />
-        <rect x={g(5)} y={60} width={g(7) - g(5)} height={100} fill="none" stroke={now ? D.meter : D.warn} strokeDasharray="4 3" opacity={len > 0.9 ? 1 : 0} />
-        <Label x={g(5) + 6} y={176} size={10} color={now ? D.meter : D.warn} opacity={len > 0.9 ? 1 : 0}>{now ? "reverb return included" : "send return missing"}</Label>
-        <Label x={20} y={214} size={10.5} color={D.t3}>The bounce matches the full mix, return path and all.</Label>
-      </Panel>
-    );
-  },
-};
-
 const bounceSpeed: Scene = {
   title: "Solo bounce at clip speed", dur: 5,
   draw: (t) => {
@@ -740,9 +659,6 @@ export const V070: Record<string, Scene> = {
   "v0.7.0-alpha:now-you-can-arrange-clips-freely": searchRoute,
   "v0.7.0-alpha:the-piano-roll-view-no-longer": noFollow,
   "v0.7.0-alpha:soloing-a-track-now-silences-clips": soloMaster,
-  "v0.7.0-alpha:routing-audio-through-a-mixer-channel": masterEffects,
-  "v0.7.0-alpha:routing-changes-are-now-undoable-ctrlz": routingUndo,
-  "v0.7.0-alpha:solo-bouncing-a-track-now-includes": bounceSends,
   "v0.7.0-alpha:solo-bouncing-a-clip-with-speed": bounceSpeed,
   "v0.7.0-alpha:deleting-clips-no-longer-risks-crashing": deleteNoCrash,
   "v0.7.0-alpha:now-you-can-trim-clips-and": trimSurvives,

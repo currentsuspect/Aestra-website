@@ -53,8 +53,8 @@ The live rule is on `aestra.studio` under Security -> WAF -> Rate limiting rules
 ## Donations
 
 From the beta (25 Dec 2026) Aestra takes donations, not payments for a tier. `/donate` shows a button to a
-**Paystack Payment Page** (hosted by Paystack, amount chosen by the donor). Pressing a download button on the launch
-or /download page starts the download and then moves to `/donate?from=windows|linux`.
+**Paystack Payment Page** (hosted by Paystack, amount chosen by the donor). Pressing a download button on
+/download starts the download and then moves to `/donate?from=windows|linux`.
 
 Set the page's link in Vercel Project Settings as `PAYSTACK_DONATE_URL` (server-side, no `VITE_` prefix). It reaches
 the browser through `/api/launch`, so changing it needs no rebuild. Only `https://paystack.shop/pay/...` or
@@ -91,11 +91,12 @@ vercel deploy --prebuilt --prod
 - `api/waitlist.ts` is the server-side waitlist/Resend endpoint
 - `shared/*` is imported by both `src/` and `api/`; keep it dependency-free so the function bundle stays clean
 
-## Beta downloads (from 25 December)
+## Beta downloads
 
 The installers are served from Cloudflare, not from this site: `https://update.aestra.studio/download/windows` and
 `/download/linux` always redirect to the newest build (the R2 bucket `aestra-releases` behind the `aestra-update`
 Worker, whose source is in the Aestra repo under `tools/update/worker`). The Beta Installer workflow there publishes a
 build when run by hand with `publish: stable`. `/api/launch` reads each platform's `installer.json` for the version and
-size and sends the links only once a build is up, so a new build needs no change here.
+size. If a platform has no build up, its link is null and /download points at building from source instead. A new build
+needs no change here.
 `BETA_WINDOWS_URL`, `BETA_LINUX_URL`, `BETA_VERSION` and `BETA_SIZE_MB` in Vercel override those if ever needed.
