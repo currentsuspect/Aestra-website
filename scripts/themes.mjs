@@ -22,7 +22,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { homedir } from "node:os";
 
 /* The theme a first-time visitor sees. One line to change; then run this script. */
-const DEFAULT_THEME = "solace-dark";
+const DEFAULT_THEME = "ember-dark";
 
 const SNAPSHOT = "src/theme/kit.json";
 const OUT_CSS = "src/theme/themes.css";
