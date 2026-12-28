@@ -94,12 +94,12 @@ const Section = ({
 
 
 /* One fact per cell. Each is checkable: the version from the changelog, the size from the
-   published installers (0.9.0-beta.1: Windows 7.4 MB, Linux 6.9 MB). */
+   published installers (0.9.0-beta.2: Windows 7.6 MB, Linux 7.2 MB). */
 const FACTS: { cap: string; value: string; small?: string }[] = [
   { cap: "Status", value: "Beta", small: LATEST.version.replace(/-.*$/, "") },
   { cap: "Public beta since", value: "25 Dec 2026" },
   { cap: "Runs on", value: "Windows · Linux" },
-  { cap: "Download", value: "About 7 MB" },
+  { cap: "Download", value: "Under 8 MB" },
   { cap: "Price", value: "Free", small: "the whole DAW" },
 ];
 

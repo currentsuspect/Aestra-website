@@ -10,7 +10,7 @@ export const SITE = {
   name: "Aestra",
   url: ORIGIN,
   description:
-    "Aestra is a free DAW for Windows and Linux: a 7 MB download that runs on old laptops with 4 GB of RAM, with a sampler, piano roll and 11 effects built in. The free beta is out now.",
+    "Aestra is a free DAW for Windows and Linux: a download under 8 MB that runs on old laptops with 4 GB of RAM, with a sampler, piano roll and 11 effects built in. The free beta is out now.",
   twitter: "@aestrastudios",
   twitterUrl: "https://x.com/aestrastudios",
   github: "https://github.com/currentsuspect/Aestra",
@@ -47,7 +47,7 @@ export const softwareApplication = () => ({
   downloadUrl: `${ORIGIN}/download`,
   softwareRequirements:
     "Windows or Linux. A free beta download, or build it from source. macOS isn't supported yet; aiming for early 2027 if enough people need it.",
-  screenshot: `${ORIGIN}/og-image-2026-12.png`,
+  screenshot: `${ORIGIN}/og-image-2026-12b.png`,
   featureList: [
     "Runs light on modest hardware",
     "Loop-first workflow with patterns and an Arsenal step sequencer",
