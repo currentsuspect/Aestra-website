@@ -141,7 +141,7 @@ Aestra is positioned as a native DAW for producers who value:
 
 ## Status
 
-Aestra is in **public beta**. The current release is **v0.9.0-beta.1** (25 December 2026), free on Windows and Linux. Fixes follow as beta.2, beta.3 and so on, then 0.9.0.
+Aestra is in **public beta**. The current release is **v0.9.0-beta.2** (28 December 2026), free on Windows and Linux. Fixes follow as beta.3 and so on, then 0.9.0.
 
 ## What is NOT in scope
 
