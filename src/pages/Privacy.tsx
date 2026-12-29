@@ -2,7 +2,7 @@ import React, { memo } from "react";
 import { ArrowRight } from "lucide-react";
 import type { PageProps } from "../types";
 
-const LAST_UPDATED = "2026-11-16";
+const LAST_UPDATED = "2026-12-29";
 const formattedDate = new Date(LAST_UPDATED).toLocaleDateString("en-US", {
   year: "numeric",
   month: "long",
@@ -29,7 +29,9 @@ export const Privacy = memo(({ setPage }: PageProps) => (
           <h2 className="text-[15px] font-medium text-fg mb-3">What we collect</h2>
           <ul className="space-y-2 list-disc list-inside text-muted">
             <li><span className="text-fg-muted">Waitlist details</span> — your email address and, where the form asks for them, your name and current DAW.</li>
-            <li><span className="text-fg-muted">Hosting logs</span> — like any web host, ours (Vercel) sees the technical details of a request, such as your IP address, the page you asked for and your browser, in order to serve the site and keep it secure. We don't run analytics or tracking of our own on top of that.</li>
+            <li><span className="text-fg-muted">Hosting logs</span> — like any web host, ours (Vercel) sees the technical details of a request, such as your IP address, the page you asked for and your browser, in order to serve the site and keep it secure.</li>
+            <li><span className="text-fg-muted">Counts</span>: how many times Aestra was downloaded, and how many copies are in use each week. These are totals. We never know who you are.</li>
+            <li><span className="text-fg-muted">Crash reports</span>: only the ones you choose to send.</li>
           </ul>
         </section>
 
@@ -37,9 +39,10 @@ export const Privacy = memo(({ setPage }: PageProps) => (
           <h2 className="text-[15px] font-medium text-fg mb-3">What we don't collect</h2>
           <ul className="space-y-2 list-disc list-inside text-muted">
             <li>No cookies for tracking or advertising.</li>
-            <li>No analytics, tracking pixels or third-party scripts, fonts or embeds on this website.</li>
+            <li>No analytics service, tracking pixels or third-party scripts, fonts or embeds on this website.</li>
+            <li>No ID for you or your computer, and no profile of what you do.</li>
             <li>No sale of personal data to third parties. Ever.</li>
-            <li>No access to your music, projects, or files.</li>
+            <li>No looking at your music, projects or files. The one thing that can hold a piece of them is a crash report you choose to send, explained below.</li>
           </ul>
         </section>
 
@@ -72,11 +75,26 @@ export const Privacy = memo(({ setPage }: PageProps) => (
         </section>
 
         <section>
-          <h2 className="text-[15px] font-medium text-fg mb-3">Aestra desktop app</h2>
+          <h2 className="text-[15px] font-medium text-fg mb-3">What Aestra sends</h2>
+          <p className="text-muted mb-3">
+            Your music, projects, settings and what Muse learns about you stay on your computer. Aestra goes online by
+            itself for one thing, looking for updates, and you can turn that off.
+          </p>
+          <ul className="space-y-2 list-disc list-inside text-muted">
+            <li><span className="text-fg-muted">Update check</span>: shortly after it starts, then once a day, Aestra asks our server if there is a newer version for your system. Turn it off in Settings &gt; Updates.</li>
+            <li><span className="text-fg-muted">Weekly count</span>: once a week, that check also says "first time this week" and which version you have. We add one to a total. Aestra tells you before the first time, and "Count this copy" in Settings &gt; Updates turns it off.</li>
+            <li><span className="text-fg-muted">Crash reports</span>: after a crash, Aestra asks you, every time. Nothing is sent unless you press Send. A report has the version, your system, where it crashed, the plugin involved if there was one, and the last lines of the log. On Windows it also has a small snapshot of the memory Aestra was using at that moment, which can include bits of what you had open. We take your account name out of the text, you can read it first, and we delete it after 90 days.</li>
+            <li><span className="text-fg-muted">Things you ask for</span>: updates, the demo song and helper tools are downloaded from our server when you choose them.</li>
+            <li><span className="text-fg-muted">Early access keys</span>: if we gave you one, we keep the day it was last used, the system and the last build it downloaded.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 className="text-[15px] font-medium text-fg mb-3">How downloads are counted</h2>
           <p className="text-muted">
-            The Aestra desktop application does not collect or transmit any personal data.
-            All audio processing, project files, and settings are stored locally on your machine.
-            If you opt into telemetry for improving the product, it is anonymous and can be disabled at any time in settings.
+            When someone downloads Aestra we add one to a total for that day, version and system, and where the link was
+            posted, such as YouTube or Discord. We don't store your IP address, browser or country with it. Our download
+            server runs on Cloudflare, which, like any host, handles your IP address to send you the file.
           </p>
         </section>
 
