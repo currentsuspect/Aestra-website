@@ -481,8 +481,8 @@ const FAQ = memo(({ setPage }: PageProps) => {
       ),
     },
     {
-      q: "When will Aestra be ready?",
-      a: "It's in beta. You can make a track in it today, but expect rough edges. The public beta has been out since 25 December 2026, on Windows and Linux.",
+      q: "Is Aestra out yet?",
+      a: "Yes. The public beta launched on 25 December 2026, and it's a free download for Windows and Linux. You can make a track in it today, but expect rough edges.",
     },
   ];
   // FAQ markup is read back from the rendered answers, so it always says
