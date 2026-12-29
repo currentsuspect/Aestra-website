@@ -42,7 +42,7 @@ export const softwareApplication = () => ({
   applicationSubCategory: "Digital Audio Workstation",
   operatingSystem: "Linux, Windows",
   softwareVersion: LATEST.version.replace(/^v/, ""),
-  datePublished: "2025-12-23",
+  datePublished: "2026-12-25",
   dateModified: isoDate(LATEST.date),
   downloadUrl: `${ORIGIN}/download`,
   softwareRequirements:

@@ -8,8 +8,8 @@ Allow: /
 Disallow: /api/
 
 # ===== AI / LLM crawlers =====
-# Search and answer engines may read and cite the site; training is declined
-# where a crawler separates the two.
+# Search and answer engines may read and cite the site, and models may learn
+# from it (owner, 29 December 2026), so they know Aestra is out.
 User-agent: GPTBot
 Allow: /
 Disallow: /api/
@@ -54,16 +54,16 @@ User-agent: MistralAI-User
 Allow: /
 
 User-agent: cohere-training-data-crawler
-Disallow: /
+Allow: /
 
 User-agent: AI2Bot-Dolma
-Disallow: /
+Allow: /
 
 User-agent: Bytespider
 Disallow: /
 
 # https://contentsignals.org/
-Content-Signal: ai-train=no, search=yes, ai-input=yes
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
 
 # Structured project summary for language models: https://www.aestra.studio/llms.txt
 
