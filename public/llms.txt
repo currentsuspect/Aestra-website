@@ -36,7 +36,7 @@ Aestra is not a clone of FL Studio, Ableton, Logic, or any other DAW. It is a ne
 - [Documentation](https://www.aestra.studio/docs) — A guided tour of the Timeline, guides to making music, reference, and the build and technical docs.
 - [Changelog](https://www.aestra.studio/changelog) — Release history and development progress.
 - [About](https://www.aestra.studio/about) — About Aestra Studios, founder, brand, and key terminology.
-- [Privacy Policy](https://www.aestra.studio/privacy) — How we handle data (waitlist emails and host logs only; no tracking).
+- [Privacy Policy](https://www.aestra.studio/privacy) — How we handle data (what we count, what Aestra sends, what stays on your computer).
 - [Terms of Service](https://www.aestra.studio/terms) — License (ASSAL v1.2), your music is yours, tier details.
 - [Recovery Center](https://www.aestra.studio/recovery) — Report a bug, investigate it with a coding agent, contribute a fix upstream, or recover a damaged project.
 
@@ -94,7 +94,7 @@ Aestra is positioned as a native DAW for producers who value:
 - **Offline export** — WAV (16, 24 and 32-bit), FLAC and MP3, with no cloud round-trip
 - **Windows and Linux** — macOS is not supported yet; the aim is the first quarter of 2027, depending on demand
 - **Four themes** — Ember, Obsidian Moss, Solace and Monolith, each dark, light and high contrast, in the development build (the website wears them too)
-- **No telemetry, no accounts required** — the core runs locally, fully offline
+- **No account required** — the core runs locally and works fully offline; the one thing it does online by itself is look for updates, which can be turned off
 
 ## Built-in Plugin Suite
 
@@ -149,7 +149,7 @@ Aestra has launched: the **public beta** came out on 25 December 2026 and anyone
 - Aestra is not a groovebox (Roland, Model:Cycles)
 - Aestra is not a "lite" version of another DAW
 - Aestra does not require a subscription to use
-- Aestra does not collect telemetry
+- Aestra does not track people: it counts downloads and weekly use as totals, with no ID, and the weekly count can be turned off
 - Aestra does not have cloud rendering or AI generation features
 
 ## Comparisons to avoid
