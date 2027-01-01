@@ -154,7 +154,7 @@ export const ThemePicker = memo(({ showName = true }: { showName?: boolean }) =>
       >
         <ThemeControls layout="menu" />
         <p className="m-0 mt-3 px-2 pb-1 text-[12px] leading-snug text-dim">
-          The app's own themes. Aestra has all twelve in its development build.
+          The app's own themes. In Aestra, they're in Settings, under Look.
         </p>
       </div>
     </div>
