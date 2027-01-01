@@ -14,7 +14,7 @@ export default {
         ] },
         { shot: { src: "save", w: 840, h: 568, alt: "The Save project window with a name typed in and the Save button at the bottom right." } },
         { p: "Next to the song's name at the top, Aestra shows **Saved** or how many changes are unsaved." },
-        { note: "Beside the **.aes** file you will see folders with the same name that end in **.history**, **.takes** and **.autosave**. They hold your older versions and rescued work. Keep them together with the song." },
+        { note: "Beside the **.aes** file you will see folders with the same name that end in **.history** and **.takes**. They hold your older saves, your versions and rescued work, so keep them together with the song. A third one, **.autosave**, is usually empty: the copies Aestra makes by itself stay in its own folder." },
       ],
     },
     {
