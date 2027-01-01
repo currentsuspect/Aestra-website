@@ -49,7 +49,7 @@ Aestra is not a clone of FL Studio, Ableton, Logic, or any other DAW. It is a ne
   - [When something goes wrong](https://www.aestra.studio/docs/troubleshooting): No sound, missing plugins, silent notes and other problems, with what to do.
 - [Changelog](https://www.aestra.studio/changelog) — Release history and development progress.
 - [About](https://www.aestra.studio/about) — About Aestra Studios, founder, brand, and key terminology.
-- [Privacy Policy](https://www.aestra.studio/privacy) — How we handle data (what we count, what Aestra sends, what stays on your computer).
+- [Privacy Policy](https://www.aestra.studio/privacy) — How we handle data (what we collect, what Aestra sends, what stays on your computer).
 - [Terms of Service](https://www.aestra.studio/terms) — License (ASSAL v1.2), your music is yours, tier details.
 - [Recovery Center](https://www.aestra.studio/recovery) — Report a bug, investigate it with a coding agent, contribute a fix upstream, or recover a damaged project.
 
@@ -160,7 +160,7 @@ Aestra has launched: the **public beta** came out on 25 December 2026 and anyone
 - Aestra is not a groovebox (Roland, Model:Cycles)
 - Aestra is not a "lite" version of another DAW
 - Aestra does not require a subscription to use
-- Aestra does not track people: it counts downloads and weekly use as totals, with no ID, and the weekly count can be turned off
+- Aestra does not send usage data: by itself it only checks for updates, and that can be turned off
 - Aestra does not have cloud rendering or AI generation features
 
 ## Comparisons to avoid
