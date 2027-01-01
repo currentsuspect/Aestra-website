@@ -108,7 +108,8 @@ export const updateMetaTag = (name: string, content: string, useName: boolean = 
 export const buildPageStructuredData = (
   page: string,
   sectionTitle: string,
-  url: string
+  url: string,
+  guide?: { title: string; summary: string; group: string }
 ) => {
   const base = {
     "@context": "https://schema.org",
@@ -133,6 +134,14 @@ export const buildPageStructuredData = (
       "@type": "ListItem",
       position: 2,
       name: sectionTitle,
+      item: guide ? `${ORIGIN}/docs` : url,
+    });
+  }
+  if (guide) {
+    (breadcrumb.itemListElement as { "@type": string; position: number; name: string; item: string }[]).push({
+      "@type": "ListItem",
+      position: 3,
+      name: guide.title,
       item: url,
     });
   }
@@ -195,10 +204,11 @@ export const buildPageStructuredData = (
     base["@graph"].push({
       "@type": "TechArticle",
       "@id": `${url}#docs`,
-      name: "Aestra documentation",
-      headline: "Aestra documentation",
-      description:
-        "Documentation for the Aestra DAW: a guided tour of the Timeline, guides to making music, reference, and the build and technical docs.",
+      name: guide?.title ?? "Aestra documentation",
+      headline: guide?.title ?? "Aestra documentation",
+      ...(guide ? { articleSection: guide.group } : {}),
+      description: guide?.summary ??
+        "Documentation for the Aestra DAW: a guide from installing it to exporting a song, shortcuts, troubleshooting, and the build and technical docs.",
       author: { "@id": `${ORIGIN}/#founder` },
       publisher: { "@id": ORG_ID },
       inLanguage: "en-US",

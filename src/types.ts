@@ -121,7 +121,7 @@ export const PAGE_DESCRIPTIONS = asSEO({
   features: "Create, understand and finish in Aestra: loop-first workflow, an inspectable native engine, routing you can see, translation previews and mix history.",
   pricing: "Aestra pricing: the whole DAW and every Aestra plugin free; Supporter at $5/month, $50/year or KES 300/month by M-Pesa pays for hosted features like shared projects; the first 500 people to back Aestra, by donation or as Supporters, are Founding Supporters.",
   changelog: "Every Aestra release, newest first: what's new, fixed and faster in each version, with the screenshots that shipped with it.",
-  docs: "Find your way around Aestra: the Timeline drawn from the real app, each part explained in plain words, guides to making music, and the build and technical docs.",
+  docs: "Learn Aestra step by step: install it, make your first beat, write melodies, record, mix and export a song. With screenshots, shortcuts and what to do when something goes wrong.",
   download: "Get Aestra for Windows or Linux. The public beta is free to download, or build it from source.",
   plugins: "Eleven effects free in every copy of Aestra: EQ, Compressor, Verb, Delay, Limit, OTT, Transient, Sat, Filter, Drift and LFO, shown as they look in the current build.",
   login: "Aestra accounts aren't built yet. There is nothing to sign in to.",

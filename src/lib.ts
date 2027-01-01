@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { guidePageOf } from "./docs/guide/pages";
 
 export const cn = (...classes: (string | undefined | null | false)[]) => classes.filter(Boolean).join(" ");
 
@@ -72,7 +73,7 @@ const VALID_PAGES = new Set([
 export const resolvePage = (path: string): string => {
   const clean = path.replace(/^\//, "").replace(/\/$/, "");
   if (!clean) return "home";
-  return VALID_PAGES.has(clean) ? clean : "404";
+  return VALID_PAGES.has(clean) || guidePageOf(clean) ? clean : "404";
 };
 
 export const detectOS = (): string => {

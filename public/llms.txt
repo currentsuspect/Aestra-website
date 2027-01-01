@@ -33,7 +33,20 @@ Aestra is not a clone of FL Studio, Ableton, Logic, or any other DAW. It is a ne
 - [Roadmap](https://www.aestra.studio/roadmap) — What has shipped, what is being built, and what comes after the beta.
 - [Download](https://www.aestra.studio/download) — The public beta's installers for Windows and Linux, free. A page to donate, if you want to, follows the download.
 - [Donate](https://www.aestra.studio/donate) — Donate any amount through Paystack to help keep Aestra going. Optional; nothing is locked. A donation counts toward the first 500 Founding Supporters.
-- [Documentation](https://www.aestra.studio/docs) — A guided tour of the Timeline, guides to making music, reference, and the build and technical docs.
+- [Documentation](https://www.aestra.studio/docs) — A step by step guide for people making music, shortcuts, troubleshooting, and the build and technical docs.
+  - [Install Aestra](https://www.aestra.studio/docs/install): Download it and open it for the first time, on Windows or Linux.
+  - [First start and sound](https://www.aestra.studio/docs/sound-setup): The two questions Aestra asks, and picking the right speakers and microphone.
+  - [Your first beat](https://www.aestra.studio/docs/first-beat): Load three sounds, switch on some steps, and put the beat in a song.
+  - [Write melodies and chords](https://www.aestra.studio/docs/piano-roll): Draw notes in the piano roll, and shape how each one plays.
+  - [Play notes yourself](https://www.aestra.studio/docs/play-notes): Use your computer keyboard or a MIDI keyboard as an instrument.
+  - [Arrange on the Timeline](https://www.aestra.studio/docs/timeline): Copy, move, split and mute clips until the loop is a song.
+  - [Record your voice or an instrument](https://www.aestra.studio/docs/recording): Record sound or the notes you play, and find the file afterwards.
+  - [Use your plugins](https://www.aestra.studio/docs/plugins): Load VST3 and CLAP instruments and effects, and what to do when one misbehaves.
+  - [Mix it](https://www.aestra.studio/docs/mixer): Levels, left and right, and effects on each channel.
+  - [Save, versions and recovery](https://www.aestra.studio/docs/save-and-versions): Save a song, go back to an older version, and get work back after a crash.
+  - [Export your song](https://www.aestra.studio/docs/export): Make a WAV, FLAC or MP3, or one file for each part.
+  - [Keyboard shortcuts](https://www.aestra.studio/docs/shortcuts): The keys worth knowing, by the part of Aestra they work in.
+  - [When something goes wrong](https://www.aestra.studio/docs/troubleshooting): No sound, missing plugins, silent notes and other problems, with what to do.
 - [Changelog](https://www.aestra.studio/changelog) — Release history and development progress.
 - [About](https://www.aestra.studio/about) — About Aestra Studios, founder, brand, and key terminology.
 - [Privacy Policy](https://www.aestra.studio/privacy) — How we handle data (what we count, what Aestra sends, what stays on your computer).

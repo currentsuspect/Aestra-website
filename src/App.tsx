@@ -7,6 +7,7 @@ import { LoadingFallback } from "./components/ui";
 import { Hero, Details, Principles, Status, Cost, FAQ as HomeFAQ, FounderCountdown, ClosingCTA } from "./pages/Home";
 import { routeLoaders } from "./routes";
 import { resolvePage, prefersReducedMotion } from "./lib";
+import { groupOf, guidePageOf } from "./docs/guide/pages";
 import type { PageProps } from "./types";
 import type { SignUpPurpose } from "./components/SignUpModal";
 import {
@@ -68,11 +69,13 @@ export const App = () => {
 
   // Update document title, SEO meta, and per-page structured data on navigation
   useEffect(() => {
-    const pageId = (page in PAGE_TITLES ? page : "404") as keyof typeof PAGE_TITLES;
-    const title = PAGE_TITLES[pageId] || PAGE_TITLES["404"];
-    const desc = PAGE_DESCRIPTIONS[pageId] || PAGE_DESCRIPTIONS["home"];
+    // A page of the guide ("docs/mixer") is a docs page with a title, summary and address of its own.
+    const guide = guidePageOf(page);
+    const pageId = (guide ? "docs" : page in PAGE_TITLES ? page : "404") as keyof typeof PAGE_TITLES;
+    const title = guide ? `${guide.title} · Aestra guide` : PAGE_TITLES[pageId] || PAGE_TITLES["404"];
+    const desc = guide ? guide.summary : PAGE_DESCRIPTIONS[pageId] || PAGE_DESCRIPTIONS["home"];
     const keywords = PAGE_KEYWORDS[pageId] || PAGE_KEYWORDS["home"];
-    const path = PAGE_PATHS[pageId] || "/";
+    const path = guide ? `/${page}` : PAGE_PATHS[pageId] || "/";
     const url = `https://www.aestra.studio${path === "/" ? "/" : path}`;
     const ogType = PAGE_OG_TYPES[pageId] || "website";
     const ogImage = PAGE_OG_IMAGES[pageId] || "/og-image-2026-12b.png";
@@ -132,7 +135,7 @@ export const App = () => {
     // Every page, home included, gets its own graph: the static graph in
     // index.html carries only what is true on every page (site, studio,
     // founder), so nothing here repeats it.
-    const pageStructuredData = buildPageStructuredData(pageId, sectionTitle, url);
+    const pageStructuredData = buildPageStructuredData(pageId, sectionTitle, url, guide && { ...guide, group: groupOf(guide.slug)?.title ?? "" });
     let ldScript = document.getElementById("page-structured-data") as HTMLScriptElement | null;
     if (!ldScript) {
       ldScript = document.createElement("script");
@@ -199,7 +202,7 @@ export const App = () => {
   }, []);
 
   const handleSetPage = useCallback((newPage: string) => {
-    setPage(newPage);
+    setPage(newPage.split("#")[0]); // a link may name a section: "docs/mixer#balance"
     const path = newPage === "home" ? "/" : `/${newPage}`;
     window.history.pushState(null, "", path);
   }, []);
@@ -240,7 +243,7 @@ export const App = () => {
   );
 
   const renderPage = () => {
-    switch (page) {
+    switch (page.startsWith("docs/") ? "docs" : page) {
       case "home":
         return (
           <>
@@ -267,7 +270,7 @@ export const App = () => {
       case "changelog":
         return withShell(<LazyPage><Changelog setPage={handleSetPage} /></LazyPage>, "changelog");
       case "docs":
-        return withShell(<LazyPage><Docs setPage={handleSetPage} /></LazyPage>, "docs");
+        return withShell(<LazyPage><Docs page={page} setPage={handleSetPage} /></LazyPage>, "docs");
       case "download":
         return withShell(<LazyPage><Downloads setPage={handleSetPage} onDownloaded={handleDownloaded} /></LazyPage>, "download");
       case "login":

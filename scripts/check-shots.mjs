@@ -11,7 +11,7 @@ import { join } from "node:path";
 import { execFileSync } from "node:child_process";
 
 const PUBLIC = new URL("../public/", import.meta.url).pathname;
-const DIRS = ["changelog", "sessions", "plugins", "about"].map((d) => join(PUBLIC, d));
+const DIRS = ["changelog", "sessions", "plugins", "about", "docs-guide"].map((d) => join(PUBLIC, d));
 const write = process.argv.includes("--write");
 
 const shots = [];

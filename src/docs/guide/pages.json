@@ -1,0 +1,60 @@
+{
+  "version": "0.9.0-beta.2",
+  "groups": [
+    {
+      "title": "Start here",
+      "lede": "Get Aestra running and hear something from it.",
+      "pages": [
+        { "slug": "install", "title": "Install Aestra", "summary": "Download it and open it for the first time, on Windows or Linux.", "written": true },
+        { "slug": "sound-setup", "title": "First start and sound", "summary": "The two questions Aestra asks, and picking the right speakers and microphone.", "written": true }
+      ]
+    },
+    {
+      "title": "Make a beat",
+      "lede": "Drums, melodies and chords, starting from an empty project.",
+      "pages": [
+        { "slug": "first-beat", "title": "Your first beat", "summary": "Load three sounds, switch on some steps, and put the beat in a song.", "written": true },
+        { "slug": "piano-roll", "title": "Write melodies and chords", "summary": "Draw notes in the piano roll, and shape how each one plays.", "written": true },
+        { "slug": "play-notes", "title": "Play notes yourself", "summary": "Use your computer keyboard or a MIDI keyboard as an instrument.", "written": true },
+        { "slug": "arsenal", "title": "Arsenal in depth", "summary": "Swing, chance, ratchets, groups and more than one pattern.", "written": false },
+        { "slug": "finding-sounds", "title": "Finding sounds", "summary": "Your own folders, search and tags in the browser.", "written": false }
+      ]
+    },
+    {
+      "title": "Build the song",
+      "lede": "Turn a beat into something with a beginning and an end.",
+      "pages": [
+        { "slug": "timeline", "title": "Arrange on the Timeline", "summary": "Copy, move, split and mute clips until the loop is a song.", "written": true },
+        { "slug": "recording", "title": "Record your voice or an instrument", "summary": "Record sound or the notes you play, and find the file afterwards.", "written": true },
+        { "slug": "editing-audio", "title": "Edit a recording or a sample", "summary": "Gain, pitch, slices and fades inside an audio clip.", "written": false },
+        { "slug": "automation", "title": "Automation", "summary": "Draw a change over time, like a volume that rises in the chorus.", "written": false }
+      ]
+    },
+    {
+      "title": "Sounds and mix",
+      "lede": "More instruments, effects, and a balance you like.",
+      "pages": [
+        { "slug": "plugins", "title": "Use your plugins", "summary": "Load VST3 and CLAP instruments and effects, and what to do when one misbehaves.", "written": true },
+        { "slug": "mixer", "title": "Mix it", "summary": "Levels, left and right, and effects on each channel.", "written": true },
+        { "slug": "routing", "title": "Routing", "summary": "Send several sounds through one channel, and see where everything goes.", "written": false },
+        { "slug": "audition", "title": "Audition", "summary": "Listen to your mix next to a song you like.", "written": false }
+      ]
+    },
+    {
+      "title": "Finish it",
+      "lede": "Keep your work safe and get a file you can share.",
+      "pages": [
+        { "slug": "save-and-versions", "title": "Save, versions and recovery", "summary": "Save a song, go back to an older version, and get work back after a crash.", "written": true },
+        { "slug": "export", "title": "Export your song", "summary": "Make a WAV, FLAC or MP3, or one file for each part.", "written": true }
+      ]
+    },
+    {
+      "title": "Look things up",
+      "lede": "For when you know what you're looking for.",
+      "pages": [
+        { "slug": "shortcuts", "title": "Keyboard shortcuts", "summary": "The keys worth knowing, by the part of Aestra they work in.", "written": true },
+        { "slug": "troubleshooting", "title": "When something goes wrong", "summary": "No sound, missing plugins, silent notes and other problems, with what to do.", "written": true }
+      ]
+    }
+  ]
+}

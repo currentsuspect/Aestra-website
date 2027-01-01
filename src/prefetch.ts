@@ -7,7 +7,7 @@ import { routeLoaders, type RoutePath } from "./routes";
 const seen = new Set<string>();
 
 function prefetch(path: string): void {
-  const key = path.replace(/^\/+|\/+$/g, "") as RoutePath;
+  const key = path.replace(/^\/+|\/+$/g, "").replace(/^docs\/.*/, "docs") as RoutePath; // the guide is one chunk
   if (seen.has(key) || !(key in routeLoaders)) return;
   seen.add(key);
   // A failed prefetch must never surface: the real navigation retries it.

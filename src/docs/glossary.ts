@@ -133,6 +133,11 @@ export const GLOSSARY: Record<string, GlossaryEntry> = {
     term: "Piano roll",
     meaning: "An editor for notes. Pitch runs up the side like a piano keyboard and time runs across, so each note is a bar you can draw, move or stretch.",
   },
+  octave: {
+    term: "Octave",
+    meaning: "The distance from one note to the next one with the same name, higher or lower: twelve keys on a piano.",
+    aka: ["octaves"],
+  },
   "step sequencer": {
     term: "Step sequencer",
     meaning: "A grid of buttons, one per step of a beat. Turn a step on and that sound plays there. It's the quickest way to program drums.",
