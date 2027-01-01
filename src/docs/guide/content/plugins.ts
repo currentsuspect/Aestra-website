@@ -13,7 +13,7 @@ export default {
           "Use the search, or the filters: **FX** for effects, **Inst** for instruments, and **VST3** or **CLAP** for the format.",
           "If you installed one while Aestra was open, press **Scan**.",
         ] },
-        { shot: { src: "plugins", w: 1060, h: 406, alt: "The Plugins tab beside the mixer, where the list for adding an effect is open.", caption: "Number 4 is the list you get when you add an effect in the mixer.", pins: [[252, 25], [252, 150], [178, 108], [566, 56]] } },
+        { shot: { src: "plugins", w: 1060, h: 406, alt: "The Plugins tab beside the mixer, where the list for adding an effect is open.", caption: "Number 4 is the list you get when you add an effect in the mixer.", pins: [[252, 22], [252, 134], [190, 102], [602, 40]] } },
         { p: "Aestra looks in these folders:" },
         { keys: [
           ["Windows", "`C:\\Program Files\\Common Files\\VST3` and `C:\\Program Files\\Common Files\\CLAP`"],

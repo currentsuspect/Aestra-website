@@ -10,7 +10,7 @@ export default {
       blocks: [
         { steps: [
           "Press **Arsenal** at the top. This is the [[step sequencer]], where beats are made. A new project has one row, **Sampler 1**, and one [[pattern]], two [[bar|bars]] long.",
-          "On the left, open the **Sounds** tab. Press the small place button under the search box and choose **+ Add a folder…**",
+          "On the left, open the **Sounds** tab. Press the small place button under the search box and choose **+ Add a folder…**, then **Choose a Folder…**",
           "Go to the folder that holds your sounds and press **Add to Places**. It stays in that menu from now on.",
           "Click a sound to hear it.",
         ] },
@@ -27,7 +27,7 @@ export default {
           "Press `Space`. The pattern plays in a loop, and you can keep changing it while it plays.",
           "Set the speed: double-click the number under **TEMPO**, type a new one and press `Enter`.",
         ] },
-        { shot: { src: "arsenal", w: 1366, h: 520, alt: "Arsenal with a kick, a hat, a percussion sound and a keys sound, each on its own row of 32 steps.", caption: "The browser on the left, one row for each sound, and the steps. Steps that are on are white.", pins: [[262, 252], [262, 476], [572, 252], [28, 90], [296, 68]] } },
+        { shot: { src: "arsenal", w: 1366, h: 520, alt: "Arsenal with a kick, a hat, a snare and a keys sound, each on its own row of 32 steps.", caption: "The browser on the left, one row for each sound, and the steps. Steps that are on are white.", pins: [[262, 252], [262, 476], [572, 252], [28, 90], [296, 68]] } },
         { note: "Clicking a step that is on switches it off. `Ctrl+Z` takes back anything." },
       ],
     },

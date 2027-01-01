@@ -13,7 +13,7 @@ export default {
           "Press `F7`. You can also right-click the row and choose **Open in piano roll**, or double-click a pattern clip on the Timeline.",
           "The name next to the pattern shows whose notes you are writing. Press it to switch to another sound.",
         ] },
-        { shot: { src: "piano-roll", w: 1104, h: 652, alt: "The piano roll with a C minor chord in the first bar and an A flat chord in the second, with velocity lines below.", caption: "Time runs across and pitch runs up. Notes from your other sounds show behind, faintly.", pins: [[262, 50], [450, 50], [98, 300], [100, 545], [1074, 62]] } },
+        { shot: { src: "piano-roll", w: 1104, h: 652, alt: "The piano roll with a C minor chord in the first bar and an A flat chord in the second, with velocity lines below.", caption: "Time runs across and pitch runs up. Notes from your other sounds show behind, faintly.", pins: [[315, 22], [478, 22], [50, 275], [82, 565], [1074, 62]] } },
         { legend: [
           "Whose notes these are.",
           "**Draw**, **Select** and **Erase**.",
@@ -28,9 +28,9 @@ export default {
       title: "Write notes",
       blocks: [
         { steps: [
-          "With **Draw** on, click an empty spot to place a note. Keep holding and drag to make it longer.",
+          "With **Draw** on, click an empty spot to place a note. Keep holding and drag to put it somewhere else.",
           "For a chord, place more notes above it at the same time.",
-          "Drag a note to move it. Drag its right edge to change how long it lasts.",
+          "Drag a note to move it. Drag its right edge to change how long it lasts. The next note you place is as long as that one.",
           "Right-click a note to erase it.",
           "Press `Space` to listen while you work.",
         ] },

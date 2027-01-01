@@ -8,7 +8,7 @@ export default {
       title: "Open the mixer",
       blocks: [
         { p: "Press `F3`. Every sound in Arsenal and every audio track has a channel here, and all of them end in **MASTER** on the right." },
-        { shot: { src: "mixer", w: 800, h: 406, alt: "The mixer with a channel for the kick, the list of effects open, and the master channel on the right." } },
+        { shot: { src: "mixer", w: 800, h: 402, alt: "The mixer while a song plays: a channel for each sound, the effects on the first one, and the master channel on the right." } },
       ],
     },
     {
@@ -37,7 +37,7 @@ export default {
         { steps: [
           "Press **+ insert** on a channel. Type to search, or choose from the list.",
           "Click its name on the channel to open its window. Change things while the song plays.",
-          "Compare with and without it: the round power button at the top right of its window switches it off and on.",
+          "Compare with and without it: the round power button beside its name under **Inserts** switches it off and on. Aestra's own effects also have one at the top right of their window.",
         ] },
         { p: "Good first ones:" },
         { keys: [

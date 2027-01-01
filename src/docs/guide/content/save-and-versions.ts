@@ -12,7 +12,7 @@ export default {
           "The first time, type a name. It goes in the folder shown above, which starts as **Aestra** in your Documents.",
           "Press **Save**. From then on `Ctrl+S` saves without asking.",
         ] },
-        { shot: { src: "save", w: 830, h: 566, alt: "The Save project window with a name typed in and the Save button at the bottom right." } },
+        { shot: { src: "save", w: 840, h: 568, alt: "The Save project window with a name typed in and the Save button at the bottom right." } },
         { p: "Next to the song's name at the top, Aestra shows **Saved** or how many changes are unsaved." },
         { note: "Beside the **.aes** file you will see folders with the same name that end in **.history**, **.takes** and **.autosave**. They hold your older versions and rescued work. Keep them together with the song." },
       ],
@@ -27,7 +27,7 @@ export default {
           "Press **Save version** when you reach a point you want to keep.",
           "To try an idea without risking the song, press **Try an alt from here**. You get a second version to work on, and the first one stays as it is.",
         ] },
-        { shot: { src: "versions", w: 962, h: 520, alt: "The Versions window with the main version, its unsaved steps, and two rescued sessions listed at the bottom right." } },
+        { shot: { src: "versions", w: 960, h: 520, alt: "The Versions window with the main version, its unsaved steps, and the rescued sessions listed at the bottom right." } },
       ],
     },
     {

@@ -8,7 +8,7 @@ export default {
       id: "look",
       title: "What you are looking at",
       blocks: [
-        { shot: { src: "timeline", w: 1366, h: 360, alt: "The Timeline with four copies of a pattern on the first track and two sounds on tracks below.", caption: "From the first beta. Yours has four more tools beside these.", pins: [[332, 85], [530, 85], [460, 193], [610, 150], [374, 262]] } },
+        { shot: { src: "timeline", w: 1366, h: 360, alt: "The Timeline with four copies of a pattern on the first track and two sounds on tracks below.", pins: [[396, 85], [664, 85], [460, 193], [610, 150], [374, 262]] } },
         { legend: [
           "Tools: **Select**, **Draw**, **Split** and **Mute**, then [four more](/docs/timeline#more-tools).",
           "**SNAP** sets what clips jump to: a bar, a beat, or smaller. **None** lets you place them anywhere.",
@@ -51,7 +51,7 @@ export default {
       title: "Loop a part, zoom and move around",
       blocks: [
         { keys: [
-          ["Right-drag on the ruler", "Set the part that loops. Click the ruler outside it to clear it."],
+          ["Right-drag on the ruler", "Set the part that loops. Right-click the ruler outside it to clear it."],
           ["`Ctrl`+wheel", "Zoom in and out. The wheel over the ruler does the same."],
           ["`Shift`+wheel", "Move sideways."],
           ["`Alt`+wheel", "Make tracks taller or shorter."],

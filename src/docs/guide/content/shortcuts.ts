@@ -64,7 +64,7 @@ export default {
       blocks: [
         { p: "Press `F1` in the piano roll to see this list there." },
         { keys: [
-          ["Drag", "Draw a note, and keep dragging for its length"],
+          ["Drag", "Place a note, and keep dragging to move it"],
           ["`Shift`+drag", "Paint a run of notes"],
           ["`Ctrl`+drag", "Select with a box, whichever tool you use"],
           ["`Alt`+drag", "Copy the selected notes"],

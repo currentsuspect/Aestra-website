@@ -7,8 +7,7 @@ export const TOUR_SHOT: Shot = {
   w: 1366,
   h: 738,
   alt: "The whole Aestra window, with a short song on the Timeline and nine numbered parts.",
-  caption: "The pictures in this guide are from the first beta, so a few buttons look different in yours.",
-  pins: [[512, 28], [132, 40], [246, 420], [452, 103], [1290, 176], [374, 262], [884, 318], [1036, 68], [1118, 46]],
+  pins: [[512, 28], [132, 40], [246, 604], [582, 103], [1290, 176], [374, 262], [800, 262], [1108, 68], [1206, 46]],
 };
 
 export const TOUR: { title: string; body: string }[] = [
