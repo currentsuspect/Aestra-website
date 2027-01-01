@@ -49,12 +49,18 @@ export default {
       id: "another-computer",
       title: "Take a song to another computer",
       blocks: [
-        { p: "A project remembers where your sounds are. It doesn't carry them. In beta.1, copy the sound files as well, and on the other computer use **Relink…** when Aestra asks where they are." },
-        { next: "**File**, then **Collect and save…** puts the song and every sound it uses into one folder that you can copy." },
+        { p: "A project remembers where your sounds are. It doesn't carry them. To take them with you:" },
+        { steps: [
+          "Choose **File**, then **Collect and save…**",
+          "Type a name, choose where it goes and press **Collect**. Aestra makes a folder with the song and a copy of every sound it uses.",
+          "Copy that whole folder to the other computer, and open the **.aes** file inside it.",
+        ] },
+        { note: "Plugins aren't copied. The other computer needs the same ones installed." },
       ],
     },
   ],
   fixes: [
+    ["Aestra says a plugin's latest settings couldn't be read", "The song is saved, but with that plugin's older settings. Press `Ctrl+S` again. If it keeps happening, the plugin may have [stopped](/docs/plugins#stops)."],
     ["Aestra asks where a sound is", "The file was moved, renamed or deleted. Press **Relink…** and show it the new place. **Keep placeholders** opens the song without it, so you can find it later."],
     ["My project won't open", "Open **Versions** and try an earlier one, or see the [Recovery page](/recovery)."],
   ],

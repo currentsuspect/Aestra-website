@@ -2,7 +2,7 @@ import type { GuideContent } from "../types";
 
 export default {
   end: "A finished file you can send to anyone or upload.",
-  need: "A song that is [saved](/docs/save-and-versions). In beta.1 the export of an unsaved song starts in Aestra's own folder, where it is hard to find.",
+  need: "A song that is [saved](/docs/save-and-versions). The export of an unsaved song starts in Aestra's own folder, where it is hard to find.",
   sections: [
     {
       id: "export",

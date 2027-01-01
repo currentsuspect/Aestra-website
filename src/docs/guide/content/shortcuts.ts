@@ -31,8 +31,9 @@ export default {
       blocks: [
         { keys: [
           ["`1` `2` `3` `4`", "Select, Draw, Split, Mute"],
+          ["`5` `6` `7` `8`", "Stretch, Brush, Slip, Erase"],
           ["`Ctrl+D`", "Duplicate the clip right after itself"],
-          ["`Ctrl+X` `Ctrl+C` `Ctrl+V`", "Cut, copy, paste"],
+          ["`Ctrl+X` `Ctrl+C` `Ctrl+V`", "Cut, copy, paste. With a part marked on the ruler, everything in it"],
           ["`Ctrl+A`", "Select every clip"],
           ["`Delete`", "Delete the selected clips"],
           ["`Enter`", "Open the selected clip"],
@@ -48,6 +49,16 @@ export default {
       ],
     },
     {
+      id: "arsenal",
+      title: "In Arsenal",
+      blocks: [
+        { keys: [
+          ["`Ctrl+D`", "Duplicate the selected steps, or the selected row"],
+          ["`Ctrl+Shift+D`", "Duplicate the row with its notes"],
+        ] },
+      ],
+    },
+    {
       id: "piano-roll",
       title: "In the piano roll",
       blocks: [
@@ -57,6 +68,7 @@ export default {
           ["`Shift`+drag", "Paint a run of notes"],
           ["`Ctrl`+drag", "Select with a box, whichever tool you use"],
           ["`Alt`+drag", "Copy the selected notes"],
+          ["`Alt`+click a faint note", "Write for the sound it belongs to"],
           ["Hold `Alt`", "Ignore snap while dragging"],
           ["`Alt`+wheel", "Change velocity under the pointer"],
           ["Right-click", "Erase"],

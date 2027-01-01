@@ -15,7 +15,6 @@ export default {
           "Answer **What do you want to make first?** **A beat** starts a new project at 140 BPM. **Record something** gives you one audio [[track]], ready to record. **Just look around** opens the demo song, Red Sunflower, which is a 13 MB download the first time.",
           "Read **Your setup** and press **Start**.",
         ] },
-        { note: "In beta.1 the Linux version can't download the demo song. Pick **A beat** or **Record something** there." },
       ],
     },
     {
@@ -30,6 +29,7 @@ export default {
           "Press **Save changes**, then **Test sound**. You should hear a short tone.",
         ] },
         { shot: { src: "audio-settings", w: 940, h: 622, alt: "The Audio page in Settings, with Driver, Output, Input, Sample rate and Buffer, and a Test sound button at the bottom left.", pins: [[16, 97], [362, 80], [362, 114], [362, 148], [838, 595]] } },
+        { note: "On Windows with an ASIO driver installed, beta.2 can go back to **ASIO** after you choose another driver. If that happens, choose it again. The fix is coming in the next version." },
       ],
     },
     {

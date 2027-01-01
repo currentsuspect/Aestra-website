@@ -2,7 +2,7 @@ import type { GuideContent } from "../types";
 
 export default {
   end: "Aestra open on your computer, with an empty project in front of you.",
-  need: "A 64-bit computer with Windows or Linux. The download is about 7 MB and the app is free. There is no version for Mac.",
+  need: "A 64-bit computer with Windows or Linux. The download is under 8 MB and the app is free. There is no version for Mac.",
   sections: [
     {
       id: "windows",
@@ -34,8 +34,8 @@ export default {
       title: "Getting the next version",
       blocks: [
         { p: "On Windows, open **File**, then **Settings…**, then **Updates**, and press **Check now**. Nothing installs by itself." },
-        { p: "On Linux, get the new AppImage from the [download page](/download) and use it in place of the old one. In beta.1 the check inside Aestra doesn't work on Linux." },
-        { next: "The Linux version can go online by itself, so it can check for updates, sign in and fetch the demo song." },
+        { p: "On Linux, get the new AppImage from the [download page](/download) and use it in place of the old one. **Settings…**, then **Updates**, tells you when there is a new one." },
+        { note: "If you have beta.1 on Linux, its check doesn't work, so it won't tell you about beta.2. Download it once by hand." },
       ],
     },
   ],

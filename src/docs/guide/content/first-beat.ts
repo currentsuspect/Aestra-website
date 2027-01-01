@@ -2,7 +2,7 @@ import type { GuideContent } from "../types";
 
 export default {
   end: "A two bar drum beat, playing in a loop and placed at the start of a song.",
-  need: "Three drum sounds on your computer: a kick, a hat and a snare or clap. The beta doesn't come with a sound library, so use your own files. WAV, MP3 and FLAC all work. On Windows you can also open the demo song from the **File** menu: its sounds then show in the browser under **Packs**.",
+  need: "Three drum sounds on your computer: a kick, a hat and a snare or clap. The beta doesn't come with a sound library, so use your own files. WAV, MP3 and FLAC all work. You can also open the demo song from the **File** menu: its sounds then show in the browser under **Packs**.",
   sections: [
     {
       id: "find-your-sounds",
@@ -21,7 +21,7 @@ export default {
       title: "Make the beat",
       blocks: [
         { steps: [
-          "Drag your kick from the browser onto **Sampler 1**.",
+          "Drag your kick from the browser onto **Sampler 1**. You can also drag it straight from a folder on your computer.",
           "Drag the hat and the snare onto the empty space below. Each one gets a row of its own.",
           "Click steps to switch them on. Each step is a quarter of a beat, and the numbers above them count the beats. Start with the kick on steps 1, 9, 17 and 25 and the snare on 5, 13, 21 and 29. Put the hat on every second step.",
           "Press `Space`. The pattern plays in a loop, and you can keep changing it while it plays.",
@@ -63,6 +63,7 @@ export default {
     ["The browser says Nothing here yet", "It is looking in a folder with no sounds. Press the place button under the search box and add the folder where yours are."],
     ["Nothing plays when I press Space", "Check that steps are switched on, that no row has **M** lit, and that no other row has **S** lit. Then try [Test sound](/docs/sound-setup#choose-device)."],
     ["I dropped a sound on the wrong row and it replaced what was there", "Press `Ctrl+Z`, then drop it on the empty space below the rows."],
+    ["I want another row with the same sound", "Click the row and press `Ctrl+D`. `Ctrl+Shift+D` copies its notes as well."],
     ["I want to delete a row", "Right-click it and choose **Delete unit**. Aestra calls each row a unit."],
   ],
 } satisfies GuideContent;

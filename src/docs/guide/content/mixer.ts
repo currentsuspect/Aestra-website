@@ -49,6 +49,13 @@ export default {
       ],
     },
     {
+      id: "automate",
+      title: "Make a knob move by itself",
+      blocks: [
+        { p: "Right-click a knob on one of Aestra's own effects and choose **Automate**. A lane opens under the track on the Timeline, and you draw how the knob moves during the song. Right-click the knob again for **Show automation** and **Clear automation**. Effects on **MASTER** and other makers' plugins can't do this yet." },
+      ],
+    },
+    {
       id: "master",
       title: "Read the numbers on MASTER",
       blocks: [

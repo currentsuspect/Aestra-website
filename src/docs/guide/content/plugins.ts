@@ -31,7 +31,7 @@ export default {
           "If Aestra asks **Allow third-party plugin?**, that is because it isn't in one of the system's plugin folders. Allow it if you know where it came from.",
           "Play it with [your keyboard](/docs/play-notes), or press `F7` and [write notes](/docs/piano-roll).",
         ] },
-        { note: "Drop the plugin on the row itself. In beta.1, dropping it on the empty space below replaces the sound of the row you had selected. `Ctrl+Z` takes it back." },
+        { note: "Drop the plugin on the row itself. Dropping it on the empty space below replaces the sound of the row you had selected. `Ctrl+Z` takes it back." },
       ],
     },
     {
@@ -49,21 +49,20 @@ export default {
       id: "stops",
       title: "If a plugin stops working",
       blocks: [
-        { p: "Aestra runs plugins outside itself, so one that crashes shouldn't take your song with it. In beta.1 nothing on the screen tells you. You notice because the sound changes or goes quiet." },
+        { p: "Aestra runs plugins outside itself, so one that crashes shouldn't take your song with it. Aestra tells you which one stopped." },
         { steps: [
-          "Choose **File**, then **Save as…**, and save under a new name, so your last good file stays as it was.",
-          "Close Aestra and open the song again. The plugin starts fresh.",
+          "Press **Restart** in the message. The plugin comes back with its last saved settings.",
+          "If that doesn't help, save your song, close Aestra and open the song again.",
           "If it stops again, take it out and tell me which one it was, from the [Recovery page](/recovery).",
         ] },
-        { next: "Aestra tells you which plugin stopped, and a **Restart** button brings it back with its last saved settings." },
       ],
     },
   ],
   fixes: [
     ["My plugin isn't in the list", "Check that it is VST3 or CLAP. The older VST2 format, which is a **.dll** file on Windows, doesn't load. Then check the folders above and press **Scan**."],
     ["Aestra says it couldn't load it", "The message gives the reason. Most often it was made for another system, or it needs its own app or licence first."],
-    ["A synth I just added sounds out of tune with the rest", "In beta.1 a plugin you add can play too high until the song is opened again. Save, then open the song again. The fix is planned for beta.2."],
-    ["A note keeps sounding", "Press **Stop**. Then click on Aestra, outside the plugin's window, before you play from the computer keyboard. [More about this](/docs/play-notes#plugin-windows)."],
+    ["A note keeps sounding", "Press **Stop** at the top."],
+    ["My letters play another synth", "Its window is in front and listens to the keyboard. Click on Aestra, outside the window. [More about this](/docs/play-notes#plugin-windows)."],
     ["The sound crackles when I add plugins", "Choose a bigger [Buffer](/docs/sound-setup#buffer)."],
   ],
 } satisfies GuideContent;

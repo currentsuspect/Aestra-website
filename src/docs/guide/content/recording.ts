@@ -1,8 +1,8 @@
 import type { GuideContent } from "../types";
 
 export default {
-  end: "A [[take]] of your voice or instrument on its own [[track]], in time with your song.",
-  need: "A microphone or an audio interface, chosen as **Input** in [Settings, Audio](/docs/sound-setup#choose-device). Wear headphones, so the microphone doesn't pick up the song.",
+  end: "A [[take]] of your voice, your instrument or the notes you play, in time with your song.",
+  need: "For sound: a microphone or an audio interface, chosen as **Input** in [Settings, Audio](/docs/sound-setup#choose-device). Wear headphones, so the microphone doesn't pick up the song.",
   sections: [
     {
       id: "record",
@@ -20,6 +20,20 @@ export default {
       ],
     },
     {
+      id: "notes",
+      title: "Record the notes you play",
+      blocks: [
+        { steps: [
+          "In Arsenal, click the row you want to play. It needs a sound or an [instrument](/docs/plugins).",
+          "Press **Timeline** at the top, and click the ruler where you want to begin.",
+          "Press the round **Record** button. Point at it to read what it will record.",
+          "Press `Space` and play, on your [computer keyboard or a MIDI keyboard](/docs/play-notes).",
+          "Press `Space` again to stop. Your notes are a clip on the Timeline. Double-click it to change them.",
+        ] },
+        { p: "If a track has **R** on as well, one take records both." },
+      ],
+    },
+    {
       id: "in-time",
       title: "Help with timing",
       blocks: [
@@ -27,8 +41,9 @@ export default {
           ["**Count-in**", "A few clicks before recording starts."],
           ["The metronome, beside **Loop record**", "A click on every beat while you play."],
           ["**Loop record**", "Records the looped part again and again and keeps every pass."],
+          ["**Punch**", "Keeps only what you record inside the loop. Right-drag on the ruler to set it, and start playing a little before."],
         ] },
-        { p: "All three are under **RECORD** at the top." },
+        { p: "All four are under **RECORD** at the top." },
       ],
     },
     {
@@ -49,7 +64,7 @@ export default {
   ],
   fixes: [
     ["I pressed Record and nothing happened", "Press `Space` as well. **Record** gets Aestra ready, and playing starts it."],
-    ["The song played, but there is no clip", "Check that **R** was red on a track, and that **Input** is set in **Settings…**, then **Audio**."],
+    ["The song played, but there is no clip", "Aestra tells you why when you stop. For sound, check that **R** was red on a track, and that **Input** is set in **Settings…**, then **Audio**. For notes, check that the row you selected has a sound loaded."],
     ["The take is there but it is silent", "The wrong input is chosen, or the microphone is muted by a switch or by your system. Try another **Input**."],
     ["I can hear the song in my recording", "The microphone heard your speakers. Use headphones."],
   ],

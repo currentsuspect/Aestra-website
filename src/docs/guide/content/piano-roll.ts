@@ -34,6 +34,8 @@ export default {
           "Right-click a note to erase it.",
           "Press `Space` to listen while you work.",
         ] },
+        { p: "To change a note of another sound, hold `Alt` and click its faint note. You are then writing for that sound." },
+        { p: "If you click a note first, the next one you draw copies its velocity, pan, chance and ratchet." },
         { p: "Aestra reads what you wrote and shows its guess for the chord and the scale at the top, such as **Cm** and **C minor?**. In each bar, the rows that belong to its chord are tinted. The question mark means it is only a guess." },
       ],
     },

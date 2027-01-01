@@ -143,7 +143,7 @@ export const Blocks = ({ blocks, setPage }: { blocks: Block[]; setPage: SetPage 
         return <Shot key={i} shot={b.shot} note={ofSteps ? "The numbers match the steps above." : undefined} />;
       }
       if ("note" in b) return <Callout key={i} label="Good to know">{rich(b.note)}</Callout>;
-      return <Callout key={i} label="Coming in beta.2, not in beta.1" strong>{rich(b.next)}</Callout>;
+      return <Callout key={i} label="Coming in the next version" strong>{rich(b.next)}</Callout>;
     })}
   </div>
 );

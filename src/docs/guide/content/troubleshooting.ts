@@ -25,14 +25,6 @@ export default {
       ],
     },
     {
-      id: "tabs",
-      title: "Clicks at the top of the window miss, on Windows",
-      blocks: [
-        { p: "If Windows shows everything at 125% or 150%, beta.1 can miss clicks on **Arsenal**, **Timeline** and **Audition**. These keys work without the tabs: `F6` opens and closes Arsenal, `F3` the mixer and `F7` the piano roll." },
-        { next: "The tabs and the window buttons get their clicks at every display size." },
-      ],
-    },
-    {
       id: "more",
       title: "Problems with one thing",
       blocks: [
@@ -50,7 +42,7 @@ export default {
       id: "tell-me",
       title: "Tell me about it",
       blocks: [
-        { p: "If none of this helps, the [Recovery page](/recovery) helps you write a report. What you were trying to do, what happened, and a screenshot are the most useful parts. For a plugin, add its name and whether it was VST3 or CLAP." },
+        { p: "If none of this helps, the [Recovery page](/recovery) helps you write a report. What you were trying to do, what happened, and a screenshot are the most useful parts. **Help**, then **Copy details for a bug report**, copies your version and system, ready to paste. For a plugin, add its name and whether it was VST3 or CLAP." },
       ],
     },
   ],

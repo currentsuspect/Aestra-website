@@ -10,7 +10,6 @@ export default {
         { steps: [
           "In Arsenal, click the row you want to play.",
           "Look under **KEY** at the top. If it says **C3** or another note, typed notes are on. If it says **Off**, press `Caps Lock`.",
-          "Press `Space` once to start, and again to stop. In beta.1 typed notes stay silent until the song has played once.",
           "Play. The bottom row of letters is one [[octave]] and the top row is the next one up.",
         ] },
         { keys: [
@@ -31,7 +30,7 @@ export default {
         { steps: [
           "Plug it in. Aestra opens every MIDI keyboard it finds, and looks again when you connect one later. There is nothing to set up.",
           "In Arsenal, click the row you want to play.",
-          "Press `Space` once to start and again to stop, as above, then play.",
+          "Play. You don't have to press Play first.",
         ] },
       ],
     },
@@ -39,14 +38,21 @@ export default {
       id: "plugin-windows",
       title: "When a plugin's window is open",
       blocks: [
-        { p: "Some synths, Vital for example, listen to your computer keyboard themselves while their window is in front. In beta.1 a note can then keep sounding until you press **Stop**. Click on Aestra, outside the plugin's window, before you play notes from the computer keyboard." },
+        { p: "Some synths, Vital for example, listen to your computer keyboard themselves while their window is in front. Your letters then play that synth, whichever row is selected. Click on Aestra, outside the plugin's window, to play the row you chose." },
+      ],
+    },
+    {
+      id: "record",
+      title: "Keep what you play",
+      blocks: [
+        { p: "Aestra can record your notes and put them on the Timeline as a clip. See [Record the notes you play](/docs/recording#notes)." },
       ],
     },
   ],
   fixes: [
-    ["I play and hear nothing", "Press `Space` once so the song runs, then try again. After pressing **Stop** twice you need to do it again. Also check that the right row is selected and not muted."],
+    ["I play and hear nothing", "Check that the right row is selected, that it has a sound or an instrument, and that it isn't muted. Then try [Test sound](/docs/sound-setup#choose-device)."],
     ["The letters do something else, such as adding markers", "Typed notes are off. Press `Caps Lock` until you see a note name under **KEY**."],
-    ["A note won't stop", "Press **Stop** at the top, then click on Aestra outside the plugin's window before you play again."],
+    ["A note won't stop", "Press **Stop** at the top."],
     ["Notes arrive late", "Choose a smaller **Buffer** in **Settings…**, then **Audio**. See [First start and sound](/docs/sound-setup#buffer)."],
   ],
 } satisfies GuideContent;
