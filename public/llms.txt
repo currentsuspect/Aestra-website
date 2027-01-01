@@ -17,7 +17,7 @@ Aestra is not a clone of FL Studio, Ableton, Logic, or any other DAW. It is a ne
 - **Launched:** 25 December 2026, as a public beta on Windows and Linux
 - **In development since:** 2025
 - **Engine:** Native C++17
-- **Plugin formats:** VST3, CLAP (built-in suite is VST3/CLAP native)
+- **Plugin formats:** VST3, CLAP (Aestra's own effects are built into the app)
 - **Platforms:** Linux (the maker's daily system, so the most stable) and Windows (constantly tested by Discord members, with fast fixes). macOS is not supported yet; the aim is the first quarter of 2027, depending on demand
 - **Availability:** Public beta. Source-available; free downloads for Windows and Linux at https://www.aestra.studio/download
 - **License:** ASSAL v1.2 (Aestra Studios Source-Available License) — source available, not OSI open source
@@ -93,7 +93,7 @@ Aestra is positioned as a native DAW for producers who value:
 - **Eleven built-in effects** — EQ, compressor, reverb, delay, limiter, filter, saturation and more, free with the DAW
 - **Offline export** — WAV (16, 24 and 32-bit), FLAC and MP3, with no cloud round-trip
 - **Windows and Linux** — macOS is not supported yet; the aim is the first quarter of 2027, depending on demand
-- **Four themes** — Ember, Obsidian Moss, Solace and Monolith, each dark, light and high contrast, in the development build (the website wears them too)
+- **Five themes** — Ink, Ember, Obsidian Moss, Solace and Monolith, each dark, light and high contrast
 - **No account required** — the core runs locally and works fully offline; the one thing it does online by itself is look for updates, which can be turned off
 
 ## Built-in Plugin Suite
@@ -120,7 +120,6 @@ Aestra is positioned as a native DAW for producers who value:
 - **Audition** — translation listening and monitoring mode.
 - **Versions** — a project's history as a branch timeline: name, branch, bounce and go back.
 - **Signal Flow Graph** — visual representation of routing.
-- **Command Palette** — keyboard-driven action launcher (Ctrl/Cmd + K).
 - **Founding Supporter badge** — a numbered digital badge for the first 500 people to back Aestra, by a one-time donation or as Supporters.
 - **ASSAL** — Aestra Studios Source-Available License v1.2.
 
@@ -134,9 +133,8 @@ Aestra is positioned as a native DAW for producers who value:
 
 - Engine: C++17, no garbage collector, lock-free audio thread
 - Plugin hosting: VST3, CLAP — in a separate process, Linux and Windows, beta
-- Audio backends: ALSA, PulseAudio, JACK, WASAPI, ASIO (CoreAudio is present in the tree but unreachable — macOS is unsupported)
+- Audio backends: ALSA and PulseAudio on Linux, WASAPI and ASIO on Windows (ASIO is still new)
 - Project format: `.aes` (JSON, human-readable)
-- Plugin suite format: VST3, CLAP
 - Built with: custom NUI and platform layer. **No JUCE** — the UI, windowing and audio device layers are first-party
 
 ## Status

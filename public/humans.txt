@@ -1,5 +1,5 @@
 /* AESTRA HUMANS.TXT */
-/* Last updated: 2026-04-11 */
+/* Last updated: 2027-01-01 */
 
 AESTRA STUDIOS
 ==============
@@ -19,8 +19,8 @@ Special thanks:
 Software & standards:
 - Aestra engine: C++17, custom architecture
 - Plugin hosting: VST3 (Steinberg), CLAP (u-he)
-- Audio I/O: CoreAudio, WASAPI, ASIO, ALSA, PulseAudio, JACK
-- Built-in plugins: written in C++ against CLAP and VST3
+- Audio I/O: WASAPI and ASIO on Windows, ALSA and PulseAudio on Linux
+- Built-in plugins: written in C++ and built into Aestra
 - Web: React, Vite, Tailwind CSS, TypeScript
 
 Design & brand:
