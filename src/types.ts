@@ -117,7 +117,7 @@ export const PAGE_TITLES = asSEO({
 });
 
 export const PAGE_DESCRIPTIONS = asSEO({
-  home: "Make music, not excuses. A 7 MB download that runs on old laptops with 4 GB of RAM: sampler, piano roll and 11 effects built in. The free beta is out now.",
+  home: "Make music, not excuses. A download under 8 MB that runs on old laptops with 4 GB of RAM: sampler, piano roll and 11 effects built in. The free beta is out now.",
   features: "Create, understand and finish in Aestra: loop-first workflow, an inspectable native engine, routing you can see, translation previews and mix history.",
   pricing: "Aestra pricing: the whole DAW and every Aestra plugin free; Supporter at $5/month, $50/year or KES 300/month by M-Pesa pays for hosted features like shared projects; the first 500 people to back Aestra, by donation or as Supporters, are Founding Supporters.",
   changelog: "Every Aestra release, newest first: what's new, fixed and faster in each version, with the screenshots that shipped with it.",
@@ -126,7 +126,7 @@ export const PAGE_DESCRIPTIONS = asSEO({
   plugins: "Eleven effects free in every copy of Aestra: EQ, Compressor, Verb, Delay, Limit, OTT, Transient, Sat, Filter, Drift and LFO, shown as they look in the current build.",
   login: "Aestra accounts aren't built yet. There is nothing to sign in to.",
   account: "Aestra accounts aren't built yet. There are no licenses or downloads to manage.",
-  privacy: "Aestra privacy policy: how we handle your data, no cookies, transparent practices.",
+  privacy: "Aestra privacy policy: what we count, what Aestra sends, and what stays on your computer.",
   terms: "Aestra terms of service: ASSAL v1.2 license, your music is yours, Supporter and Founding Supporter details.",
   about: "About Aestra Studios: building a DAW that keeps up with producers instead of getting in their way.",
   roadmap: "Aestra's public roadmap. What works today, what's being built, what comes next, and what's still just an idea.",
@@ -145,7 +145,7 @@ export const PAGE_KEYWORDS = asSEO({
   plugins: "AestraVerb, AestraEQ, AestraComp, AestraDrift, AestraDelay, AestraFilter, AestraSat, AestraOTT, AestraLFO, AestraLimit, free plugins, built-in plugins, native audio plugins, EQ plugin, reverb plugin, compressor plugin, saturation plugin, limiter plugin",
   login: "Aestra accounts",
   account: "Aestra accounts",
-  privacy: "Aestra privacy policy, data handling, no telemetry, transparent practices",
+  privacy: "Aestra privacy policy, data handling, anonymous counts, crash reports",
   terms: "Aestra terms of service, ASSAL license, source available, your music is yours",
   about: "about Aestra Studios, Dylan Makori, founder, mission, Aestra team",
   roadmap: "Aestra roadmap, Aestra public roadmap, upcoming features, DAW development",
@@ -174,22 +174,22 @@ export const PAGE_OG_TYPES = asSEO({
 });
 
 export const PAGE_OG_IMAGES = asSEO({
-  home: "/og-image-2026-12.png",
-  features: "/og-image-2026-12.png",
-  pricing: "/og-image-2026-12.png",
-  changelog: "/og-image-2026-12.png",
-  docs: "/og-image-2026-12.png",
-  download: "/og-image-2026-12.png",
-  plugins: "/og-image-2026-12.png",
-  login: "/og-image-2026-12.png",
-  account: "/og-image-2026-12.png",
-  privacy: "/og-image-2026-12.png",
-  terms: "/og-image-2026-12.png",
-  about: "/og-image-2026-12.png",
-  roadmap: "/og-image-2026-12.png",
-  recovery: "/og-image-2026-12.png",
-  donate: "/og-image-2026-12.png",
-  "404": "/og-image-2026-12.png",
+  home: "/og-image-2026-12b.png",
+  features: "/og-image-2026-12b.png",
+  pricing: "/og-image-2026-12b.png",
+  changelog: "/og-image-2026-12b.png",
+  docs: "/og-image-2026-12b.png",
+  download: "/og-image-2026-12b.png",
+  plugins: "/og-image-2026-12b.png",
+  login: "/og-image-2026-12b.png",
+  account: "/og-image-2026-12b.png",
+  privacy: "/og-image-2026-12b.png",
+  terms: "/og-image-2026-12b.png",
+  about: "/og-image-2026-12b.png",
+  roadmap: "/og-image-2026-12b.png",
+  recovery: "/og-image-2026-12b.png",
+  donate: "/og-image-2026-12b.png",
+  "404": "/og-image-2026-12b.png",
 });
 
 export const PAGE_ROBOTS = asSEO({

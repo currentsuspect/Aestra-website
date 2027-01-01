@@ -2,7 +2,7 @@ import React, { memo } from "react";
 import { ArrowRight } from "lucide-react";
 import type { PageProps } from "../types";
 
-const LAST_UPDATED = "2026-08-01";
+const LAST_UPDATED = "2026-12-26";
 const formattedDate = new Date(LAST_UPDATED).toLocaleDateString("en-US", {
   year: "numeric",
   month: "long",
@@ -30,7 +30,7 @@ export const Terms = memo(({ setPage }: PageProps) => (
           <p className="text-muted">
             Aestra is free to use. Everything you make with it is yours, including music you
             release, sell or make for clients. The license below limits what you can do with the
-            Aestra software itself. Aestra is in alpha, so expect rough edges. It's built in public, and I'm
+            Aestra software itself. Aestra is in beta, so expect rough edges. It's built in public, and I'm
             committed to fixing what breaks.
           </p>
         </section>
@@ -74,12 +74,12 @@ export const Terms = memo(({ setPage }: PageProps) => (
         </section>
 
         <section>
-          <h2 className="text-[15px] font-medium text-fg mb-3">Alpha disclaimer</h2>
+          <h2 className="text-[15px] font-medium text-fg mb-3">Beta disclaimer</h2>
           <p className="text-muted">
             Aestra is in active development. Features may change, break, or be removed.
             We recommend saving your projects frequently and keeping backups.
             To the maximum extent permitted by law, we are not responsible for lost work, corrupted
-            projects, or audio dropouts during the alpha period. Aestra is still alpha software.
+            projects, or audio dropouts during the beta period. Aestra is still beta software.
           </p>
         </section>
 

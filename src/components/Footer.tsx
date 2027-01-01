@@ -106,7 +106,7 @@ export const Footer = memo(({ setPage }: PageProps) => {
         </div>
 
         <div className="mt-12 pt-6 border-t border-border flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-          <div className="text-xs text-muted">© 2026 Aestra Studios · Built by Dylan Makori</div>
+          <div className="text-xs text-muted">© 2027 Aestra Studios · Built by Dylan Makori</div>
         </div>
       </div>
     </footer>

@@ -53,7 +53,7 @@ const DownloadButton = ({ setPage, children }: { setPage: (p: string) => void; c
   <a
     href="/download"
     onClick={(e) => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
       e.preventDefault();
       setPage("download");
     }}
@@ -94,12 +94,12 @@ const Section = ({
 
 
 /* One fact per cell. Each is checkable: the version from the changelog, the size from the
-   published installers (0.9.0-beta.1: Windows 7.4 MB, Linux 6.9 MB). */
+   published installers (0.9.0-beta.2: Windows 7.6 MB, Linux 7.2 MB). */
 const FACTS: { cap: string; value: string; small?: string }[] = [
   { cap: "Status", value: "Beta", small: LATEST.version.replace(/-.*$/, "") },
   { cap: "Public beta since", value: "25 Dec 2026" },
   { cap: "Runs on", value: "Windows · Linux" },
-  { cap: "Download", value: "About 7 MB" },
+  { cap: "Download", value: "Under 8 MB" },
   { cap: "Price", value: "Free", small: "the whole DAW" },
 ];
 
@@ -300,8 +300,8 @@ const Details = memo(({ setPage }: PageProps) => {
    5 Aug truth pass (835a2af); update both together. ── */
 type State = "ready" | "partial" | "absent";
 const STATUS: { area: string; state: State; note: React.ReactNode }[] = [
-  { area: "Linux", state: "ready", note: "Built and tested here. Use this one." },
-  { area: "Windows", state: "partial", note: "The app builds and runs. Beta builds are newer here and have been on fewer machines." },
+  { area: "Linux", state: "ready", note: "This is the one I use every day, so it's the most stable." },
+  { area: "Windows", state: "ready", note: "Constantly tested by our Discord members, and what they find gets fixed fast." },
   { area: "macOS", state: "absent", note: "Not supported yet. I'm aiming for the first quarter of 2027, but we'll see how it goes: the ecosystem is bigger than I thought. If a lot of people need it, I'll put more focus there. For now, I'm focused on making what's already here work as well as it can." },
   { area: "VST3 · CLAP", state: "partial", note: "Since v0.8.2, your plugins run in a separate safe process with their own windows, on Linux and Windows. On Windows this is still new, and some plugins can fail." },
   { area: "Built-in effects", state: "ready", note: "Eleven effects, including reverb, EQ, compressor and delay. Free." },
@@ -338,7 +338,7 @@ const Status = memo(({ setPage }: PageProps) => (
           <dt className="text-muted text-[15px]">{s.area}</dt>
           <dd className="m-0 col-span-2 sm:col-span-1 row-start-2 sm:row-start-auto text-fg text-[15px] leading-relaxed">{s.note}</dd>
           <dd className="m-0 row-start-1 col-start-2 sm:col-start-auto sm:row-start-auto">
-            <span className={`chip ${STATE_TAG[s.state].cls}`}>
+            <span className={`chip w-[84px] justify-center ${STATE_TAG[s.state].cls}`}>
               {STATE_TAG[s.state].label}
             </span>
           </dd>
@@ -448,7 +448,7 @@ const FAQ = memo(({ setPage }: PageProps) => {
     },
     {
       q: "What platforms does Aestra support?",
-      a: "Windows and Linux. The public beta is a free download for both. You can also build Aestra from the source. Linux is where it's built and tested most; Windows builds are newer and have been on fewer machines. macOS isn't supported yet. I'm aiming for early 2027, but it depends on how many people need it.",
+      a: "Windows and Linux. The public beta is a free download for both. You can also build Aestra from the source. I use Linux every day, so that one is the most stable. Windows is constantly tested by our Discord members, and what they find gets fixed fast. macOS isn't supported yet. I'm aiming for early 2027, but it depends on how many people need it.",
     },
     {
       q: "Can I use my own VST3 and CLAP plugins?",
@@ -481,8 +481,8 @@ const FAQ = memo(({ setPage }: PageProps) => {
       ),
     },
     {
-      q: "When will Aestra be ready?",
-      a: "It's in beta. You can make a track in it today, but expect rough edges. The public beta has been out since 25 December 2026, on Windows and Linux.",
+      q: "Is Aestra out yet?",
+      a: "Yes. The public beta launched on 25 December 2026, and it's a free download for Windows and Linux. You can make a track in it today, but expect rough edges.",
     },
   ];
   // FAQ markup is read back from the rendered answers, so it always says
